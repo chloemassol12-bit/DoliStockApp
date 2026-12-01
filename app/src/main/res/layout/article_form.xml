@@ -65,25 +65,5 @@
         android:text="@string/add_line"
         android:minHeight="48dp"
         android:textAllCaps="false" />
-    <LinearLayout
-        android:id="@+id/lines"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="vertical" />
-    <Button
-        style="@style/StockPrimary"
-        android:id="@+id/save_list"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/save_list"
-        android:minHeight="48dp"
-        android:textAllCaps="false" />
-    <TextView
-        android:id="@+id/stock_note"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/stock_note" />
+
 </LinearLayout>

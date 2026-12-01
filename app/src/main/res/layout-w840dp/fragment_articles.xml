@@ -1,0 +1,22 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/canvas"
+    android:orientation="horizontal"
+    android:padding="16dp">
+    <ScrollView
+        android:id="@+id/article_entry_scroll"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="5">
+        <include layout="@layout/article_form" />
+    </ScrollView>
+    <ScrollView
+        android:id="@+id/article_list_scroll"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="4"
+        android:layout_marginStart="24dp">
+        <include layout="@layout/article_list_panel" />
+    </ScrollView>
+</LinearLayout>

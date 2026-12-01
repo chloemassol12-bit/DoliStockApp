@@ -1,0 +1,5 @@
+<resources>
+    <style name="PageContainerWidth">
+        <item name="android:layout_width">568dp</item>
+    </style>
+</resources>
