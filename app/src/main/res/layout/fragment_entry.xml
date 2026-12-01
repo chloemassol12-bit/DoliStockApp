@@ -16,6 +16,10 @@
             android:id="@+id/entry_heading"
             android:text="@string/entry_title" />
         <TextView
+            android:id="@+id/entry_mode_caption"
+            style="@style/LoginLabel"
+            android:textStyle="bold" />
+        <TextView
             style="@style/LoginLabel"
             android:text="@string/entry_warehouse"
             android:labelFor="@+id/entry_warehouse" />

@@ -2,7 +2,7 @@ package fr.dolistocks.app.ui.workflow;
 
 import android.app.AlertDialog;
 import android.os.Bundle;
-import android.text.InputType;
+import android.view.ViewGroup;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
@@ -33,8 +33,11 @@ public final class ArticlesFragment extends WorkflowFragment {
             return;
         }
         TextView heading = view.findViewById(R.id.draft_heading);
-        heading.setText(session.draft.heading() + " · " + getString(session.draft.replace
-                ? R.string.mode_replace : R.string.mode_add));
+        heading.setText(getString(R.string.mode_caption, getString(session.draft.replace
+                ? R.string.mode_replace : R.string.mode_add)) + "\n" + session.draft.heading());
+        ((Button) view.findViewById(R.id.add_line)).setText(session.draft.replace
+                ? R.string.replace_line : R.string.add_line);
+        bindQuantityButtons(view, this::reference);
         EditText reference = view.findViewById(R.id.reference);
         EditText amount = view.findViewById(R.id.quantity);
         TextWatcher update = new TextWatcher() {
@@ -108,6 +111,28 @@ public final class ArticlesFragment extends WorkflowFragment {
         return matches.getChildCount() > 0;
     }
 
+    private interface ReferenceSource {
+        String current();
+    }
+
+    private int maximumQuantity(String key) {
+        Integer stock = online() && !session.draft.replace
+                ? session.stockAt(session.draft.warehouse).get(key) : null;
+        return stock == null ? Integer.MAX_VALUE : Integer.MAX_VALUE - stock;
+    }
+
+    private void bindQuantityButtons(View editor, ReferenceSource reference) {
+        EditText amount = editor.findViewById(R.id.quantity);
+        editor.findViewById(R.id.decrease_quantity).setOnClickListener(button -> {
+            int value = positiveQuantity(amount);
+            if (value > 1) amount.setText(String.valueOf(value - 1));
+        });
+        editor.findViewById(R.id.increase_quantity).setOnClickListener(button -> {
+            int value = positiveQuantity(amount);
+            if (value < maximumQuantity(reference.current())) amount.setText(String.valueOf(value + 1));
+        });
+    }
+
     private int positiveQuantity(EditText input) {
         try {
             int value = Integer.parseInt(input.getText().toString());
@@ -148,18 +173,20 @@ public final class ArticlesFragment extends WorkflowFragment {
         for (Map.Entry<String, Integer> line : session.draft.lines.entrySet()) {
             Button edit = new Button(requireContext());
             edit.setAllCaps(false);
-            edit.setText(getString(R.string.line_format, line.getKey(), line.getValue()));
+            edit.setText(getString(R.string.line_format, articleIdentity(line.getKey()), line.getValue()));
             edit.setOnClickListener(button -> editQuantity(line.getKey()));
             rows.addView(edit);
         }
     }
 
     private void editQuantity(String key) {
-        EditText amount = new EditText(requireContext());
-        amount.setInputType(InputType.TYPE_CLASS_NUMBER);
+        View editor = getLayoutInflater().inflate(R.layout.quantity_editor,
+                (ViewGroup) requireView(), false);
+        bindQuantityButtons(editor, () -> key);
+        EditText amount = editor.findViewById(R.id.quantity);
         amount.setText(String.valueOf(session.draft.lines.get(key)));
         AlertDialog dialog = new AlertDialog.Builder(requireContext()).setTitle(R.string.edit_quantity)
-                .setView(amount).setPositiveButton(R.string.save, null)
+                .setView(editor).setPositiveButton(R.string.save, null)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setNeutralButton(R.string.remove, (current, which) -> {
                     session.draft.lines.remove(key);
@@ -168,6 +195,10 @@ public final class ArticlesFragment extends WorkflowFragment {
         dialog.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(button -> {
             int value = quantity(amount);
+            if (value > maximumQuantity(key)) {
+                amount.setError(getString(R.string.stock_limit));
+                return;
+            }
             if (value > 0) {
                 session.draft.lines.put(key, value);
                 renderLines();

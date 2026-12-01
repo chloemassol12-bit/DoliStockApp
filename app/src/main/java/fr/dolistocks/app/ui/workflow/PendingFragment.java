@@ -12,7 +12,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import fr.dolistocks.app.R;
-import fr.dolistocks.app.data.demo.DemoStock;
 import fr.dolistocks.app.data.demo.DemoStock.StockList;
 
 public final class PendingFragment extends WorkflowFragment {
@@ -65,20 +64,25 @@ public final class PendingFragment extends WorkflowFragment {
             while (lines.hasNext()) {
                 Map.Entry<String, Integer> line = lines.next();
                 String reference = line.getKey();
+                String summary = getString(R.string.line_format, articleIdentity(reference), line.getValue()) + "\n";
                 Integer before = levels.get(reference);
                 if (before == null) {
-                    report.put(reference, getString(R.string.sent_error));
+                    report.put(reference, summary + getString(R.string.sent_error));
                     continue;
                 }
                 long after = list.replace ? line.getValue() : (long) before + line.getValue();
                 if (after > Integer.MAX_VALUE) {
-                    report.put(reference, getString(R.string.invalid_qty));
+                    report.put(reference, summary + getString(R.string.invalid_qty));
                     continue;
                 }
                 levels.put(reference, (int) after);
-                report.put(reference, getString(R.string.sent_ok) + "\n"
+                report.put(reference, summary + getString(R.string.sent_ok) + "\n"
                         + getString(R.string.stock_change, before, after));
                 lines.remove();
+            }
+            if (session.editing == list) {
+                session.editing = null;
+                session.draft = null;
             }
             session.results.put(list, report);
             if (list.lines.isEmpty()) session.queue.remove(list);
@@ -114,8 +118,7 @@ public final class PendingFragment extends WorkflowFragment {
                         list.lines.size(), list.lines.size()));
         for (Map.Entry<String, Integer> line : list.lines.entrySet()) {
             String reference = line.getKey();
-            String designation = DemoStock.CATALOG.get(reference);
-            String article = designation == null ? reference : reference + " · " + designation;
+            String article = articleIdentity(reference);
             summary.append('\n').append(getString(R.string.line_format, article, line.getValue()));
         }
         return summary.toString();

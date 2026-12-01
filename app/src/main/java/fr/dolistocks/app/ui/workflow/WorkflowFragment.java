@@ -32,6 +32,12 @@ public abstract class WorkflowFragment extends Fragment {
                 .replace(R.id.page, screen, null).addToBackStack(null).commit();
     }
 
+    protected String articleIdentity(String reference) {
+        String designation = DemoStock.CATALOG.get(reference);
+        return getString(R.string.article_identity, reference,
+                designation == null ? getString(R.string.missing_designation) : designation);
+    }
+
     protected MainActivity host() {
         return (MainActivity) requireActivity();
     }

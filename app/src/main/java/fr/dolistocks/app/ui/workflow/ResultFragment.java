@@ -25,7 +25,7 @@ public final class ResultFragment extends WorkflowFragment {
             rows.addView(header);
             for (Map.Entry<String, String> line : result.getValue().entrySet()) {
                 TextView detail = (TextView) getLayoutInflater().inflate(R.layout.row_stock_summary, rows, false);
-                detail.setText(line.getKey() + " · " + line.getValue());
+                detail.setText(line.getValue());
                 rows.addView(detail);
             }
         }

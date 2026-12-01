@@ -84,6 +84,6 @@ public final class DemoStock extends ViewModel {
         }
         latestLabel = draft.label;
         latestLines = draft.lines.size();
-        editing = draft;
+        edit(draft);
     }
 }

@@ -66,4 +66,12 @@
     <string name="projected_stock">Stock prévu après envoi : %1$d</string>
     <string name="stock_limit">Cette quantité dépasse le stock maximal.</string>
     <string name="unified_hint">Scanner ou saisir au moins 3 caractères</string>
+    <string name="replace_line">Remplacer</string>
+    <string name="mode_caption">Mode %1$s</string>
+    <string name="article_identity">Référence : %1$s · Désignation : %2$s</string>
+    <string name="missing_designation">Indisponible</string>
+    <string name="decrease_quantity">Diminuer la quantité</string>
+    <string name="increase_quantity">Augmenter la quantité</string>
+    <string name="minus_sign">−</string>
+    <string name="plus_sign">+</string>
 </resources>

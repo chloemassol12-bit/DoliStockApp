@@ -34,6 +34,8 @@ public final class EntryFragment extends WorkflowFragment {
             return;
         }
         if (edit) {
+            view.findViewById(R.id.entry_replace).setEnabled(false);
+            view.findViewById(R.id.entry_add).setEnabled(false);
             ((TextView) view.findViewById(R.id.entry_heading)).setText(R.string.modify_heading);
             ((TextView) view.findViewById(R.id.add_articles)).setText(R.string.modify_articles);
             view.findViewById(R.id.save_header).setVisibility(View.VISIBLE);
@@ -47,6 +49,10 @@ public final class EntryFragment extends WorkflowFragment {
         } else if (savedInstanceState == null && defaultDepot() > 0) {
             warehouse.setSelection(defaultDepot() - 1);
         }
+        android.widget.RadioGroup modes = view.findViewById(R.id.entry_mode);
+        TextView caption = view.findViewById(R.id.entry_mode_caption);
+        modes.setOnCheckedChangeListener((group, id) -> showMode(caption, id));
+        showMode(caption, modes.getCheckedRadioButtonId());
         view.findViewById(R.id.add_articles).setOnClickListener(button -> {
             updateDraft(view, edit);
             open(ArticlesFragment.class);
@@ -58,12 +64,17 @@ public final class EntryFragment extends WorkflowFragment {
         });
     }
 
+    private void showMode(TextView caption, int id) {
+        caption.setText(getString(R.string.mode_caption, getString(id == R.id.entry_replace
+                ? R.string.mode_replace : R.string.mode_add)));
+    }
+
     private void updateDraft(View view, boolean edit) {
         EditText label = view.findViewById(R.id.entry_label);
         Spinner warehouse = view.findViewById(R.id.entry_warehouse);
         RadioButton replace = view.findViewById(R.id.entry_replace);
         StockList header = new StockList(label.getText().toString(), warehouse.getSelectedItem().toString(),
-                replace.isChecked());
+                edit ? session.editing.replace : replace.isChecked());
         if (edit) {
             header.lines.putAll(session.draft.lines);
             session.draft = header;
