@@ -3,12 +3,6 @@
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal">
-    <Button
-        android:id="@+id/decrease_quantity"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:contentDescription="@string/decrease_quantity"
-        android:text="@string/minus_sign" />
     <EditText
         android:id="@+id/quantity"
         android:layout_width="0dp"
@@ -25,4 +19,10 @@
         android:layout_height="48dp"
         android:contentDescription="@string/increase_quantity"
         android:text="@string/plus_sign" />
+    <Button
+        android:id="@+id/decrease_quantity"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/decrease_quantity"
+        android:text="@string/minus_sign" />
 </LinearLayout>
