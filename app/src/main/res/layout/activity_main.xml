@@ -3,11 +3,10 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:fitsSystemWindows="true"
-    android:background="@color/canvas">
+    android:background="@color/header_surface">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/header_surface"
         android:minHeight="60dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -49,7 +48,6 @@
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/page"
         android:name="fr.dolistocks.app.ui.login.LoginFragment"
-        android:layout_gravity="center_horizontal"
-        style="@style/PageContainerWidth"
+        android:layout_width="match_parent"
         android:layout_height="match_parent" />
 </LinearLayout>

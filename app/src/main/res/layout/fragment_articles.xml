@@ -9,6 +9,5 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
         <include layout="@layout/article_form" />
-        <include layout="@layout/article_list_panel" />
     </LinearLayout>
 </ScrollView>
