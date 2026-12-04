@@ -54,7 +54,22 @@ public abstract class WorkflowFragment extends Fragment {
         return Boolean.TRUE.equals(host().connected.getValue());
     }
 
+    protected android.content.SharedPreferences accountPreferences() {
+        android.content.Context context = requireContext();
+        return fr.dolistocks.app.data.local.MobileStore.file(context,
+                fr.dolistocks.app.data.local.MobileStore.account(context));
+    }
+
     protected int defaultDepot() {
+        if (session.real()) {
+            int savedId = accountPreferences().getInt("default_warehouse_id", 0);
+            int position = 1;
+            for (int warehouseId : session.warehouses.values()) {
+                if (warehouseId == savedId) return position;
+                position++;
+            }
+            return 0;
+        }
         return requireContext().getSharedPreferences("tablet", 0).getInt("default_depot", 0);
     }
 }

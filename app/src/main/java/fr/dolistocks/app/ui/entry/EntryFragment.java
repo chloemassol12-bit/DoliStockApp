@@ -30,10 +30,14 @@ public final class EntryFragment extends WorkflowFragment {
         Spinner warehouse = view.findViewById(R.id.entry_warehouse);
         java.util.List<String> choices = session.real() ? new java.util.ArrayList<>(session.warehouses.keySet())
                 : Arrays.asList(getResources().getStringArray(R.array.entry_warehouses));
+        boolean edit = getArguments() != null && getArguments().getBoolean(EDIT_MODE);
+        if (edit && session.draft != null && !choices.contains(session.draft.warehouse)) {
+            choices = new java.util.ArrayList<>(choices);
+            choices.add(session.draft.warehouse);
+        }
         warehouse.setAdapter(new android.widget.ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item, choices));
         view.findViewById(R.id.add_articles).setEnabled(!choices.isEmpty());
         view.findViewById(R.id.save_header).setEnabled(!choices.isEmpty());
-        boolean edit = getArguments() != null && getArguments().getBoolean(EDIT_MODE);
         if (edit && (session.editing == null || session.draft == null)) {
             getParentFragmentManager().popBackStack();
             return;
@@ -53,7 +57,8 @@ public final class EntryFragment extends WorkflowFragment {
                         .indexOf(draft.warehouse));
             }
         } else if (savedInstanceState == null && defaultDepot() > 0) {
-            warehouse.setSelection(defaultDepot() - 1);
+            int index = defaultDepot() - 1;
+            if (index < choices.size()) warehouse.setSelection(index);
         }
         android.widget.RadioGroup modes = view.findViewById(R.id.entry_mode);
         TextView caption = view.findViewById(R.id.entry_mode_caption);

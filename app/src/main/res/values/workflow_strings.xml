@@ -88,4 +88,6 @@
     <string name="correct_rejections">Corriger les articles rejetés</string>
     <string name="invalid_count">Saisissez un entier supérieur ou égal à zéro.</string>
     <string name="duplicate_reference">Cette référence figure déjà dans la liste.</string>
+    <string name="sync_date">Dernière synchronisation : %1$s</string>
+    <string name="not_synced">Aucune synchronisation effectuée</string>
 </resources>
