@@ -26,7 +26,7 @@ Une réponse HTTP 2xx contient exactement un résultat par ligne. `ok` signifie 
 [{"uuid":"d5957b24-23de-498f-bfb4-828c93d9aa81","status":"ok"}]
 ```
 
-Une réponse incomplète, une coupure ou une erreur HTTP laisse le lot en attente. Le client reprend à la demande de l’utilisateur. Les lignes confirmées quittent la file locale. La quantité affichée pendant la saisie provient de la dernière synchronisation. Le serveur doit recalculer la correction de remplacement sur son stock courant.
+Une réponse incomplète, une coupure ou une erreur HTTP laisse le lot en attente. Le client reprend à la demande de l’utilisateur. Seules les lignes `ok` quittent la file locale. Une ligne rejetée reste visible avec son motif et doit être corrigée avant un nouvel envoi. Une correction reçoit un nouvel UUID. La quantité affichée pendant la saisie provient de la dernière synchronisation. Pour le camion, le comptage en mode Remplacement est la quantité cible, zéro compris. Le serveur calcule l’écart au moment de l’envoi sans demander de confirmation liée aux réceptions. En mode Ajout, la quantité minimale reste un.
 
 ## Vérification sur tablette
 

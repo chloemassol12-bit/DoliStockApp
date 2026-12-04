@@ -83,6 +83,7 @@ public final class EntryFragment extends WorkflowFragment {
                 edit ? session.editing.replace : replace.isChecked());
         if (edit) {
             header.lines.putAll(session.draft.lines);
+            header.rejections.putAll(session.draft.rejections);
             session.draft = header;
         } else {
             session.start(header);

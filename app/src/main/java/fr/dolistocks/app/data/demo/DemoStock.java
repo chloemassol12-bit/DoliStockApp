@@ -16,6 +16,7 @@ public final class DemoStock extends ViewModel {
 
     public static final class StockList {
         public String uuid = java.util.UUID.randomUUID().toString();
+        public final Map<String,String> rejections = new LinkedHashMap<>();
         public final Map<String,String> lineIds = new LinkedHashMap<>();
         public final String label;
         public final String warehouse;
@@ -70,6 +71,8 @@ public final class DemoStock extends ViewModel {
                     while (keys.hasNext()) {
                         String key = keys.next();
                         list.lines.put(key, lines.getInt(key));
+                        org.json.JSONObject errors = data.optJSONObject("rejections");
+                        if (errors != null && errors.has(key)) list.rejections.put(key, errors.getString(key));
                         list.lineIds.put(key, data.getJSONObject("ids").getString(key));
                     }
                     queue.add(list);
@@ -117,6 +120,7 @@ public final class DemoStock extends ViewModel {
                 }
                 data.put(new org.json.JSONObject().put("uuid", list.uuid).put("label", list.label)
                         .put("warehouse", list.warehouse).put("replace", list.replace)
+                        .put("rejections", new org.json.JSONObject(list.rejections))
                         .put("lines", new org.json.JSONObject(list.lines)).put("ids", new org.json.JSONObject(list.lineIds)));
             }
         } catch (org.json.JSONException invalid) { throw new IllegalStateException(invalid); }
@@ -154,6 +158,7 @@ public final class DemoStock extends ViewModel {
         start(new StockList(original.label, original.warehouse, original.replace));
         editing = original;
         draft.lines.putAll(original.lines);
+        draft.rejections.putAll(original.rejections);
     }
 
     public void saveDraft() {
@@ -170,10 +175,13 @@ public final class DemoStock extends ViewModel {
             for (Map.Entry<String,Integer> line : draft.lines.entrySet()) {
                 if (line.getValue().equals(editing.lines.get(line.getKey())) && draft.replace == editing.replace
                         && draft.warehouse.equals(editing.warehouse) && draft.label.equals(editing.label)
-                        && editing.lineIds.containsKey(line.getKey()))
+                        && editing.lineIds.containsKey(line.getKey())) {
                     draft.lineIds.put(line.getKey(), editing.lineIds.get(line.getKey()));
+                    if (editing.rejections.containsKey(line.getKey())) draft.rejections.put(line.getKey(), editing.rejections.get(line.getKey()));
+                } else draft.rejections.remove(line.getKey());
             }
         }
+        draft.rejections.keySet().retainAll(draft.lines.keySet());
         persist();
         edit(draft);
     }

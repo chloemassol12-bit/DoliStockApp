@@ -28,6 +28,16 @@ public final class ResultFragment extends WorkflowFragment {
                 detail.setText(line.getValue());
                 rows.addView(detail);
             }
+            StockList list = result.getKey();
+            if (session.queue.contains(list) && !list.rejections.isEmpty()) {
+                android.widget.Button correct = new android.widget.Button(requireContext());
+                correct.setText(R.string.correct_rejections);
+                correct.setOnClickListener(button -> {
+                    session.edit(list);
+                    open(ArticlesFragment.class);
+                });
+                rows.addView(correct);
+            }
         }
         view.findViewById(R.id.result_home).setOnClickListener(button -> open(HomeFragment.class));
     }

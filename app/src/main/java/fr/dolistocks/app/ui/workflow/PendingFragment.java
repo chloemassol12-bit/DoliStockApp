@@ -82,12 +82,14 @@ public final class PendingFragment extends WorkflowFragment {
                 String summary = getString(R.string.line_format, articleIdentity(reference), line.getValue()) + "\n";
                 Integer before = levels.get(reference);
                 if (before == null) {
+                    list.rejections.put(reference, getString(R.string.sent_error));
                     report.put(reference, summary + getString(R.string.sent_error));
                     continue;
                 }
                 long after = list.replace ? line.getValue() : (long) before + line.getValue();
                 if (after > Integer.MAX_VALUE) {
-                    report.put(reference, summary + getString(R.string.invalid_qty));
+                    list.rejections.put(reference, getString(R.string.stock_limit));
+                    report.put(reference, summary + getString(R.string.stock_limit));
                     continue;
                 }
                 levels.put(reference, (int) after);
@@ -140,6 +142,7 @@ public final class PendingFragment extends WorkflowFragment {
             String article = articleIdentity(reference);
             summary.append('\n').append(getString(R.string.line_format, article, line.getValue()));
         }
+        if (!list.rejections.isEmpty()) summary.append("\n").append(getString(R.string.correct_rejections));
         return summary.toString();
     }
 
@@ -150,7 +153,9 @@ public final class PendingFragment extends WorkflowFragment {
         view.findViewById(R.id.edit_list).setEnabled(count == 1 && !session.sending);
         view.findViewById(R.id.delete_lists).setEnabled(count > 0 && !session.sending);
         TextView send = view.findViewById(R.id.send_lists);
-        send.setEnabled(online() && count > 0 && !session.sending);
+        boolean needsCorrection = false;
+        for (StockList list : session.selected) needsCorrection |= !list.rejections.isEmpty();
+        send.setEnabled(online() && count > 0 && !session.sending && !needsCorrection);
         send.setText(online() ? getString(R.string.send_count, count) : getString(R.string.offline_send));
     }
 

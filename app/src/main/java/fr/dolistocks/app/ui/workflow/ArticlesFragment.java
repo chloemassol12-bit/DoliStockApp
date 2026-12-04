@@ -95,8 +95,8 @@ public final class ArticlesFragment extends WorkflowFragment {
             else if (leavingSavedLine) quantity.setText("");
         }
         boolean known = session.catalog.containsKey(key);
-        int value = positiveQuantity(root.findViewById(R.id.quantity));
-        boolean valid = value > 0 && !key.isEmpty() && (!online() || known);
+        int value = parsedQuantity(root.findViewById(R.id.quantity));
+        boolean valid = value >= minimumQuantity() && !key.isEmpty() && (!online() || known);
         LinearLayout matches = root.findViewById(R.id.matches);
         matches.removeAllViews();
         String preview = "";
@@ -104,7 +104,7 @@ public final class ArticlesFragment extends WorkflowFragment {
             Integer before = session.stockAt(session.draft.warehouse).get(key);
             if (before == null) before = 0;
             preview = getString(R.string.stock_format, key, session.catalog.get(key), before);
-            if (value > 0) {
+            if (value >= minimumQuantity()) {
                 long after = session.draft.replace ? value : (long) before + value;
                 valid = after <= Integer.MAX_VALUE;
                 preview += "\n" + (valid ? getString(R.string.projected_stock, after)
@@ -146,28 +146,33 @@ public final class ArticlesFragment extends WorkflowFragment {
     private void bindQuantityButtons(View editor, ReferenceSource reference) {
         EditText amount = editor.findViewById(R.id.quantity);
         editor.findViewById(R.id.decrease_quantity).setOnClickListener(button -> {
-            int value = positiveQuantity(amount);
-            if (value > 1) amount.setText(String.valueOf(value - 1));
+            int value = parsedQuantity(amount);
+            if (value > minimumQuantity()) amount.setText(String.valueOf(value - 1));
         });
         editor.findViewById(R.id.increase_quantity).setOnClickListener(button -> {
-            int value = positiveQuantity(amount);
+            int value = parsedQuantity(amount);
+            value = Math.max(0, value);
             if (value < maximumQuantity(reference.current())) amount.setText(String.valueOf(value + 1));
         });
     }
 
-    private int positiveQuantity(EditText input) {
+    private int minimumQuantity() {
+        return session.draft.replace ? 0 : 1;
+    }
+
+    private int parsedQuantity(EditText input) {
         try {
             int value = Integer.parseInt(input.getText().toString());
-            if (value > 0) return value;
+            if (value >= 0) return value;
         } catch (NumberFormatException ignored) {
             // Une saisie vide ou trop grande reste modifiable.
         }
-        return 0;
+        return -1;
     }
 
     private int quantity(EditText input) {
-        int value = positiveQuantity(input);
-        if (value == 0) input.setError(getString(R.string.invalid_qty));
+        int value = parsedQuantity(input);
+        if (value < minimumQuantity()) input.setError(getString(session.draft.replace ? R.string.invalid_count : R.string.invalid_qty));
         return value;
     }
 
@@ -180,7 +185,7 @@ public final class ArticlesFragment extends WorkflowFragment {
         }
         EditText amount = requireView().findViewById(R.id.quantity);
         int value = quantity(amount);
-        if (value == 0) return;
+        if (value < minimumQuantity()) return;
         session.draft.lines.put(key, value);
         input.setText("");
         amount.setText("");
@@ -196,6 +201,7 @@ public final class ArticlesFragment extends WorkflowFragment {
             Button edit = new Button(requireContext());
             edit.setAllCaps(false);
             edit.setText(getString(R.string.line_format, articleIdentity(line.getKey()), line.getValue()));
+            if (session.draft.rejections.containsKey(line.getKey())) edit.append("\n" + session.draft.rejections.get(line.getKey()));
             edit.setOnClickListener(button -> editQuantity(line.getKey()));
             rows.addView(edit);
         }
@@ -207,8 +213,22 @@ public final class ArticlesFragment extends WorkflowFragment {
         bindQuantityButtons(editor, () -> key);
         EditText amount = editor.findViewById(R.id.quantity);
         amount.setText(String.valueOf(session.draft.lines.get(key)));
+        EditText correctedCode = new EditText(requireContext());
+        boolean rejected = session.draft.rejections.containsKey(key);
+        LinearLayout form = new LinearLayout(requireContext());
+        form.setOrientation(LinearLayout.VERTICAL);
+        if (rejected) {
+            TextView reason = new TextView(requireContext());
+            reason.setText(session.draft.rejections.get(key));
+            form.addView(reason);
+            correctedCode.setSingleLine(true);
+            correctedCode.setHint(R.string.reference_label);
+            correctedCode.setText(key);
+            form.addView(correctedCode);
+        }
+        form.addView(editor);
         AlertDialog dialog = new AlertDialog.Builder(requireContext()).setTitle(R.string.edit_quantity)
-                .setView(editor).setPositiveButton(R.string.save, null)
+                .setView(form).setPositiveButton(R.string.save, null)
                 .setNegativeButton(R.string.cancel_send, null)
                 .setNeutralButton(R.string.remove, (current, which) -> {
                     if (session.draft.lines.size() == 1) {
@@ -234,12 +254,28 @@ public final class ArticlesFragment extends WorkflowFragment {
         dialog.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(button -> {
             int value = quantity(amount);
-            if (value > maximumQuantity(key)) {
+            String code = key;
+            if (rejected) {
+                String typed = correctedCode.getText().toString().trim().toUpperCase(Locale.ROOT);
+                String canonical = session.aliases.get(typed);
+                code = canonical == null ? typed : canonical;
+                if (code.isEmpty() || (online() && !session.catalog.containsKey(code))) {
+                    correctedCode.setError(getString(R.string.unknown_ref));
+                    return;
+                }
+                if (!code.equals(key) && session.draft.lines.containsKey(code)) {
+                    correctedCode.setError(getString(R.string.duplicate_reference));
+                    return;
+                }
+            }
+            if (value > maximumQuantity(code)) {
                 amount.setError(getString(R.string.stock_limit));
                 return;
             }
-            if (value > 0) {
-                session.draft.lines.put(key, value);
+            if (value >= minimumQuantity()) {
+                if (!code.equals(key)) session.draft.lines.remove(key);
+                if (!code.equals(key) || !Integer.valueOf(value).equals(session.draft.lines.get(key))) session.draft.rejections.remove(key);
+                session.draft.lines.put(code, value);
                 renderLines();
                 dialog.dismiss();
             }
