@@ -24,6 +24,7 @@ public abstract class WorkflowFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         super.onViewCreated(view, state);
         session = new ViewModelProvider(requireActivity()).get(DemoStock.class);
+        session.attach(requireContext());
     }
 
     protected void open(Class<? extends Fragment> screen) {
@@ -33,7 +34,7 @@ public abstract class WorkflowFragment extends Fragment {
     }
 
     protected String articleIdentity(String reference) {
-        String designation = DemoStock.CATALOG.get(reference);
+        String designation = session.catalog.get(reference);
         return getString(R.string.article_identity, reference,
                 designation == null ? getString(R.string.missing_designation) : designation);
     }

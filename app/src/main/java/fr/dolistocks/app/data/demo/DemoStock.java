@@ -11,13 +11,12 @@ import java.util.Set;
 
 /** Données de démonstration partagées pendant la session, y compris après rotation. */
 public final class DemoStock extends ViewModel {
-    public static final Map<String, String> CATALOG = new LinkedHashMap<>();
-    static {
-        CATALOG.put("ART001", "Vis inox");
-        CATALOG.put("ART002", "Gants");
-    }
+    public final Map<String, String> catalog = new LinkedHashMap<>();
+
 
     public static final class StockList {
+        public String uuid = java.util.UUID.randomUUID().toString();
+        public final Map<String,String> lineIds = new LinkedHashMap<>();
         public final String label;
         public final String warehouse;
         public final boolean replace;
@@ -43,7 +42,85 @@ public final class DemoStock extends ViewModel {
     public String latestLabel;
     public int latestLines;
 
-    public DemoStock() {
+    public final Map<String,Integer> warehouses = new LinkedHashMap<>();
+    public final Map<String,String> aliases = new LinkedHashMap<>();
+    private android.content.SharedPreferences storage;
+    private String account;
+    public boolean real() { return account != null && !account.isEmpty(); }
+
+    public void attach(android.content.Context context) {
+        String current = fr.dolistocks.app.data.local.MobileStore.account(context);
+        if (!current.equals(account)) {
+            account = current;
+            storage = fr.dolistocks.app.data.local.MobileStore.file(context, current);
+            selected.clear(); queue.clear(); results.clear();
+            draft = null; editing = null; latestLabel = null;
+            if (!real() && !storage.contains("queue")) seedQueue();
+            try {
+                org.json.JSONArray lists = new org.json.JSONArray(storage.getString("queue", "[]"));
+                for (int i = 0; i < lists.length(); i++) {
+                    org.json.JSONObject data = lists.getJSONObject(i);
+                    StockList list = new StockList(data.getString("label"), data.getString("warehouse"), data.getBoolean("replace"));
+                    list.uuid = data.getString("uuid");
+                    org.json.JSONObject lines = data.getJSONObject("lines");
+                    java.util.Iterator<String> keys = lines.keys();
+                    while (keys.hasNext()) {
+                        String key = keys.next();
+                        list.lines.put(key, lines.getInt(key));
+                        list.lineIds.put(key, data.getJSONObject("ids").getString(key));
+                    }
+                    queue.add(list);
+                }
+            } catch (org.json.JSONException invalid) { throw new IllegalStateException(invalid); }
+        }
+        if (!real()) {
+            catalog.clear(); aliases.clear(); warehouses.clear();
+            catalog.put("ART001", "Vis inox"); catalog.put("ART002", "Gants");
+            return;
+        }
+        org.json.JSONObject snapshot = fr.dolistocks.app.data.local.MobileStore.snapshot(context);
+        org.json.JSONObject depots = snapshot.optJSONObject("warehouses");
+        org.json.JSONObject products = snapshot.optJSONObject("products");
+        warehouses.clear(); catalog.clear(); aliases.clear(); warehouseStocks.clear();
+        if (depots == null || products == null) return;
+        java.util.Iterator<String> names = depots.keys();
+        while (names.hasNext()) {
+            String name = names.next();
+            warehouses.put(name, depots.optInt(name));
+            warehouseStocks.put(name, new LinkedHashMap<>());
+        }
+        java.util.Iterator<String> refs = products.keys();
+        while (refs.hasNext()) {
+            String ref = refs.next();
+            org.json.JSONObject product = products.optJSONObject(ref);
+            catalog.put(ref, product.optString("label"));
+            aliases.put(ref.toUpperCase(java.util.Locale.ROOT), ref);
+            String barcode = product.optString("barcode");
+            if (!barcode.isEmpty()) aliases.put(barcode.toUpperCase(java.util.Locale.ROOT), ref);
+            org.json.JSONObject levels = product.optJSONObject("levels");
+            for (Map.Entry<String,Integer> depot : warehouses.entrySet()) {
+                org.json.JSONObject level = levels == null ? null : levels.optJSONObject(depot.getValue().toString());
+                warehouseStocks.get(depot.getKey()).put(ref, level == null ? 0 : level.optInt("real"));
+            }
+        }
+    }
+
+    public void persist() {
+        org.json.JSONArray data = new org.json.JSONArray();
+        try {
+            for (StockList list : queue) {
+                for (String code : list.lines.keySet()) {
+                    if (!list.lineIds.containsKey(code)) list.lineIds.put(code, java.util.UUID.randomUUID().toString());
+                }
+                data.put(new org.json.JSONObject().put("uuid", list.uuid).put("label", list.label)
+                        .put("warehouse", list.warehouse).put("replace", list.replace)
+                        .put("lines", new org.json.JSONObject(list.lines)).put("ids", new org.json.JSONObject(list.lineIds)));
+            }
+        } catch (org.json.JSONException invalid) { throw new IllegalStateException(invalid); }
+        storage.edit().putString("queue", data.toString()).apply();
+    }
+
+    private void seedQueue() {
         StockList first = new StockList("Liste 10/08/2026", "Rodez", false);
         first.lines.put("ART001", 8);
         first.lines.put("ART999", 1);
@@ -57,6 +134,7 @@ public final class DemoStock extends ViewModel {
         Map<String, Integer> levels = warehouseStocks.get(warehouse);
         if (levels == null) {
             levels = new LinkedHashMap<>();
+            if (real()) return levels;
             levels.put("ART001", 42);
             levels.put("ART002", 15);
             warehouseStocks.put(warehouse, levels);
@@ -84,6 +162,16 @@ public final class DemoStock extends ViewModel {
         }
         latestLabel = draft.label;
         latestLines = draft.lines.size();
+        if (editing != null) {
+            draft.uuid = editing.uuid;
+            for (Map.Entry<String,Integer> line : draft.lines.entrySet()) {
+                if (line.getValue().equals(editing.lines.get(line.getKey())) && draft.replace == editing.replace
+                        && draft.warehouse.equals(editing.warehouse) && draft.label.equals(editing.label)
+                        && editing.lineIds.containsKey(line.getKey()))
+                    draft.lineIds.put(line.getKey(), editing.lineIds.get(line.getKey()));
+            }
+        }
+        persist();
         edit(draft);
     }
 }

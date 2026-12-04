@@ -24,7 +24,7 @@ public final class SettingsFragment extends WorkflowFragment {
         Spinner depot = view.findViewById(R.id.default_depot);
         List<String> choices = new ArrayList<>();
         choices.add(getString(R.string.no_depot));
-        choices.addAll(Arrays.asList(getResources().getStringArray(R.array.entry_warehouses)));
+        choices.addAll(session.real() ? session.warehouses.keySet() : Arrays.asList(getResources().getStringArray(R.array.entry_warehouses)));
         ArrayAdapter<String> adapter = new ArrayAdapter<>(requireContext(),
                 android.R.layout.simple_spinner_item, choices);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -44,8 +44,9 @@ public final class SettingsFragment extends WorkflowFragment {
                 .setNegativeButton(R.string.cancel_send, null)
                 .setPositiveButton(R.string.change_account, (dialog, which) -> {
             session.selected.clear();
+            fr.dolistocks.app.data.remote.SessionKey.clear(requireContext());
             host().setManualOffline(false);
-            requireContext().getSharedPreferences("tablet", 0).edit().remove("company").remove("account").remove("initialized").apply();
+            requireContext().getSharedPreferences("tablet", 0).edit().remove("api_base").remove("company").remove("account").remove("initialized").apply();
             FragmentManager manager = getParentFragmentManager();
             manager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
             manager.beginTransaction().replace(R.id.page, LoginFragment.class, null).commit();

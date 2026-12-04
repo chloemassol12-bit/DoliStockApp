@@ -41,20 +41,20 @@ public final class LoginFragment extends Fragment {
             }
             if (online && !base.isEmpty()) {
                 android.net.Uri uri = android.net.Uri.parse(base);
-                if (!"https".equals(uri.getScheme()) || uri.getHost() == null || !base.endsWith("/api/index.php")
+                if ((!"https".equals(uri.getScheme()) && !fr.dolistocks.app.data.remote.MobileApi.TEST_BASE.equals(base)) || uri.getHost() == null || !base.endsWith("/api/index.php")
                         || uri.getQuery() != null || uri.getFragment() != null || uri.getUserInfo() != null) {
                     server.setError(getString(R.string.server_hint));
                     return;
                 }
                 button.setEnabled(false);
                 new Thread(() -> {
-                    String company = null;
+                    CompanyApi company = null;
                     try {
                         company = CompanyApi.fetch(base, username, secret);
                     } catch (Exception unavailable) {
                         // La vue présente l’erreur sans exposer les identifiants.
                     }
-                    String result = company;
+                    CompanyApi result = company;
                     new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
                         if (getView() != view) return;
                         button.setEnabled(true);
@@ -62,14 +62,21 @@ public final class LoginFragment extends Fragment {
                             server.setError(getString(R.string.company_error));
                             return;
                         }
-                        requireContext().getSharedPreferences("tablet", 0).edit()
-                                .putString("company", result).putString("account", base + "|" + username).apply();
+                        try { result.api.remember(requireContext()); }
+                        catch (Exception failure) { server.setError(getString(R.string.company_error)); return; }
+                        android.content.SharedPreferences prefs = requireContext().getSharedPreferences("tablet", 0);
+                        String account = base + "|" + result.login;
+                        prefs.edit().putString("company", result.name).putString("account", account)
+                                .putString("api_base", base).putBoolean("initialized", false).apply();
                         advance(true);
                     });
                 }).start();
                 return;
             }
-            if (online) requireContext().getSharedPreferences("tablet", 0).edit().remove("account").remove("company").apply();
+            if (online) {
+                fr.dolistocks.app.data.remote.SessionKey.clear(requireContext());
+                requireContext().getSharedPreferences("tablet", 0).edit().remove("account").remove("api_base").remove("company").apply();
+            }
             advance(online);
         });
     }

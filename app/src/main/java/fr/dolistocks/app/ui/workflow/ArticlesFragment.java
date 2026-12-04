@@ -40,7 +40,7 @@ public final class ArticlesFragment extends WorkflowFragment {
         ((Button) view.findViewById(R.id.add_line)).setText(session.draft.replace
                 ? R.string.replace_line : R.string.add_line);
         view.findViewById(R.id.catalog).setOnClickListener(button -> {
-            String[] keys = DemoStock.CATALOG.keySet().toArray(new String[0]);
+            String[] keys = session.catalog.keySet().toArray(new String[0]);
             String[] labels = new String[keys.length];
             for (int index = 0; index < keys.length; index++) labels[index] = articleIdentity(keys[index]);
             new AlertDialog.Builder(requireContext()).setTitle(R.string.catalog_access)
@@ -77,7 +77,9 @@ public final class ArticlesFragment extends WorkflowFragment {
 
     private String reference() {
         EditText input = requireView().findViewById(R.id.reference);
-        return input.getText().toString().trim().toUpperCase(Locale.ROOT);
+        String key = input.getText().toString().trim().toUpperCase(Locale.ROOT);
+        String ref = session.aliases.get(key);
+        return ref == null ? key : ref;
     }
 
     private void updatePreview() {
@@ -92,15 +94,16 @@ public final class ArticlesFragment extends WorkflowFragment {
             if (saved != null) quantity.setText(String.valueOf(saved));
             else if (leavingSavedLine) quantity.setText("");
         }
-        boolean known = DemoStock.CATALOG.containsKey(key);
+        boolean known = session.catalog.containsKey(key);
         int value = positiveQuantity(root.findViewById(R.id.quantity));
         boolean valid = value > 0 && !key.isEmpty() && (!online() || known);
         LinearLayout matches = root.findViewById(R.id.matches);
         matches.removeAllViews();
         String preview = "";
         if (online() && known) {
-            int before = session.stockAt(session.draft.warehouse).get(key);
-            preview = getString(R.string.stock_format, key, DemoStock.CATALOG.get(key), before);
+            Integer before = session.stockAt(session.draft.warehouse).get(key);
+            if (before == null) before = 0;
+            preview = getString(R.string.stock_format, key, session.catalog.get(key), before);
             if (value > 0) {
                 long after = session.draft.replace ? value : (long) before + value;
                 valid = after <= Integer.MAX_VALUE;
@@ -118,10 +121,10 @@ public final class ArticlesFragment extends WorkflowFragment {
 
     private boolean showMatches(String query) {
         LinearLayout matches = requireView().findViewById(R.id.matches);
-        for (Map.Entry<String, String> article : DemoStock.CATALOG.entrySet()) {
+        for (Map.Entry<String, String> article : session.catalog.entrySet()) {
             String key = article.getKey();
             String name = article.getValue();
-            if (!key.contains(query) && !name.toUpperCase(Locale.ROOT).contains(query)) continue;
+            if (!key.toUpperCase(Locale.ROOT).contains(query) && !name.toUpperCase(Locale.ROOT).contains(query)) continue;
             Button choice = new Button(requireContext());
             choice.setText(getString(R.string.stock_format, key, name, session.stockAt(session.draft.warehouse).get(key)));
             choice.setOnClickListener(button -> pick(key));
@@ -171,7 +174,7 @@ public final class ArticlesFragment extends WorkflowFragment {
     private void addLine() {
         EditText input = requireView().findViewById(R.id.reference);
         String key = reference();
-        if (key.isEmpty() || (online() && !DemoStock.CATALOG.containsKey(key))) {
+        if (key.isEmpty() || (online() && !session.catalog.containsKey(key))) {
             input.setError(getString(key.isEmpty() ? R.string.required_ref : R.string.unknown_ref));
             return;
         }
@@ -216,6 +219,7 @@ public final class ArticlesFragment extends WorkflowFragment {
                                     open(PendingFragment.class);
                                 }).setNegativeButton(R.string.discard_list, (d, w) -> {
                                     session.queue.remove(session.editing);
+                                    session.persist();
                                     session.selected.remove(session.editing);
                                     session.editing = null;
                                     session.draft = null;

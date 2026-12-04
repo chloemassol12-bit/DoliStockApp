@@ -28,6 +28,11 @@ public final class EntryFragment extends WorkflowFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         Spinner warehouse = view.findViewById(R.id.entry_warehouse);
+        java.util.List<String> choices = session.real() ? new java.util.ArrayList<>(session.warehouses.keySet())
+                : Arrays.asList(getResources().getStringArray(R.array.entry_warehouses));
+        warehouse.setAdapter(new android.widget.ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item, choices));
+        view.findViewById(R.id.add_articles).setEnabled(!choices.isEmpty());
+        view.findViewById(R.id.save_header).setEnabled(!choices.isEmpty());
         boolean edit = getArguments() != null && getArguments().getBoolean(EDIT_MODE);
         if (edit && (session.editing == null || session.draft == null)) {
             getParentFragmentManager().popBackStack();
@@ -44,7 +49,7 @@ public final class EntryFragment extends WorkflowFragment {
                 StockList draft = session.draft;
                 ((EditText) view.findViewById(R.id.entry_label)).setText(draft.label);
                 ((RadioButton) view.findViewById(draft.replace ? R.id.entry_replace : R.id.entry_add)).setChecked(true);
-                warehouse.setSelection(Arrays.asList(getResources().getStringArray(R.array.entry_warehouses))
+                warehouse.setSelection(choices
                         .indexOf(draft.warehouse));
             }
         } else if (savedInstanceState == null && defaultDepot() > 0) {

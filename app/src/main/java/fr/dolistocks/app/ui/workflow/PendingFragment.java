@@ -36,9 +36,10 @@ public final class PendingFragment extends WorkflowFragment {
                     if (session.selected.isEmpty()) return;
                     if (result.getBoolean(ConfirmationFragment.DELETE)) {
                         session.queue.removeAll(session.selected);
+                        session.persist();
                         session.selected.clear();
                         render();
-                    } else if (online()) {
+                    } else if (online() && !session.real()) {
                         simulateSend();
                         open(ResultFragment.class);
                     }
@@ -96,6 +97,7 @@ public final class PendingFragment extends WorkflowFragment {
             if (list.lines.isEmpty()) session.queue.remove(list);
         }
         fr.dolistocks.app.data.demo.StockHistory.append(requireContext(), history);
+        session.persist();
         session.selected.clear();
     }
 
@@ -140,7 +142,7 @@ public final class PendingFragment extends WorkflowFragment {
         view.findViewById(R.id.edit_list).setEnabled(count == 1);
         view.findViewById(R.id.delete_lists).setEnabled(count > 0);
         TextView send = view.findViewById(R.id.send_lists);
-        send.setEnabled(online() && count > 0);
+        send.setEnabled(online() && count > 0 && !session.real());
         send.setText(online() ? getString(R.string.send_count, count) : getString(R.string.offline_send));
     }
 
