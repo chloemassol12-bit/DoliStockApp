@@ -44,20 +44,23 @@ public final class DemoStock extends ViewModel {
 
     public final Map<String,Integer> warehouses = new LinkedHashMap<>();
     public final Map<String,String> aliases = new LinkedHashMap<>();
-    private android.content.SharedPreferences storage;
+    private fr.dolistocks.app.data.local.InventoryFile inventoryFile;
     private String account;
+    public boolean sending;
     public boolean real() { return account != null && !account.isEmpty(); }
 
     public void attach(android.content.Context context) {
         String current = fr.dolistocks.app.data.local.MobileStore.account(context);
         if (!current.equals(account)) {
             account = current;
-            storage = fr.dolistocks.app.data.local.MobileStore.file(context, current);
+            warehouseStocks.clear();
+            inventoryFile = new fr.dolistocks.app.data.local.InventoryFile(context, current);
+            String persisted = inventoryFile.read();
             selected.clear(); queue.clear(); results.clear();
             draft = null; editing = null; latestLabel = null;
-            if (!real() && !storage.contains("queue")) seedQueue();
+            if (!real() && persisted == null) seedQueue();
             try {
-                org.json.JSONArray lists = new org.json.JSONArray(storage.getString("queue", "[]"));
+                org.json.JSONArray lists = new org.json.JSONArray(persisted == null ? "[]" : persisted);
                 for (int i = 0; i < lists.length(); i++) {
                     org.json.JSONObject data = lists.getJSONObject(i);
                     StockList list = new StockList(data.getString("label"), data.getString("warehouse"), data.getBoolean("replace"));
@@ -117,7 +120,7 @@ public final class DemoStock extends ViewModel {
                         .put("lines", new org.json.JSONObject(list.lines)).put("ids", new org.json.JSONObject(list.lineIds)));
             }
         } catch (org.json.JSONException invalid) { throw new IllegalStateException(invalid); }
-        storage.edit().putString("queue", data.toString()).apply();
+        inventoryFile.write(data.toString());
     }
 
     private void seedQueue() {

@@ -39,7 +39,15 @@ public final class PendingFragment extends WorkflowFragment {
                         session.persist();
                         session.selected.clear();
                         render();
-                    } else if (online() && !session.real()) {
+                    } else if (online() && session.real()) {
+                        fr.dolistocks.app.data.remote.InventorySender.send(requireContext().getApplicationContext(), session, error -> {
+                            if (!isAdded() || getView() == null) return;
+                            render();
+                            if (error != null) android.widget.Toast.makeText(requireContext(), error + " · listes non confirmées conservées", android.widget.Toast.LENGTH_LONG).show();
+                            if (!session.results.isEmpty() && isResumed()) open(ResultFragment.class);
+                        });
+                        updateActions();
+                    } else if (online()) {
                         simulateSend();
                         open(ResultFragment.class);
                     }
@@ -139,10 +147,10 @@ public final class PendingFragment extends WorkflowFragment {
         View view = requireView();
         int count = session.selected.size();
         view.findViewById(R.id.select_all).setEnabled(count < session.queue.size());
-        view.findViewById(R.id.edit_list).setEnabled(count == 1);
-        view.findViewById(R.id.delete_lists).setEnabled(count > 0);
+        view.findViewById(R.id.edit_list).setEnabled(count == 1 && !session.sending);
+        view.findViewById(R.id.delete_lists).setEnabled(count > 0 && !session.sending);
         TextView send = view.findViewById(R.id.send_lists);
-        send.setEnabled(online() && count > 0 && !session.real());
+        send.setEnabled(online() && count > 0 && !session.sending);
         send.setText(online() ? getString(R.string.send_count, count) : getString(R.string.offline_send));
     }
 

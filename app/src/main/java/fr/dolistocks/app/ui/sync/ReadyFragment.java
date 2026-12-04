@@ -20,7 +20,13 @@ public final class ReadyFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        // TODO : afficher le nombre d’entrepôts et la date de la dernière synchronisation réussie.
+        org.json.JSONObject snapshot = fr.dolistocks.app.data.local.MobileStore.snapshot(requireContext());
+        if (snapshot.has("updated")) {
+            ((android.widget.TextView) view.findViewById(R.id.ready_counts)).setText(
+                    snapshot.optJSONObject("warehouses").length() + " dépôts · " + snapshot.optJSONObject("products").length() + " articles");
+            ((android.widget.TextView) view.findViewById(R.id.ready_timestamp)).setText("Dernière synchronisation : "
+                    + java.text.DateFormat.getDateTimeInstance().format(new java.util.Date(snapshot.optLong("updated"))));
+        }
         view.findViewById(R.id.open_home).setOnClickListener(button -> {
             androidx.fragment.app.FragmentTransaction transaction = getParentFragmentManager().beginTransaction()
                         .setReorderingAllowed(true)
