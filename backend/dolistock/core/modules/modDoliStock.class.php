@@ -15,6 +15,12 @@ class modDoliStock extends DolibarrModules
         $this->const_name = 'MAIN_MODULE_DOLISTOCK';
         $this->need_dolibarr_version = array(22, 0, 5);
         $this->depends = array('modApi', 'modStock', 'modProduct');
+        $this->menu = array(array(
+            'fk_menu' => 'fk_mainmenu=products', 'type' => 'left', 'titre' => 'Historique DoliStock',
+            'mainmenu' => 'products', 'leftmenu' => 'dolistock', 'url' => '/dolistock/history.php',
+            'langs' => '', 'position' => 100, 'enabled' => 'isModEnabled("dolistock")',
+            'perms' => '$user->hasRight("dolistock", "read")', 'target' => '', 'user' => 0
+        ));
         $this->rights = array(
             array(509621, 'Consulter les remontées', null, 0, 'read'),
             array(509622, 'Transmettre des inventaires', null, 0, 'submit')
