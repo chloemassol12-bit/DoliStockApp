@@ -81,15 +81,7 @@
             android:background="@drawable/surface_card"
             android:padding="14dp"
             android:textSize="16sp" />
-        <Button
-            style="@style/StockPrimary"
-            android:id="@+id/settings_sync"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/settings_sync"
-            android:minHeight="48dp"
-            android:textAllCaps="false" />
+
         <Button
             android:id="@+id/change_account"
             android:layout_width="match_parent"

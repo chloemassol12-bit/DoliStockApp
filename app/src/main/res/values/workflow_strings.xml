@@ -4,7 +4,7 @@
     <string name="reference">Scanner ou saisir la référence</string>
     <string name="quantity_label">Quantité entière</string>
     <string name="quantity">Quantité</string>
-    <string name="add_line">Ajouter</string>
+    <string name="add_line">Valider</string>
     <string name="save_list">Enregistrer sur l’appareil</string>
     <string name="stock_note">Les données restent locales jusqu’à l’envoi.</string>
     <string name="search_label">Référence, code-barres ou désignation</string>
@@ -67,11 +67,22 @@
     <string name="stock_limit">Cette quantité dépasse le stock maximal.</string>
     <string name="unified_hint">Scanner ou saisir au moins 3 caractères</string>
     <string name="replace_line">Remplacer</string>
-    <string name="mode_caption">Mode %1$s</string>
+    <string name="mode_caption">Mode : %1$s</string>
     <string name="article_identity">Référence : %1$s · Désignation : %2$s</string>
     <string name="missing_designation">Indisponible</string>
     <string name="decrease_quantity">Diminuer la quantité</string>
     <string name="increase_quantity">Augmenter la quantité</string>
     <string name="minus_sign">−</string>
     <string name="plus_sign">+</string>
+    <string name="back_label">Retour</string>
+    <string name="all_lists">Tout sélectionner</string>
+    <string name="confirm_account">Êtes-vous sûr de vouloir changer d’utilisateur ?</string>
+    <string name="existing_line">Cet article figure déjà dans la liste avec une quantité de %1$d. Vous modifiez cette ligne.</string>
+    <string name="empty_question">La liste est vide. Souhaitez-vous la conserver ?</string>
+    <string name="keep_list">Conserver la liste</string>
+    <string name="discard_list">Supprimer la liste</string>
+    <string name="catalog_access">Accéder à la liste d’articles</string>
+    <string name="stock_history">Historique des stocks</string>
+    <string name="history_detail">Date d’envoi : %1$s\nLibellé : %2$s\nDépôt : %3$s\nQuantité : %4$d</string>
+    <string name="company_error">Connexion impossible. Vérifiez l’URL, vos identifiants et les droits de lecture de la société.</string>
 </resources>

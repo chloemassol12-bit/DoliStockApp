@@ -12,6 +12,7 @@
         android:orientation="horizontal"
         android:paddingStart="8dp"
         android:paddingEnd="16dp">
+        <Button android:id="@+id/back" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/back_label" />
         <ImageButton
             android:id="@+id/navigation_menu"
             android:layout_width="48dp"
@@ -25,6 +26,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:paddingStart="8dp"
+            android:id="@+id/company_name"
             android:text="@string/app_name"
             android:drawableStart="@drawable/ic_stock"
             android:drawablePadding="10dp"

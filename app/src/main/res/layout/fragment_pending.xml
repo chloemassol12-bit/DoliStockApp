@@ -21,6 +21,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/queue_help" />
+        <Button android:id="@+id/select_all" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/all_lists" />
         <LinearLayout
             android:id="@+id/queued"
             android:layout_width="match_parent"

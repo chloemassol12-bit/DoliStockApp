@@ -4,7 +4,7 @@
     <string name="server">Serveur Dolibarr</string>
     <string name="username">Utilisateur</string>
     <string name="password">Mot de passe</string>
-    <string name="server_hint">https://votre-serveur.fr</string>
+    <string name="server_hint">https://votre-serveur.fr/api/index.php</string>
     <string name="username_hint">Votre identifiant</string>
     <string name="password_hint">••••••••••••••••</string>
     <string name="connect">Se connecter</string>

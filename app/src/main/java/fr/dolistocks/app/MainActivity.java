@@ -57,6 +57,7 @@ public class MainActivity extends FragmentActivity {
             NetworkInfo network = manager.getActiveNetworkInfo();
             available = network != null && network.isConnected();
         }
+        if (!available && getSharedPreferences("tablet", 0).getBoolean("initialized", false)) manualOffline = true;
         boolean online = available && !manualOffline;
         if (!Boolean.valueOf(online).equals(connected.getValue())) {
             connected.setValue(online);
@@ -71,6 +72,7 @@ public class MainActivity extends FragmentActivity {
     protected void onCreate(Bundle savedInstanceState) {
         manualOffline = savedInstanceState != null && savedInstanceState.getBoolean(MANUAL_OFFLINE);
         super.onCreate(savedInstanceState);
+        findViewById(R.id.back).setOnClickListener(button -> getOnBackPressedDispatcher().onBackPressed());
         findViewById(R.id.navigation_menu).setOnClickListener(this::showNavigation);
         getSupportFragmentManager().addOnBackStackChangedListener(this::updateHeader);
         updateHeader();
@@ -79,6 +81,8 @@ public class MainActivity extends FragmentActivity {
     private void updateHeader() {
         Fragment page = getSupportFragmentManager().findFragmentById(R.id.page);
         findViewById(R.id.navigation_menu).setVisibility(page instanceof WorkflowFragment ? View.VISIBLE : View.GONE);
+        findViewById(R.id.back).setVisibility(getSupportFragmentManager().getBackStackEntryCount() > 0 && !(page instanceof HomeFragment) ? View.VISIBLE : View.GONE);
+        ((TextView) findViewById(R.id.company_name)).setText(getSharedPreferences("tablet", 0).getString("company", getString(R.string.app_name)));
         boolean showStatus = page instanceof SyncFragment || page instanceof ReadyFragment
                 || page instanceof WorkflowFragment;
         TextView status = findViewById(R.id.connection_status);
@@ -100,6 +104,20 @@ public class MainActivity extends FragmentActivity {
                     setManualOffline(!manualOffline);
                     return true;
                 });
+        menu.getMenu().add(R.string.stock_history).setOnMenuItemClickListener(item -> {
+            org.json.JSONArray history = fr.dolistocks.app.data.demo.StockHistory.read(this);
+            String[] lines = new String[history.length()];
+            java.text.DateFormat format = java.text.DateFormat.getDateTimeInstance();
+            for (int index = 0; index < lines.length; index++) {
+                org.json.JSONArray row = history.optJSONArray(lines.length - index - 1);
+                lines[index] = row.optString(4) + "\n" + getString(R.string.history_detail,
+                        format.format(new java.util.Date(row.optLong(0))), row.optString(1),
+                        row.optString(2), row.optInt(3));
+            }
+            new android.app.AlertDialog.Builder(this).setTitle(R.string.stock_history)
+                    .setItems(lines, null).setPositiveButton(android.R.string.ok, null).show();
+            return true;
+        });
         menu.show();
     }
 

@@ -20,6 +20,10 @@ public final class PendingFragment extends WorkflowFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         super.onViewCreated(view, state);
+        view.findViewById(R.id.select_all).setOnClickListener(button -> {
+            session.selected.addAll(session.queue);
+            render();
+        });
         view.findViewById(R.id.edit_list).setOnClickListener(button -> {
             session.edit(session.selected.iterator().next());
             Bundle args = new Bundle();
@@ -57,6 +61,8 @@ public final class PendingFragment extends WorkflowFragment {
     /** TODO : remplacer les résultats illustratifs par la réponse du module Dolibarr. */
     private void simulateSend() {
         session.results.clear();
+        long sentAt = System.currentTimeMillis();
+        org.json.JSONArray history = new org.json.JSONArray();
         for (StockList list : session.selected) {
             Map<String, String> report = new LinkedHashMap<>();
             Map<String, Integer> levels = session.stockAt(list.warehouse);
@@ -78,6 +84,8 @@ public final class PendingFragment extends WorkflowFragment {
                 levels.put(reference, (int) after);
                 report.put(reference, summary + getString(R.string.sent_ok) + "\n"
                         + getString(R.string.stock_change, before, after));
+                history.put(new org.json.JSONArray().put(sentAt).put(list.label).put(list.warehouse)
+                        .put(line.getValue().intValue()).put(reference));
                 lines.remove();
             }
             if (session.editing == list) {
@@ -87,6 +95,7 @@ public final class PendingFragment extends WorkflowFragment {
             session.results.put(list, report);
             if (list.lines.isEmpty()) session.queue.remove(list);
         }
+        fr.dolistocks.app.data.demo.StockHistory.append(requireContext(), history);
         session.selected.clear();
     }
 
@@ -127,6 +136,7 @@ public final class PendingFragment extends WorkflowFragment {
     private void updateActions() {
         View view = requireView();
         int count = session.selected.size();
+        view.findViewById(R.id.select_all).setEnabled(count < session.queue.size());
         view.findViewById(R.id.edit_list).setEnabled(count == 1);
         view.findViewById(R.id.delete_lists).setEnabled(count > 0);
         TextView send = view.findViewById(R.id.send_lists);

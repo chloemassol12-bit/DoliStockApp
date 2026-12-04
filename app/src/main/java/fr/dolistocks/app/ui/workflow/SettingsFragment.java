@@ -37,22 +37,24 @@ public final class SettingsFragment extends WorkflowFragment {
                         .putInt("default_depot", position).apply();
             }
         });
-        view.findViewById(R.id.settings_sync).setOnClickListener(button -> open(SyncFragment.class));
-        view.findViewById(R.id.change_account).setOnClickListener(button -> {
+
+        view.findViewById(R.id.change_account).setOnClickListener(button -> new android.app.AlertDialog.Builder(requireContext())
+                .setMessage(R.string.confirm_account).setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.change_account, (dialog, which) -> {
             session.selected.clear();
             host().setManualOffline(false);
-            requireContext().getSharedPreferences("tablet", 0).edit().remove("initialized").apply();
+            requireContext().getSharedPreferences("tablet", 0).edit().remove("company").remove("account").remove("initialized").apply();
             FragmentManager manager = getParentFragmentManager();
             manager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
             manager.beginTransaction().replace(R.id.page, LoginFragment.class, null).commit();
-        });
+        }).show());
         observeNetwork();
     }
 
     @Override
     protected void networkChanged(boolean connected) {
         for (int id : new int[]{R.id.account_label, R.id.account_name, R.id.key_label,
-                R.id.masked_key, R.id.settings_sync}) {
+                R.id.masked_key}) {
             requireView().findViewById(id).setVisibility(connected ? View.VISIBLE : View.GONE);
         }
     }

@@ -23,6 +23,8 @@ import fr.dolistocks.app.data.demo.DemoStock;
 import fr.dolistocks.app.ui.entry.EntryFragment;
 
 public final class ArticlesFragment extends WorkflowFragment {
+    private String previousReference = "";
+
     public ArticlesFragment() { super(R.layout.fragment_articles); }
 
     @Override
@@ -37,6 +39,13 @@ public final class ArticlesFragment extends WorkflowFragment {
                 ? R.string.mode_replace : R.string.mode_add)) + "\n" + session.draft.heading());
         ((Button) view.findViewById(R.id.add_line)).setText(session.draft.replace
                 ? R.string.replace_line : R.string.add_line);
+        view.findViewById(R.id.catalog).setOnClickListener(button -> {
+            String[] keys = DemoStock.CATALOG.keySet().toArray(new String[0]);
+            String[] labels = new String[keys.length];
+            for (int index = 0; index < keys.length; index++) labels[index] = articleIdentity(keys[index]);
+            new AlertDialog.Builder(requireContext()).setTitle(R.string.catalog_access)
+                    .setItems(labels, (dialog, index) -> pick(keys[index])).show();
+        });
         bindQuantityButtons(view, this::reference);
         EditText reference = view.findViewById(R.id.reference);
         EditText amount = view.findViewById(R.id.quantity);
@@ -61,6 +70,7 @@ public final class ArticlesFragment extends WorkflowFragment {
     }
 
     private void pick(String reference) {
+        previousReference = "";
         ((EditText) requireView().findViewById(R.id.reference)).setText(reference);
         requireView().findViewById(R.id.quantity).requestFocus();
     }
@@ -74,6 +84,14 @@ public final class ArticlesFragment extends WorkflowFragment {
         View root = requireView();
         TextView details = root.findViewById(R.id.article_details);
         String key = reference();
+        Integer saved = session.draft.lines.get(key);
+        if (!key.equals(previousReference)) {
+            boolean leavingSavedLine = session.draft.lines.containsKey(previousReference);
+            previousReference = key;
+            EditText quantity = root.findViewById(R.id.quantity);
+            if (saved != null) quantity.setText(String.valueOf(saved));
+            else if (leavingSavedLine) quantity.setText("");
+        }
         boolean known = DemoStock.CATALOG.containsKey(key);
         int value = positiveQuantity(root.findViewById(R.id.quantity));
         boolean valid = value > 0 && !key.isEmpty() && (!online() || known);
@@ -92,6 +110,7 @@ public final class ArticlesFragment extends WorkflowFragment {
         } else if (online() && key.length() >= 3 && !showMatches(key)) {
             preview = getString(R.string.no_match);
         }
+        if (saved != null) preview += (preview.isEmpty() ? "" : "\n") + getString(R.string.existing_line, saved);
         details.setVisibility(preview.isEmpty() ? View.GONE : View.VISIBLE);
         if (!preview.contentEquals(details.getText())) details.setText(preview);
         root.findViewById(R.id.add_line).setEnabled(valid);
@@ -189,8 +208,24 @@ public final class ArticlesFragment extends WorkflowFragment {
                 .setView(editor).setPositiveButton(R.string.save, null)
                 .setNegativeButton(android.R.string.cancel, null)
                 .setNeutralButton(R.string.remove, (current, which) -> {
-                    session.draft.lines.remove(key);
-                    renderLines();
+                    if (session.draft.lines.size() == 1) {
+                        new AlertDialog.Builder(requireContext()).setMessage(R.string.empty_question)
+                                .setPositiveButton(R.string.keep_list, (d, w) -> {
+                                    session.draft.lines.clear();
+                                    session.saveDraft();
+                                    open(PendingFragment.class);
+                                }).setNegativeButton(R.string.discard_list, (d, w) -> {
+                                    session.queue.remove(session.editing);
+                                    session.selected.remove(session.editing);
+                                    session.editing = null;
+                                    session.draft = null;
+                                    open(PendingFragment.class);
+                                }).show();
+                    } else {
+                        session.draft.lines.remove(key);
+                        renderLines();
+                        updatePreview();
+                    }
                 }).create();
         dialog.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(button -> {

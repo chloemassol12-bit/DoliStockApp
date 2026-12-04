@@ -31,12 +31,55 @@ public final class LoginFragment extends Fragment {
                 Toast.makeText(requireContext(), R.string.sync_required, Toast.LENGTH_SHORT).show();
                 return;
             }
+            android.widget.EditText server = view.findViewById(R.id.server);
+            String base = server.getText().toString().trim().replaceAll("/+$", "");
+            String username = ((android.widget.EditText) view.findViewById(R.id.username)).getText().toString();
+            String secret = ((android.widget.EditText) view.findViewById(R.id.password)).getText().toString();
+            if (online && base.isEmpty() && (!username.isEmpty() || !secret.isEmpty())) {
+                server.setError(getString(R.string.server_hint));
+                return;
+            }
+            if (online && !base.isEmpty()) {
+                android.net.Uri uri = android.net.Uri.parse(base);
+                if (!"https".equals(uri.getScheme()) || uri.getHost() == null || !base.endsWith("/api/index.php")
+                        || uri.getQuery() != null || uri.getFragment() != null || uri.getUserInfo() != null) {
+                    server.setError(getString(R.string.server_hint));
+                    return;
+                }
+                button.setEnabled(false);
+                new Thread(() -> {
+                    String company = null;
+                    try {
+                        company = CompanyApi.fetch(base, username, secret);
+                    } catch (Exception unavailable) {
+                        // La vue présente l’erreur sans exposer les identifiants.
+                    }
+                    String result = company;
+                    new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                        if (getView() != view) return;
+                        button.setEnabled(true);
+                        if (result == null) {
+                            server.setError(getString(R.string.company_error));
+                            return;
+                        }
+                        requireContext().getSharedPreferences("tablet", 0).edit()
+                                .putString("company", result).putString("account", base + "|" + username).apply();
+                        advance(true);
+                    });
+                }).start();
+                return;
+            }
+            if (online) requireContext().getSharedPreferences("tablet", 0).edit().remove("account").remove("company").apply();
+            advance(online);
+        });
+    }
+
+    private void advance(boolean online) {
             getParentFragmentManager().beginTransaction()
                         .setReorderingAllowed(true)
                         .setTransition(androidx.fragment.app.FragmentTransaction.TRANSIT_FRAGMENT_FADE)
                         .replace(R.id.page, online ? SyncFragment.class : HomeFragment.class, null)
                         .addToBackStack(null)
                         .commit();
-        });
     }
 }
