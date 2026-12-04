@@ -39,7 +39,9 @@ public final class SettingsFragment extends WorkflowFragment {
         });
 
         view.findViewById(R.id.change_account).setOnClickListener(button -> new android.app.AlertDialog.Builder(requireContext())
-                .setMessage(R.string.confirm_account).setNegativeButton(android.R.string.cancel, null)
+                .setTitle(R.string.change_account)
+                .setMessage(R.string.confirm_account)
+                .setNegativeButton(R.string.cancel_send, null)
                 .setPositiveButton(R.string.change_account, (dialog, which) -> {
             session.selected.clear();
             host().setManualOffline(false);

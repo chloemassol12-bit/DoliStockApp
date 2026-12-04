@@ -110,20 +110,6 @@ public class MainActivity extends FragmentActivity {
                     setManualOffline(!manualOffline);
                     return true;
                 });
-        menu.getMenu().add(R.string.stock_history).setOnMenuItemClickListener(item -> {
-            org.json.JSONArray history = fr.dolistocks.app.data.demo.StockHistory.read(this);
-            String[] lines = new String[history.length()];
-            java.text.DateFormat format = java.text.DateFormat.getDateTimeInstance();
-            for (int index = 0; index < lines.length; index++) {
-                org.json.JSONArray row = history.optJSONArray(lines.length - index - 1);
-                lines[index] = row.optString(4) + "\n" + getString(R.string.history_detail,
-                        format.format(new java.util.Date(row.optLong(0))), row.optString(1),
-                        row.optString(2), row.optInt(3));
-            }
-            new android.app.AlertDialog.Builder(this).setTitle(R.string.stock_history)
-                    .setItems(lines, null).setPositiveButton(android.R.string.ok, null).show();
-            return true;
-        });
         menu.show();
     }
 
