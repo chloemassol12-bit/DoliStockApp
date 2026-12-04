@@ -42,6 +42,7 @@
             android:imeOptions="actionDone" />
         <TextView
             style="@style/LoginLabel"
+            android:id="@+id/entry_mode_label"
             android:text="@string/entry_mode"
             android:labelFor="@+id/entry_mode" />
         <RadioGroup
@@ -65,6 +66,7 @@
         </RadioGroup>
         <TextView
             style="@style/LoginLabel"
+            android:id="@+id/entry_mode_help"
             android:text="@string/entry_help" />
         <Button
             style="@style/StockPrimary"

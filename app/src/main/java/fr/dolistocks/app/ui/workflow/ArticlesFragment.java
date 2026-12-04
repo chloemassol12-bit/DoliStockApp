@@ -206,7 +206,7 @@ public final class ArticlesFragment extends WorkflowFragment {
         amount.setText(String.valueOf(session.draft.lines.get(key)));
         AlertDialog dialog = new AlertDialog.Builder(requireContext()).setTitle(R.string.edit_quantity)
                 .setView(editor).setPositiveButton(R.string.save, null)
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.cancel_send, null)
                 .setNeutralButton(R.string.remove, (current, which) -> {
                     if (session.draft.lines.size() == 1) {
                         new AlertDialog.Builder(requireContext()).setMessage(R.string.empty_question)
@@ -245,6 +245,7 @@ public final class ArticlesFragment extends WorkflowFragment {
     @Override
     protected void networkChanged(boolean connected) {
         View root = requireView();
+        root.findViewById(R.id.catalog).setVisibility(connected ? View.GONE : View.VISIBLE);
         ((TextView) root.findViewById(R.id.article_title)).setText(connected ? R.string.article_title : R.string.offline_entry);
         ((TextView) root.findViewById(R.id.stock_note)).setText(connected ? R.string.stock_note : R.string.offline_stock);
         ((TextView) root.findViewById(R.id.reference_label)).setText(connected ? R.string.search_label : R.string.reference_label);

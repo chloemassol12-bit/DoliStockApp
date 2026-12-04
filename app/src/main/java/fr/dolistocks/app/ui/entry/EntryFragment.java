@@ -34,8 +34,9 @@ public final class EntryFragment extends WorkflowFragment {
             return;
         }
         if (edit) {
-            view.findViewById(R.id.entry_replace).setEnabled(false);
-            view.findViewById(R.id.entry_add).setEnabled(false);
+            view.findViewById(R.id.entry_mode).setVisibility(View.GONE);
+            view.findViewById(R.id.entry_mode_label).setVisibility(View.GONE);
+            view.findViewById(R.id.entry_mode_help).setVisibility(View.GONE);
             ((TextView) view.findViewById(R.id.entry_heading)).setText(R.string.modify_heading);
             ((TextView) view.findViewById(R.id.add_articles)).setText(R.string.modify_articles);
             view.findViewById(R.id.save_header).setVisibility(View.VISIBLE);

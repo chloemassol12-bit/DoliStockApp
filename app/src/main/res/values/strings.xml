@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">DoliStocks</string>
     <string name="login_title">Connexion</string>
-    <string name="server">Serveur Dolibarr</string>
+    <string name="server">API Dolibarr</string>
     <string name="username">Utilisateur</string>
     <string name="password">Mot de passe</string>
     <string name="server_hint">https://votre-serveur.fr/api/index.php</string>

@@ -74,7 +74,13 @@ public class MainActivity extends FragmentActivity {
         super.onCreate(savedInstanceState);
         findViewById(R.id.back).setOnClickListener(button -> getOnBackPressedDispatcher().onBackPressed());
         findViewById(R.id.navigation_menu).setOnClickListener(this::showNavigation);
-        getSupportFragmentManager().addOnBackStackChangedListener(this::updateHeader);
+        getSupportFragmentManager().registerFragmentLifecycleCallbacks(
+                new androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks() {
+                    @Override
+                    public void onFragmentResumed(androidx.fragment.app.FragmentManager manager, Fragment fragment) {
+                        updateHeader();
+                    }
+                }, false);
         updateHeader();
     }
 

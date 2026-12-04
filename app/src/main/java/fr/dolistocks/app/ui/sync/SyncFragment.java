@@ -24,12 +24,12 @@ public final class SyncFragment extends Fragment {
                 connected -> view.findViewById(R.id.sync_now).setEnabled(connected));
         view.findViewById(R.id.sync_now).setOnClickListener(button -> {
             requireContext().getSharedPreferences("tablet", 0).edit().putBoolean("initialized", true).apply();
-            getParentFragmentManager().beginTransaction()
+            androidx.fragment.app.FragmentTransaction transaction = getParentFragmentManager().beginTransaction()
                         .setReorderingAllowed(true)
                         .setTransition(androidx.fragment.app.FragmentTransaction.TRANSIT_FRAGMENT_FADE)
-                        .replace(R.id.page, ReadyFragment.class, null)
-                        .addToBackStack(null)
-                        .commit();
+                        .replace(R.id.page, ReadyFragment.class, null);
+            if (getParentFragmentManager().getBackStackEntryCount() > 0) transaction.addToBackStack(null);
+            transaction.commit();
         });
     }
 }
