@@ -38,3 +38,29 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
 }
+
+def javaSources = fileTree('src') { include '**/*.java' }
+def checkJavaLineLength = tasks.register('checkJavaLineLength') {
+    group = 'verification'
+    description = 'Vérifie la limite de 80 colonnes des sources Java.'
+    inputs.files(javaSources)
+    doLast {
+        def violations = []
+        javaSources.each { source ->
+            source.eachLine('UTF-8') { line, number ->
+                int width = 0
+                line.codePoints().forEach { ch ->
+                    width += ch == 9 ? 4 - width % 4 : 1
+                }
+                if (width > 80) {
+                    violations << "${source}:${number} (${width} colonnes)"
+                }
+            }
+        }
+        if (!violations.empty) {
+            throw new GradleException(violations.sort().join('\n'))
+        }
+    }
+}
+
+tasks.named('check') { dependsOn checkJavaLineLength }
