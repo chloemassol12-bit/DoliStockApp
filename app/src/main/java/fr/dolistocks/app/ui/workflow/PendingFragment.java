@@ -14,7 +14,9 @@ import androidx.annotation.Nullable;
 import fr.dolistocks.app.R;
 import fr.dolistocks.app.data.demo.DemoStock.StockList;
 
+/** Présente les listes en attente et les actions de modification, de suppression et d’envoi. */
 public final class PendingFragment extends WorkflowFragment {
+    /** Crée l’écran des listes à envoyer. */
     public PendingFragment() { super(R.layout.fragment_pending); }
 
     @Override
@@ -67,7 +69,7 @@ public final class PendingFragment extends WorkflowFragment {
         ConfirmationFragment.create(delete, message.toString()).show(getChildFragmentManager(), "confirm");
     }
 
-    /** TODO : remplacer les résultats illustratifs par la réponse du module Dolibarr. */
+    /** Applique les comptages au stock de démonstration et conserve les rejets dans la file. */
     private void simulateSend() {
         session.results.clear();
         long sentAt = System.currentTimeMillis();

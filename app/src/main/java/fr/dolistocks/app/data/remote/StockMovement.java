@@ -14,9 +14,24 @@ final class StockMovement {
 
     /** Accès JSON utilisé pour consulter ou créer un mouvement de stock. */
     interface DolibarrRequest {
+        /**
+         * Interroge une ressource de l’API Dolibarr.
+         *
+         * @param path chemin relatif à l’API
+         * @param body corps JSON du POST, ou {@code null} pour un GET
+         * @return réponse de l’API
+         * @throws Exception si la requête échoue
+         */
         String request(String path, JSONObject body) throws Exception;
     }
 
+    /**
+     * Rapproche la ligne par UUID puis applique l’écart au stock du dépôt si nécessaire.
+     *
+     * @param api transport des requêtes Dolibarr
+     * @param line comptage à appliquer
+     * @throws Exception si le stock est illisible ou si le mouvement ne peut pas être confirmé
+     */
     static void apply(DolibarrRequest api, InventoryLine line) throws Exception {
         // Si la réponse précédente a été perdue, retrouver le mouvement avant toute écriture.
         String filter = URLEncoder.encode("(t.inventorycode:=:'" + line.uuid + "')", "UTF-8");

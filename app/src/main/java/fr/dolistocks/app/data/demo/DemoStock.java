@@ -9,47 +9,89 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Données de démonstration partagées pendant la session, y compris après rotation. */
+/** Conserve le catalogue, les brouillons et les listes à envoyer pendant la vie de l’activité. */
 public final class DemoStock extends ViewModel {
+    /** Désignations des produits indexées par référence. */
     public final Map<String, String> catalog = new LinkedHashMap<>();
 
 
+    /** Regroupe les quantités comptées dans un seul dépôt selon le mode choisi à la création. */
     public static final class StockList {
+        /** Identifiant stable de la liste entre deux enregistrements. */
         public String uuid = java.util.UUID.randomUUID().toString();
+        /** Motifs des rejets indexés par référence. */
         public final Map<String,String> rejections = new LinkedHashMap<>();
+        /** Identifiants des lignes utilisés pour rapprocher les mouvements lors d’un nouvel envoi. */
         public final Map<String,String> lineIds = new LinkedHashMap<>();
+        /** Libellé choisi pour la liste. */
         public final String label;
+        /** Nom du dépôt de la liste. */
         public final String warehouse;
+        /** Vrai si la quantité comptée représente le stock cible. */
         public final boolean replace;
+        /** Quantités saisies par référence dans l’ordre de saisie. */
         public final Map<String, Integer> lines = new LinkedHashMap<>();
 
+        /**
+         * Crée une liste vide pour un dépôt.
+         *
+         * @param label libellé de la liste
+         * @param warehouse dépôt auquel s’applique le comptage
+         * @param replace vrai pour fixer le stock à la quantité comptée, faux pour l’incrémenter
+         */
         public StockList(String label, String warehouse, boolean replace) {
             this.label = label;
             this.warehouse = warehouse;
             this.replace = replace;
         }
 
+        /**
+         * Compose le titre affiché dans la file.
+         *
+         * @return libellé de la liste suivi du dépôt
+         */
         public String heading() {
             return label + " · " + warehouse;
         }
     }
 
+    /** Listes en attente pour le compte actif. */
     public final List<StockList> queue = new ArrayList<>();
+    /** Listes sélectionnées pour la prochaine action groupée. */
     public final Set<StockList> selected = new LinkedHashSet<>();
+    /** Résultats du dernier envoi par liste et par référence. */
     public final Map<StockList, Map<String, String>> results = new LinkedHashMap<>();
     private final Map<String, Map<String, Integer>> warehouseStocks = new LinkedHashMap<>();
+    /** Brouillon de saisie courant, éventuellement {@code null}. */
     public StockList draft;
+    /** Liste d’origine lors d’une modification, éventuellement {@code null}. */
     public StockList editing;
+    /** Libellé du dernier brouillon enregistré. */
     public String latestLabel;
+    /** Nombre de références dans le dernier brouillon enregistré. */
     public int latestLines;
 
+    /** Identifiants Dolibarr indexés par nom de dépôt. */
     public final Map<String,Integer> warehouses = new LinkedHashMap<>();
+    /** Références des produits indexées par référence normalisée ou code-barres. */
     public final Map<String,String> aliases = new LinkedHashMap<>();
     private fr.dolistocks.app.data.local.InventoryFile inventoryFile;
     private String account;
+    /** Vrai pendant le traitement d’un envoi. */
     public boolean sending;
+    /**
+     * Indique si la session est associée à un compte Dolibarr.
+     *
+     * @return vrai si un identifiant de compte est présent
+     */
     public boolean real() { return account != null && !account.isEmpty(); }
 
+    /**
+     * Charge la file du compte actif lors d’un changement de compte et actualise son catalogue.
+     *
+     * @param context contexte donnant accès aux données locales
+     * @throws IllegalStateException si la file persistée est illisible
+     */
     public void attach(android.content.Context context) {
         String current = fr.dolistocks.app.data.local.MobileStore.account(context);
         if (!current.equals(account)) {
@@ -111,6 +153,11 @@ public final class DemoStock extends ViewModel {
         }
     }
 
+    /**
+     * Enregistre la file et attribue un UUID aux lignes qui en sont dépourvues.
+     *
+     * @throws IllegalStateException si la sauvegarde échoue
+     */
     public void persist() {
         org.json.JSONArray data = new org.json.JSONArray();
         try {
@@ -137,6 +184,12 @@ public final class DemoStock extends ViewModel {
         queue.add(second);
     }
 
+    /**
+     * Consulte les quantités disponibles dans le catalogue local.
+     *
+     * @param warehouse nom du dépôt
+     * @return quantités par référence pour ce dépôt
+     */
     public Map<String, Integer> stockAt(String warehouse) {
         Map<String, Integer> levels = warehouseStocks.get(warehouse);
         if (levels == null) {
@@ -149,11 +202,21 @@ public final class DemoStock extends ViewModel {
         return levels;
     }
 
+    /**
+     * Commence une saisie à partir de l’en-tête fourni.
+     *
+     * @param header liste utilisée comme nouveau brouillon
+     */
     public void start(StockList header) {
         editing = null;
         draft = header;
     }
 
+    /**
+     * Ouvre une copie modifiable des lignes et des rejets.
+     *
+     * @param original liste en attente à modifier
+     */
     public void edit(StockList original) {
         start(new StockList(original.label, original.warehouse, original.replace));
         editing = original;
@@ -161,6 +224,11 @@ public final class DemoStock extends ViewModel {
         draft.rejections.putAll(original.rejections);
     }
 
+    /**
+     * Enregistre le brouillon dans la file et le rouvre pour la suite de la saisie.
+     *
+     * @throws IllegalStateException si la file ne peut pas être enregistrée
+     */
     public void saveDraft() {
         if (editing != null && queue.contains(editing)) {
             queue.set(queue.indexOf(editing), draft);

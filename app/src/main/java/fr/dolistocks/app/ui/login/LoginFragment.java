@@ -16,6 +16,7 @@ import android.widget.Toast;
 /** Présente le formulaire de première connexion à Dolibarr. */
 public final class LoginFragment extends Fragment {
 
+    /** Crée l’écran de première connexion. */
     public LoginFragment() {
         super(R.layout.fragment_login);
     }

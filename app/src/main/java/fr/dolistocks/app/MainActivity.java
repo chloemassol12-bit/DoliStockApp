@@ -31,6 +31,7 @@ import fr.dolistocks.app.ui.workflow.WorkflowFragment;
 public class MainActivity extends FragmentActivity {
     private static final String MANUAL_OFFLINE = "manual_offline";
     private boolean manualOffline;
+    /** Disponibilité du réseau pour la session, compte tenu du choix hors ligne. */
     public final MutableLiveData<Boolean> connected = new MutableLiveData<>();
     private final BroadcastReceiver networkReceiver = new BroadcastReceiver() {
         @Override
@@ -71,6 +72,7 @@ public class MainActivity extends FragmentActivity {
         }
     }
 
+    /** Crée l’activité qui héberge les fragments de DoliStocks. */
     public MainActivity() {
         super(R.layout.activity_main);
     }
@@ -124,7 +126,11 @@ public class MainActivity extends FragmentActivity {
         menu.show();
     }
 
-    /** Conserve le choix hors ligne même si le réseau redevient disponible. */
+    /**
+     * Actualise le mode de connexion choisi par l’utilisateur.
+     *
+     * @param enabled vrai pour travailler hors ligne, faux pour utiliser le réseau disponible
+     */
     public void setManualOffline(boolean enabled) {
         manualOffline = enabled;
         refreshNetwork();

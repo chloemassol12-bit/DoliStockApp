@@ -9,11 +9,19 @@ import androidx.fragment.app.DialogFragment;
 import fr.dolistocks.app.MainActivity;
 import fr.dolistocks.app.R;
 
+/** Demande confirmation avant l’envoi ou la suppression des listes sélectionnées. */
 public final class ConfirmationFragment extends DialogFragment {
     static final String REQUEST = "confirm_selection";
     static final String DELETE = "delete";
     private static final String MESSAGE = "message";
 
+    /**
+     * Prépare la confirmation d’une action groupée.
+     *
+     * @param delete vrai pour supprimer les listes, faux pour les envoyer
+     * @param message texte présenté à l’utilisateur
+     * @return dialogue configuré pour l’action demandée
+     */
     static ConfirmationFragment create(boolean delete, String message) {
         Bundle args = new Bundle();
         args.putBoolean(DELETE, delete);

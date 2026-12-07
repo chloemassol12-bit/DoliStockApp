@@ -12,6 +12,15 @@ final class InventoryLine {
     final int warehouse;
     final int product;
 
+    /**
+     * Capture les données nécessaires à l’envoi d’une ligne.
+     *
+     * @param list liste propriétaire de la ligne
+     * @param reference référence produit
+     * @param quantity quantité saisie
+     * @param warehouse identifiant Dolibarr du dépôt
+     * @param product identifiant Dolibarr du produit
+     */
     InventoryLine(StockList list, String reference, int quantity, int warehouse, int product) {
         this.list = list;
         this.reference = reference;

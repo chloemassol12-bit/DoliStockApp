@@ -6,20 +6,48 @@ import org.json.*;
 import java.util.UUID;
 import java.nio.charset.StandardCharsets;
 
+/** Gère le catalogue local des produits et des dépôts de chaque compte. */
 public final class MobileStore {
     private MobileStore() {}
+    /**
+     * Lit l’identité du compte actif.
+     *
+     * @param context contexte de l’application
+     * @return identifiant du compte, ou chaîne vide en l’absence de compte
+     */
     public static String account(Context context) {
         return context.getSharedPreferences("tablet", 0).getString("account", "");
     }
+    /**
+     * Ouvre les préférences privées d’un inventaire.
+     *
+     * @param context contexte de l’application
+     * @param account identifiant du compte
+     * @return préférences associées à ce compte
+     */
     public static SharedPreferences file(Context context, String account) {
         String suffix = UUID.nameUUIDFromBytes(account.getBytes(StandardCharsets.UTF_8)).toString();
         return context.getSharedPreferences("inventory_" + suffix, 0);
     }
+    /**
+     * Lit le dernier catalogue enregistré du compte actif.
+     *
+     * @param context contexte de l’application
+     * @return catalogue JSON, vide avant la première synchronisation
+     * @throws IllegalStateException si le catalogue enregistré est invalide
+     */
     public static JSONObject snapshot(Context context) {
         try {
             return new JSONObject(file(context, account(context)).getString("catalog", "{}"));
         } catch (JSONException failure) { throw new IllegalStateException(failure); }
     }
+    /**
+     * Télécharge les dépôts et les produits stockables avec leurs niveaux de stock.
+     *
+     * @param api client Dolibarr authentifié
+     * @return catalogue horodaté prêt à enregistrer
+     * @throws Exception si la lecture de l’API ou le décodage du catalogue échoue
+     */
     public static JSONObject download(fr.dolistocks.app.data.remote.MobileApi api) throws Exception {
         JSONArray depots = api.pages("warehouses");
         JSONArray products = api.pages("products?includestockdata=1");

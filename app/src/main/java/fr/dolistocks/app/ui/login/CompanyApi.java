@@ -16,6 +16,15 @@ final class CompanyApi {
         this.login = login;
     }
 
+    /**
+     * Authentifie l’utilisateur et recherche le nom de sa société.
+     *
+     * @param base URL de base de l’API
+     * @param user identifiant Dolibarr
+     * @param secret mot de passe de l’utilisateur
+     * @return identité et client authentifié, avec repli sur le login si le profil est interdit
+     * @throws Exception si la connexion ou la lecture des métadonnées échoue
+     */
     static CompanyApi fetch(String base, String user, String secret) throws Exception {
         MobileApi api = MobileApi.authenticate(base, user, secret);
         String login = readOptionalField(api, "users/info", "login", user);

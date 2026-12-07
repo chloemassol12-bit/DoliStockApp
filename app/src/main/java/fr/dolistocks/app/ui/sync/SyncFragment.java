@@ -13,6 +13,7 @@ import fr.dolistocks.app.MainActivity;
 /** Présente les données nécessaires à la première utilisation hors ligne. */
 public final class SyncFragment extends Fragment {
 
+    /** Crée l’écran de synchronisation des données hors ligne. */
     public SyncFragment() {
         super(R.layout.fragment_sync);
     }

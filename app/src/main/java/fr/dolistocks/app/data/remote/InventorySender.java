@@ -17,12 +17,23 @@ import java.util.Map;
 public final class InventorySender {
     private InventorySender() {}
 
+    /** Reçoit le résultat global de l’envoi des listes sélectionnées. */
     public interface Completion {
-        /** Reçoit un message en cas d’interruption ou null lorsque toutes les lignes ont un résultat. */
+        /**
+         * Signale la fin du traitement ou une interruption.
+         *
+         * @param error message d’interruption, ou {@code null} si chaque ligne possède un résultat
+         */
         void finished(String error);
     }
 
-    /** Envoie les lignes sélectionnées dans leur ordre et publie le résultat sur le thread principal. */
+    /**
+     * Envoie les lignes sélectionnées dans leur ordre et publie les résultats sur le thread principal.
+     *
+     * @param context contexte du compte connecté
+     * @param session file d’inventaires et sélection courante
+     * @param completion rappel de fin pour le compte actif, ignoré si un envoi est déjà en cours
+     */
     public static void send(Context context, DemoStock session, Completion completion) {
         if (session.sending) return;
         String account = MobileStore.account(context);
@@ -93,7 +104,13 @@ public final class InventorySender {
         }).start();
     }
 
-    /** Enregistre le résultat confirmé d’une ligne et conserve les rejets dans la file. */
+    /**
+     * Enregistre le résultat d’une ligne dans la file locale.
+     *
+     * @param session session propriétaire de la liste
+     * @param line ligne traitée
+     * @param reason motif du rejet, ou {@code null} si la ligne est confirmée
+     */
     static void recordResult(DemoStock session, InventoryLine line, String reason) {
         StockList list = line.list;
         Map<String, String> report = session.results.get(list);

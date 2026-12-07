@@ -10,9 +10,10 @@ import androidx.fragment.app.Fragment;
 import fr.dolistocks.app.R;
 import fr.dolistocks.app.ui.home.HomeFragment;
 
-/** Présente la confirmation de synchronisation du parcours de démonstration. */
+/** Présente les données disponibles après synchronisation et ouvre l’accueil. */
 public final class ReadyFragment extends Fragment {
 
+    /** Crée l’écran de confirmation de la synchronisation. */
     public ReadyFragment() {
         super(R.layout.fragment_ready);
     }

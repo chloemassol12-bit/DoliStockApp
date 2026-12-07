@@ -11,7 +11,9 @@ import fr.dolistocks.app.R;
 import fr.dolistocks.app.data.demo.DemoStock.StockList;
 import fr.dolistocks.app.ui.home.HomeFragment;
 
+/** Présente le résultat du traitement des lignes de chaque inventaire. */
 public final class ResultFragment extends WorkflowFragment {
+    /** Crée l’écran des résultats d’envoi. */
     public ResultFragment() { super(R.layout.fragment_result); }
 
     @Override

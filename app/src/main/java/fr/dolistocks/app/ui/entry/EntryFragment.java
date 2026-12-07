@@ -18,8 +18,10 @@ import fr.dolistocks.app.R;
 
 /** Prépare l’en-tête de la liste avant la saisie des articles. */
 public final class EntryFragment extends WorkflowFragment {
+    /** Argument du fragment indiquant la modification d’une liste existante. */
     public static final String EDIT_MODE = "edit_mode";
 
+    /** Crée l’écran de saisie de l’en-tête d’une liste. */
     public EntryFragment() {
         super(R.layout.fragment_entry);
     }

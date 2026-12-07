@@ -22,9 +22,11 @@ import fr.dolistocks.app.R;
 import fr.dolistocks.app.data.demo.DemoStock;
 import fr.dolistocks.app.ui.entry.EntryFragment;
 
+/** Permet de rechercher un article et de saisir sa quantité dans la liste courante. */
 public final class ArticlesFragment extends WorkflowFragment {
     private String previousReference = "";
 
+    /** Crée l’écran de saisie des articles. */
     public ArticlesFragment() { super(R.layout.fragment_articles); }
 
     @Override

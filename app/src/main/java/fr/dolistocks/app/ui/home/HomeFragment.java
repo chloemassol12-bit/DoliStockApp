@@ -14,9 +14,10 @@ import fr.dolistocks.app.R;
 import fr.dolistocks.app.ui.entry.EntryFragment;
 import fr.dolistocks.app.ui.sync.SyncFragment;
 
-/** Accueil du parcours connecté avec les exemples de listes du prototype. */
+/** Présente les actions de saisie et de synchronisation des inventaires. */
 public final class HomeFragment extends WorkflowFragment {
 
+    /** Crée l’écran d’accueil des inventaires. */
     public HomeFragment() {
         super(R.layout.fragment_home);
     }
