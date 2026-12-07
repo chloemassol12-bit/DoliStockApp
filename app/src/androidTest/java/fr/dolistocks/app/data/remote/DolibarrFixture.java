@@ -18,6 +18,14 @@ public final class DolibarrFixture extends Dispatcher implements Closeable {
     private final MockWebServer server = new MockWebServer();
     private final String user = UUID.randomUUID().toString();
     private volatile JSONObject movement;
+    private final java.util.Map<String, Integer> failures =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Simule un refus HTTP pour le chemin exact demandé. */
+    public void reject(String path, int status) {
+        failures.put(path, status);
+    }
+
     /** Identifiant unique de cette session de test. */
     public String login() {
         return user;
@@ -44,6 +52,8 @@ public final class DolibarrFixture extends Dispatcher implements Closeable {
 
     @Override public MockResponse dispatch(RecordedRequest request) {
         String path = request.getRequestUrl().encodedPath();
+        Integer failure = failures.get(path);
+        if (failure != null) return reply(failure, "{}");
         try {
             if (path.endsWith("/login")) {
                 JSONObject form = new JSONObject(request.getBody().readUtf8());

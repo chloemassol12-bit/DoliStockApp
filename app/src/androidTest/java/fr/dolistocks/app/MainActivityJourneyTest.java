@@ -248,10 +248,46 @@ public class MainActivityJourneyTest {
                 .perform(click());
         assertLabel(R.id.account_name, api.login());
         press(R.id.change_account);
-        confirm();
+        onView(withId(android.R.id.button1)).inRoot(isDialog())
+                .check(androidx.test.espresso.assertion.ViewAssertions.matches(
+                        withText(R.string.change_account)))
+                .perform(click());
         await(R.id.connect);
         assertFalse(context.getSharedPreferences("tablet", 0)
                 .contains("account"));
+    }
+
+    private void removeOnlyLine(int decision) {
+        signIn();
+        createList(false);
+        saveLine("PIN", "2");
+        pressRow(R.id.queued, 0);
+        press(R.id.edit_list);
+        await(R.id.save_header);
+        press(R.id.add_articles);
+        await(R.id.lines);
+        pressRow(R.id.lines, 0);
+        onView(withId(android.R.id.button3)).inRoot(isDialog())
+                .perform(click());
+        onView(withText(decision)).inRoot(isDialog()).perform(click());
+        await(R.id.queued);
+    }
+
+    @Test public void keepEmptyListAfterRemovingLastArticle() {
+        removeOnlyLine(R.string.keep_list);
+        pressRow(R.id.queued, 0);
+        press(R.id.edit_list);
+        await(R.id.save_header);
+        press(R.id.add_articles);
+        await(R.id.lines);
+        activity.onActivity(a -> assertEquals(0,
+                ((LinearLayout) a.findViewById(R.id.lines)).getChildCount()));
+    }
+
+    @Test public void discardEmptyListAfterRemovingLastArticle() {
+        removeOnlyLine(R.string.discard_list);
+        activity.onActivity(a ->
+                assertFalse(a.findViewById(R.id.select_all).isEnabled()));
     }
 
     @Test public void demoReportsSuccessAndUnknownProductSeparately() {
