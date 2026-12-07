@@ -1,10 +1,18 @@
 package fr.dolistocks.app.data.remote;
 
-import java.io.*;
-import java.net.*;
-import java.nio.charset.StandardCharsets;
-import org.json.*;
+import android.content.Context;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** Client JSON de l’API native Dolibarr associé à une instance et une session. */
 public final class MobileApi {
     public static final String TEST_BASE = "http://doli-info.iut-rodez.fr/dolibarr2026-SAEGD2/htdocs/api/index.php";
     public final String base;
@@ -15,6 +23,7 @@ public final class MobileApi {
         this.token = token;
     }
 
+    /** Effectue une lecture GET ou un POST JSON lorsque le corps est renseigné. */
     public String request(String path, JSONObject body) throws Exception {
         URL url = new URL(base + "/" + path);
         if (!"https".equals(url.getProtocol()) && !TEST_BASE.equals(base)) throw new IOException("HTTPS requis");
@@ -34,7 +43,7 @@ public final class MobileApi {
                 try (OutputStream out = connection.getOutputStream()) { out.write(bytes); }
             }
             int status = connection.getResponseCode();
-            if (status < 200 || status >= 300) throw new IOException("Dolibarr HTTP " + status);
+            if (status < 200 || status >= 300) throw new DolibarrHttpException(status);
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
                 StringBuilder data = new StringBuilder();
                 String line;
@@ -44,6 +53,7 @@ public final class MobileApi {
         } finally { connection.disconnect(); }
     }
 
+    /** Récupère les pages dans un ordre stable, y compris si la dernière est vide. */
     public JSONArray pages(String resource) throws Exception {
         JSONArray result = new JSONArray();
         for (int page = 0; ; page++) {
@@ -54,6 +64,7 @@ public final class MobileApi {
         }
     }
 
+    /** Échange les identifiants contre la clé utilisée par les appels de cette session. */
     public static MobileApi authenticate(String base, String username, String password) throws Exception {
         if (username.trim().isEmpty() || password.isEmpty()) throw new IOException("Identifiants requis");
         JSONObject credentials = new JSONObject().put("login", username).put("password", password);
@@ -63,11 +74,10 @@ public final class MobileApi {
         if (!(key instanceof String) || ((String) key).trim().isEmpty()) {
             throw new IOException("Clé de session absente");
         }
-        String token = (String) key;
-        return new MobileApi(base, token);
+        return new MobileApi(base, (String) key);
     }
 
-    public void remember(android.content.Context context) throws Exception {
+    public void remember(Context context) throws Exception {
         SessionKey.save(context, token);
     }
 

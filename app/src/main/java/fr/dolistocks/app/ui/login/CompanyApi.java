@@ -1,8 +1,10 @@
 package fr.dolistocks.app.ui.login;
 
 import fr.dolistocks.app.data.remote.MobileApi;
+import fr.dolistocks.app.data.remote.DolibarrHttpException;
 import org.json.JSONObject;
 
+/** Identité et société accessibles à l’utilisateur authentifié. */
 final class CompanyApi {
     final MobileApi api;
     final String name;
@@ -16,21 +18,19 @@ final class CompanyApi {
 
     static CompanyApi fetch(String base, String user, String secret) throws Exception {
         MobileApi api = MobileApi.authenticate(base, user, secret);
-        String login;
-        try {
-            login = new JSONObject(api.request("users/info", null)).getString("login");
-        } catch (java.io.IOException denied) {
-            if (!"Dolibarr HTTP 403".equals(denied.getMessage())) throw denied;
-            // Dolibarr a déjà authentifié cet identifiant, même sans droit de lecture du profil.
-            login = user;
-        }
-        String name;
-        try {
-            name = new JSONObject(api.request("setup/company", null)).getString("name");
-        } catch (java.io.IOException denied) {
-            if (!"Dolibarr HTTP 403".equals(denied.getMessage())) throw denied;
-            name = login;
-        }
+        String login = readOptionalField(api, "users/info", "login", user);
+        String name = readOptionalField(api, "setup/company", "name", login);
         return new CompanyApi(api, name, login);
+    }
+
+    /** Un profil facultatif peut être interdit à un utilisateur déjà authentifié. */
+    private static String readOptionalField(MobileApi api, String path, String field, String fallback)
+            throws Exception {
+        try {
+            return new JSONObject(api.request(path, null)).getString(field);
+        } catch (DolibarrHttpException error) {
+            if (error.getStatus() == 403) return fallback;
+            throw error;
+        }
     }
 }

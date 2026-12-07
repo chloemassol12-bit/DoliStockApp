@@ -42,4 +42,6 @@ Le document de référence du projet est l’[étude de faisabilité DoliStock 2
 
 ## Vérification
 
-Depuis la racine sous Windows, exécuter `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest`. Installer la variante debug, ouvrir la page, vérifier le formulaire et le comparer au cadre Figma sur téléphone et tablette.
+Depuis la racine sous Windows, exécuter `.\gradlew.bat :app:assembleDebug :app:testQaUnitTest`. Les tests JUnit 4 sur la JVM simulent Dolibarr pour vérifier le dépôt, les quantités, les reprises et les erreurs.
+
+Avec un émulateur démarré, exécuter `.\gradlew.bat :app:connectedQaAndroidTest`. Les tests JUnit 4 instrumentés vérifient la persistance des listes, leur isolation par compte et le parcours de connexion. Espresso pilote les vues Android. La variante QA utilise l’identifiant `fr.dolistocks.app.qa` pour isoler ses données. Les tests de mouvement simulent le serveur et peuvent être rejoués sans modifier les stocks de recette.
