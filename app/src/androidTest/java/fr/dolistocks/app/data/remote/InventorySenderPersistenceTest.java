@@ -21,7 +21,7 @@ import static org.junit.Assert.*;
  * changement de compte.
  */
 @RunWith(AndroidJUnit4.class)
-public class InventoryQueueTest {
+public class InventorySenderPersistenceTest {
     private final Context context = ApplicationProvider.getApplicationContext();
     private DemoStock session;
     private StockList list;

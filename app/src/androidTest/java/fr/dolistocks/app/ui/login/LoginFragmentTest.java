@@ -1,10 +1,13 @@
-package fr.dolistocks.app;
+package fr.dolistocks.app.ui.login;
 
 import android.content.Context;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+
+import fr.dolistocks.app.MainActivity;
+import fr.dolistocks.app.R;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -20,7 +23,7 @@ import static org.hamcrest.Matchers.not;
  * Parcours de connexion et accès hors ligne sur l’application de test isolée.
  */
 @RunWith(AndroidJUnit4.class)
-public class LoginScreenTest {
+public class LoginFragmentTest {
     private final Context context = ApplicationProvider.getApplicationContext();
 
     @Before public void resetSession() {

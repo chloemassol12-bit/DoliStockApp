@@ -2,6 +2,8 @@ package fr.dolistocks.app.data.remote;
 
 import android.content.Context;
 
+import fr.dolistocks.app.BuildConfig;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -18,9 +20,7 @@ import org.json.JSONObject;
  */
 public final class MobileApi {
     /** Adresse de l’instance de recette autorisée à communiquer en HTTP. */
-    public static final String TEST_BASE =
-            "http://doli-info.iut-rodez.fr/dolibarr2026-SAEGD2/htdocs/api/"
-            + "index.php";
+    public static final String TEST_BASE = BuildConfig.HTTP_API_BASE;
     /** URL de base de l’API Dolibarr. */
     public final String base;
     private final String token;

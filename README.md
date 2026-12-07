@@ -47,3 +47,13 @@ Le document de référence du projet est l’[étude de faisabilité DoliStock 2
 Depuis la racine sous Windows, exécuter `.\gradlew.bat :app:assembleDebug :app:testQaUnitTest`. Les tests JUnit 4 sur la JVM simulent Dolibarr pour vérifier le dépôt, les quantités, les reprises et les erreurs.
 
 Avec un émulateur démarré, exécuter `.\gradlew.bat :app:connectedQaAndroidTest`. Les tests JUnit 4 instrumentés vérifient la persistance des listes, leur isolation par compte et le parcours de connexion. Espresso pilote les vues Android. La variante QA utilise l’identifiant `fr.dolistocks.app.qa` pour isoler ses données. Les tests de mouvement simulent le serveur et peuvent être rejoués sans modifier les stocks de recette.
+
+Les tests JUnit reprennent le package Java du composant testé dans
+`src/test/java` ou `src/androidTest/java`. Les parcours qui traversent plusieurs
+écrans passent par `MainActivity` et restent dans le package de cette activité.
+
+Avec un émulateur démarré, lancer `.\gradlew.bat :app:verifyQaCoverage` pour
+exécuter les deux suites, fusionner leurs données JaCoCo et vérifier le seuil de
+80 % des lignes du code Java de production. Le rapport se trouve dans
+`app/build/reports/jacoco/qaCoverageReport/html/index.html`. La variante QA
+utilise une API Dolibarr simulée sur la boucle locale de l’émulateur.
