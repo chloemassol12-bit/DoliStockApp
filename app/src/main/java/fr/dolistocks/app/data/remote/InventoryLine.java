@@ -1,6 +1,7 @@
 package fr.dolistocks.app.data.remote;
 
 import fr.dolistocks.app.data.demo.DemoStock.StockList;
+
 import java.util.UUID;
 
 /** Capture la ligne à envoyer avant de quitter le thread de l’interface. */
@@ -9,7 +10,10 @@ final class InventoryLine {
     final StockList list;
     /** Référence de l’article dans le catalogue. */
     final String reference;
-    /** Identifiant de la ligne utilisé pour retrouver son mouvement après une interruption. */
+    /**
+     * Identifiant de la ligne utilisé pour retrouver son mouvement après une
+     * interruption.
+     */
     final String uuid;
     /** Quantité saisie par le magasinier. */
     final int quantity;
@@ -27,7 +31,8 @@ final class InventoryLine {
      * @param warehouse identifiant Dolibarr du dépôt
      * @param product identifiant Dolibarr du produit
      */
-    InventoryLine(StockList list, String reference, int quantity, int warehouse, int product) {
+    InventoryLine(StockList list, String reference, int quantity, int warehouse,
+            int product) {
         this.list = list;
         this.reference = reference;
         this.quantity = quantity;

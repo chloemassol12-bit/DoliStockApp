@@ -2,6 +2,7 @@ package fr.dolistocks.app.data.demo;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 
@@ -14,7 +15,8 @@ public final class StockHistory {
     }
 
     private static String account(Context context) {
-        return context.getSharedPreferences("tablet", 0).getString("account", "demo");
+        return context.getSharedPreferences("tablet", 0).getString("account",
+                "demo");
     }
 
     /**
@@ -26,7 +28,8 @@ public final class StockHistory {
      */
     public static JSONArray read(Context context) {
         try {
-            return new JSONArray(preferences(context).getString(account(context), "[]"));
+            return new JSONArray(preferences(context).getString(account(
+                    context), "[]"));
         } catch (JSONException invalid) {
             throw new IllegalStateException(invalid);
         }
@@ -40,7 +43,9 @@ public final class StockHistory {
      */
     public static void append(Context context, JSONArray batch) {
         JSONArray history = read(context);
-        for (int index = 0; index < batch.length(); index++) history.put(batch.optJSONArray(index));
-        preferences(context).edit().putString(account(context), history.toString()).apply();
+        for (int index = 0; index < batch.length(); index++) history.put(batch
+                .optJSONArray(index));
+        preferences(context).edit().putString(account(context),
+                history.toString()).apply();
     }
 }

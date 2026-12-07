@@ -2,23 +2,29 @@ package fr.dolistocks.app.ui.entry;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.Spinner;
-import fr.dolistocks.app.ui.workflow.WorkflowFragment;
-import fr.dolistocks.app.ui.workflow.ArticlesFragment;
-import fr.dolistocks.app.data.demo.DemoStock.StockList;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import android.widget.TextView;
-import java.util.Arrays;
 
 import fr.dolistocks.app.R;
+import fr.dolistocks.app.data.demo.DemoStock.StockList;
+import fr.dolistocks.app.ui.workflow.ArticlesFragment;
+import fr.dolistocks.app.ui.workflow.WorkflowFragment;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Fragment de création et de modification d’une liste.
- * À la création, le magasinier choisit le dépôt et le mode de mise à jour. À la modification,
+ * À la création, le magasinier choisit le dépôt et le mode de mise à jour. À la
+ * modification,
  * le fragment affiche le mode choisi lors de la création.
  */
 public final class EntryFragment extends WorkflowFragment {
@@ -31,18 +37,25 @@ public final class EntryFragment extends WorkflowFragment {
     }
 
     @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+    public void onViewCreated(@NonNull View view,
+            @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         Spinner warehouse = view.findViewById(R.id.entry_warehouse);
-        java.util.List<String> choices = session.real() ? new java.util.ArrayList<>(session.warehouses.keySet())
-                : Arrays.asList(getResources().getStringArray(R.array.entry_warehouses));
-        boolean edit = getArguments() != null && getArguments().getBoolean(EDIT_MODE);
-        // On garde le dépôt de la liste parmi les choix, même s’il a disparu du catalogue.
-        if (edit && session.draft != null && !choices.contains(session.draft.warehouse)) {
-            choices = new java.util.ArrayList<>(choices);
+        List<String> choices = session.real()
+                ? new ArrayList<>(session.warehouses.keySet())
+                : Arrays.asList(getResources().getStringArray(R.array
+                        .entry_warehouses));
+        boolean edit = getArguments() != null && getArguments().getBoolean(
+                EDIT_MODE);
+        // On garde le dépôt de la liste parmi les choix, même s’il a disparu du
+        // catalogue.
+        if (edit && session.draft != null && !choices.contains(session.draft
+                .warehouse)) {
+            choices = new ArrayList<>(choices);
             choices.add(session.draft.warehouse);
         }
-        warehouse.setAdapter(new android.widget.ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item, choices));
+        warehouse.setAdapter(new ArrayAdapter<>(requireContext(),
+                android.R.layout.simple_spinner_dropdown_item, choices));
         view.findViewById(R.id.add_articles).setEnabled(!choices.isEmpty());
         view.findViewById(R.id.save_header).setEnabled(!choices.isEmpty());
         if (edit && (session.editing == null || session.draft == null)) {
@@ -53,13 +66,18 @@ public final class EntryFragment extends WorkflowFragment {
             view.findViewById(R.id.entry_mode).setVisibility(View.GONE);
             view.findViewById(R.id.entry_mode_label).setVisibility(View.GONE);
             view.findViewById(R.id.entry_mode_help).setVisibility(View.GONE);
-            ((TextView) view.findViewById(R.id.entry_heading)).setText(R.string.modify_heading);
-            ((TextView) view.findViewById(R.id.add_articles)).setText(R.string.modify_articles);
+            ((TextView) view.findViewById(R.id.entry_heading)).setText(R.string
+                    .modify_heading);
+            ((TextView) view.findViewById(R.id.add_articles)).setText(R.string
+                    .modify_articles);
             view.findViewById(R.id.save_header).setVisibility(View.VISIBLE);
             if (savedInstanceState == null) {
                 StockList draft = session.draft;
-                ((EditText) view.findViewById(R.id.entry_label)).setText(draft.label);
-                ((RadioButton) view.findViewById(draft.replace ? R.id.entry_replace : R.id.entry_add)).setChecked(true);
+                ((EditText) view.findViewById(R.id.entry_label))
+                        .setText(draft.label);
+                ((RadioButton) view.findViewById(draft.replace
+                        ? R.id.entry_replace : R.id.entry_add)).setChecked(
+                        true);
                 warehouse.setSelection(choices
                         .indexOf(draft.warehouse));
             }
@@ -67,7 +85,7 @@ public final class EntryFragment extends WorkflowFragment {
             int index = defaultDepot() - 1;
             if (index < choices.size()) warehouse.setSelection(index);
         }
-        android.widget.RadioGroup modes = view.findViewById(R.id.entry_mode);
+        RadioGroup modes = view.findViewById(R.id.entry_mode);
         TextView caption = view.findViewById(R.id.entry_mode_caption);
         modes.setOnCheckedChangeListener((group, id) -> showMode(caption, id));
         showMode(caption, modes.getCheckedRadioButtonId());
@@ -83,7 +101,8 @@ public final class EntryFragment extends WorkflowFragment {
     }
 
     private void showMode(TextView caption, int id) {
-        caption.setText(getString(R.string.mode_caption, getString(id == R.id.entry_replace
+        caption.setText(getString(R.string.mode_caption,
+                getString(id == R.id.entry_replace
                 ? R.string.mode_replace : R.string.mode_add)));
     }
 
@@ -91,7 +110,8 @@ public final class EntryFragment extends WorkflowFragment {
         EditText label = view.findViewById(R.id.entry_label);
         Spinner warehouse = view.findViewById(R.id.entry_warehouse);
         RadioButton replace = view.findViewById(R.id.entry_replace);
-        StockList header = new StockList(label.getText().toString(), warehouse.getSelectedItem().toString(),
+        StockList header = new StockList(label.getText().toString(),
+                warehouse.getSelectedItem().toString(),
                 edit ? session.editing.replace : replace.isChecked());
         if (edit) {
             header.lines.putAll(session.draft.lines);

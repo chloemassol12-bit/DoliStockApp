@@ -2,7 +2,10 @@ package fr.dolistocks.app.data.remote;
 
 import java.io.IOException;
 
-/** Échec HTTP de Dolibarr. Le corps de la réponse peut contenir des données privées. */
+/**
+ * Échec HTTP de Dolibarr. Le corps de la réponse peut contenir des données
+ * privées.
+ */
 public final class DolibarrHttpException extends IOException {
     private final int status;
 

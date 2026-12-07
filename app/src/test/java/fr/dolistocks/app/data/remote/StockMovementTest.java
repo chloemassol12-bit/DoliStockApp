@@ -1,18 +1,22 @@
 package fr.dolistocks.app.data.remote;
 
 import fr.dolistocks.app.data.demo.DemoStock.StockList;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.junit.Test;
 
 import java.io.IOException;
 import java.net.URLDecoder;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.junit.Test;
+
 import static org.junit.Assert.*;
 
-/** Vérifie les requêtes réellement construites par le client sans modifier de stock distant. */
+/**
+ * Vérifie les requêtes réellement construites par le client sans modifier de
+ * stock distant.
+ */
 public class StockMovementTest {
     private static final String UUID = "f51332c5-a553-48e5-ad6c-a9e02afb17f0";
     private final Server server = new Server();
@@ -35,7 +39,9 @@ public class StockMovementTest {
         public String request(String path, JSONObject body) throws Exception {
             if (path.startsWith("stockmovements?")) {
                 assertNull(body);
-                assertEquals("stockmovements?limit=1&sqlfilters=(t.inventorycode:=:'" + UUID + "')",
+                assertEquals(
+                        "stockmovements?limit=1&sqlfilters=(t.inventorycode:=:'"
+                        + UUID + "')",
                         URLDecoder.decode(path, "UTF-8"));
                 return existing;
             }
@@ -53,7 +59,8 @@ public class StockMovementTest {
         }
     }
 
-    @Test public void additionTargetsSelectedWarehouseAndKeepsIdentity() throws Exception {
+    @Test public void additionTargetsSelectedWarehouseAndKeepsIdentity()
+            throws Exception {
         StockMovement.apply(server, line(false, 4));
         JSONObject movement = server.movements.get(0);
         assertEquals(42, movement.getInt("product_id"));
@@ -94,7 +101,8 @@ public class StockMovementTest {
 
     @Test public void unreadableStockStopsBeforeWrite() {
         server.levels = "{\"3\":{}}";
-        assertThrows(JSONException.class, () -> StockMovement.apply(server, line(true, 4)));
+        assertThrows(JSONException.class, () -> StockMovement.apply(server,
+                line(true, 4)));
         assertTrue(server.movements.isEmpty());
     }
 
@@ -108,30 +116,35 @@ public class StockMovementTest {
     @Test public void retryAfterLostReceiptDoesNotAddTwice() throws Exception {
         InventoryLine entry = line(false, 3);
         server.loseResponse = true;
-        assertThrows(IOException.class, () -> StockMovement.apply(server, entry));
+        assertThrows(IOException.class, () -> StockMovement.apply(server,
+                entry));
         StockMovement.apply(server, entry);
         assertEquals(1, server.movements.size());
     }
 
     @Test public void zeroReceiptCannotConfirmLine() {
         server.receipt = "0";
-        assertThrows(IOException.class, () -> StockMovement.apply(server, line(false, 1)));
+        assertThrows(IOException.class, () -> StockMovement.apply(server,
+                line(false, 1)));
     }
 
     @Test public void malformedReceiptCannotConfirmLine() {
         server.receipt = "{}";
-        assertThrows(NumberFormatException.class, () -> StockMovement.apply(server, line(false, 1)));
+        assertThrows(NumberFormatException.class, () -> StockMovement
+                .apply(server, line(false, 1)));
     }
 
     @Test public void deniedLookupStopsBeforeAnyWrite() {
-        assertThrows(DolibarrHttpException.class, () -> StockMovement.apply((path, body) -> {
+        assertThrows(DolibarrHttpException.class, () -> StockMovement
+                .apply((path, body) -> {
             assertNull(body);
             throw new DolibarrHttpException(403);
         }, line(false, 1)));
     }
 
     @Test public void distinguishesValidationErrorsFromTemporaryFailures() {
-        for (int code : new int[]{400, 422}) assertTrue(new DolibarrHttpException(code).isValidationError());
+        for (int code : new int[]{400, 422})
+                assertTrue(new DolibarrHttpException(code).isValidationError());
         for (int code : new int[]{401, 403, 429, 500, 503}) {
             assertFalse(new DolibarrHttpException(code).isValidationError());
         }

@@ -5,12 +5,19 @@ import android.os.Build;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
-import java.security.KeyStore;
+import android.util.Log;
+
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.security.KeyStore;
+
 import javax.crypto.*;
 import javax.crypto.spec.GCMParameterSpec;
 
-/** Gère la clé de session Dolibarr. Avant Android 6, elle est conservée en mémoire uniquement. */
+/**
+ * Gère la clé de session Dolibarr. Avant Android 6, elle est conservée en
+ * mémoire uniquement.
+ */
 public final class SessionKey {
     private static final String ALIAS = "dolistock.api";
     private static String legacySession;
@@ -33,17 +40,24 @@ public final class SessionKey {
         if (Build.VERSION.SDK_INT < 23) { legacySession = token; return; }
         KeyStore store = store();
         if (!store.containsAlias(ALIAS)) {
-            KeyGenerator generator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
-            generator.init(new KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
-                    .setBlockModes("GCM").setEncryptionPaddings("NoPadding").build());
+            KeyGenerator generator = KeyGenerator.getInstance("AES",
+                    "AndroidKeyStore");
+            generator.init(new KeyGenParameterSpec.Builder(ALIAS,
+                    KeyProperties.PURPOSE_ENCRYPT | KeyProperties
+                    .PURPOSE_DECRYPT)
+                    .setBlockModes("GCM").setEncryptionPaddings("NoPadding")
+                            .build());
             generator.generateKey();
         }
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
         cipher.init(Cipher.ENCRYPT_MODE, store.getKey(ALIAS, null));
-        String value = Base64.encodeToString(cipher.getIV(), Base64.NO_WRAP) + "."
-                + Base64.encodeToString(cipher.doFinal(token.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP);
-        if (!context.getSharedPreferences("credentials", 0).edit().putString("value", value).commit())
-            throw new java.io.IOException("Échec du stockage de session");
+        String value = Base64.encodeToString(cipher.getIV(), Base64.NO_WRAP)
+                + "."
+                + Base64.encodeToString(cipher.doFinal(token
+                        .getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP);
+        if (!context.getSharedPreferences("credentials", 0).edit().putString(
+                "value", value).commit())
+            throw new IOException("Échec du stockage de session");
     }
 
     /**
@@ -51,15 +65,20 @@ public final class SessionKey {
      *
      * @param context contexte de l’application
      * @return clé à utiliser pour les requêtes authentifiées
-     * @throws Exception si la session doit être renouvelée ou si le déchiffrement échoue
+     * @throws Exception si la session doit être renouvelée ou si le
+     *     déchiffrement échoue
      */
     static String read(Context context) throws Exception {
-        if (Build.VERSION.SDK_INT < 23 && legacySession != null) return legacySession;
-        String[] parts = context.getSharedPreferences("credentials", 0).getString("value", "").split("\\.");
-        if (parts.length != 2) throw new java.io.IOException("Reconnexion requise");
+        if (Build.VERSION.SDK_INT < 23 && legacySession != null)
+                return legacySession;
+        String[] parts = context.getSharedPreferences("credentials",
+                0).getString("value", "").split("\\.");
+        if (parts.length != 2) throw new IOException("Reconnexion requise");
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-        cipher.init(Cipher.DECRYPT_MODE, store().getKey(ALIAS, null), new GCMParameterSpec(128, Base64.decode(parts[0], 0)));
-        return new String(cipher.doFinal(Base64.decode(parts[1], 0)), StandardCharsets.UTF_8);
+        cipher.init(Cipher.DECRYPT_MODE, store().getKey(ALIAS, null),
+                new GCMParameterSpec(128, Base64.decode(parts[0], 0)));
+        return new String(cipher.doFinal(Base64.decode(parts[1], 0)),
+                StandardCharsets.UTF_8);
     }
 
     /**
@@ -71,7 +90,7 @@ public final class SessionKey {
         legacySession = null;
         context.getSharedPreferences("credentials", 0).edit().clear().apply();
         try { store().deleteEntry(ALIAS); } catch (Exception failure) {
-            android.util.Log.w("DoliStock", "Clé de session indisponible");
+            Log.w("DoliStock", "Clé de session indisponible");
         }
     }
 }

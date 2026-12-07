@@ -2,11 +2,15 @@ package fr.dolistocks.app.data.local;
 
 import android.content.Context;
 import android.util.AtomicFile;
+
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
-/** File privée d'un compte. AtomicFile restaure la dernière écriture complète après interruption. */
+/**
+ * File privée d'un compte. AtomicFile restaure la dernière écriture complète
+ * après interruption.
+ */
 public final class InventoryFile {
     private final AtomicFile file;
 
@@ -17,8 +21,10 @@ public final class InventoryFile {
      * @param account identifiant du compte
      */
     public InventoryFile(Context context, String account) {
-        String id = UUID.nameUUIDFromBytes(account.getBytes(StandardCharsets.UTF_8)).toString();
-        file = new AtomicFile(new File(context.getFilesDir(), "inventaires-" + id + ".json"));
+        String id = UUID.nameUUIDFromBytes(account.getBytes(StandardCharsets
+                .UTF_8)).toString();
+        file = new AtomicFile(new File(context.getFilesDir(), "inventaires-"
+                + id + ".json"));
     }
 
     /**
@@ -33,7 +39,8 @@ public final class InventoryFile {
         } catch (FileNotFoundException missing) {
             return null;
         } catch (IOException failure) {
-            throw new IllegalStateException("Lecture des inventaires impossible", failure);
+            throw new IllegalStateException(
+                    "Lecture des inventaires impossible", failure);
         }
     }
 
@@ -51,7 +58,8 @@ public final class InventoryFile {
             file.finishWrite(stream);
         } catch (IOException failure) {
             file.failWrite(stream);
-            throw new IllegalStateException("Écriture des inventaires impossible", failure);
+            throw new IllegalStateException(
+                    "Écriture des inventaires impossible", failure);
         }
     }
 }

@@ -3,15 +3,18 @@ package fr.dolistocks.app.data.remote;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
-import fr.dolistocks.app.data.demo.DemoStock;
+
+import fr.dolistocks.app.R;
 import fr.dolistocks.app.data.demo.DemoStock.StockList;
+import fr.dolistocks.app.data.demo.DemoStock;
 import fr.dolistocks.app.data.local.MobileStore;
-import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+
+import org.json.JSONObject;
 
 /** Coordonne la file locale avec les mouvements confirmés par Dolibarr. */
 public final class InventorySender {
@@ -22,29 +25,36 @@ public final class InventorySender {
         /**
          * Signale la fin du traitement ou une interruption.
          *
-         * @param error message d’interruption, ou {@code null} si chaque ligne possède un résultat
+         * @param error message d’interruption, ou {@code null} si chaque ligne
+         *     possède un résultat
          */
         void finished(String error);
     }
 
     /**
-     * Envoie les lignes sélectionnées dans leur ordre et publie les résultats sur le thread principal.
+     * Envoie les lignes sélectionnées dans leur ordre et publie les résultats
+     * sur le thread principal.
      *
      * @param context contexte du compte connecté
      * @param session file d’inventaires et sélection courante
-     * @param completion rappel de fin pour le compte actif, ignoré si un envoi est déjà en cours
+     * @param completion rappel de fin pour le compte actif, ignoré si un envoi
+     *     est déjà en cours
      */
-    public static void send(Context context, DemoStock session, Completion completion) {
+    public static void send(Context context, DemoStock session,
+            Completion completion) {
         if (session.sending) return;
         String account = MobileStore.account(context);
         List<InventoryLine> lines = new ArrayList<>();
         MobileApi api;
         try {
             api = MobileApi.restore(context);
-            JSONObject products = MobileStore.snapshot(context).getJSONObject("products");
+            JSONObject products = MobileStore.snapshot(context).getJSONObject(
+                    "products");
             for (StockList list : session.selected) {
                 if (!list.rejections.isEmpty()) {
-                    completion.finished("Corrigez les lignes rejetées avant l’envoi.");
+                    completion
+                            .finished(
+                            "Corrigez les lignes rejetées avant l’envoi.");
                     return;
                 }
                 Integer warehouse = session.warehouses.get(list.warehouse);
@@ -56,11 +66,14 @@ public final class InventorySender {
                     String reference = entry.getKey();
                     JSONObject product = products.optJSONObject(reference);
                     int id = product == null ? 0 : product.optInt("id");
-                    lines.add(new InventoryLine(list, reference, entry.getValue(), warehouse, id));
+                    lines.add(new InventoryLine(list, reference,
+                            entry.getValue(), warehouse, id));
                 }
             }
         } catch (Exception invalid) {
-            completion.finished("Session ou catalogue indisponible. Synchronisez les données.");
+            completion
+                    .finished(
+                    context.getString(R.string.send_catalog_unavailable));
             return;
         }
 
@@ -74,16 +87,23 @@ public final class InventorySender {
                 String rejection = null;
                 try {
                     if (line.product <= 0) {
-                        rejection = "Référence absente du catalogue. Corrigez la ligne.";
+                        rejection =
+                                context.getString(R.string
+                                        .send_unknown_reference);
                     } else {
                         StockMovement.apply(api::request, line);
                     }
                 } catch (Exception error) {
                     String message = error.getMessage();
-                    if (error instanceof DolibarrHttpException && ((DolibarrHttpException) error).isValidationError()) {
-                        rejection = "Mouvement refusé par Dolibarr. Vérifiez la ligne.";
+                    if (error instanceof DolibarrHttpException
+                            && ((DolibarrHttpException) error)
+                            .isValidationError()) {
+                        rejection =
+                                context.getString(R.string
+                                        .send_invalid_movement);
                     } else {
-                        failure = line.reference + " · " + (error instanceof DolibarrHttpException
+                        failure = line.reference + " · "
+                                + (error instanceof DolibarrHttpException
                                 ? message : "Envoi non confirmé");
                         break;
                     }
@@ -99,7 +119,8 @@ public final class InventorySender {
             main.post(() -> {
                 session.sending = false;
                 session.selected.retainAll(session.queue);
-                if (account.equals(MobileStore.account(context))) completion.finished(error);
+                if (account.equals(MobileStore.account(context))) completion
+                        .finished(error);
             });
         }).start();
     }
@@ -111,7 +132,8 @@ public final class InventorySender {
      * @param line ligne traitée
      * @param reason motif du rejet, ou {@code null} si la ligne est confirmée
      */
-    static void recordResult(DemoStock session, InventoryLine line, String reason) {
+    static void recordResult(DemoStock session, InventoryLine line,
+            String reason) {
         StockList list = line.list;
         Map<String, String> report = session.results.get(list);
         if (report == null) {

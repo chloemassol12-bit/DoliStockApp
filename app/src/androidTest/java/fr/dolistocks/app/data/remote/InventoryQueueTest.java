@@ -1,19 +1,25 @@
 package fr.dolistocks.app.data.remote;
 
 import android.content.Context;
+
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
-import fr.dolistocks.app.data.demo.DemoStock;
+
 import fr.dolistocks.app.data.demo.DemoStock.StockList;
+import fr.dolistocks.app.data.demo.DemoStock;
+
+import java.util.UUID;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import java.util.UUID;
-
 import static org.junit.Assert.*;
 
-/** Vérifie la file persistée sur Android après fermeture, correction et changement de compte. */
+/**
+ * Vérifie la file persistée sur Android après fermeture, correction et
+ * changement de compte.
+ */
 @RunWith(AndroidJUnit4.class)
 public class InventoryQueueTest {
     private final Context context = ApplicationProvider.getApplicationContext();
@@ -31,7 +37,8 @@ public class InventoryQueueTest {
     }
 
     private void switchAccount(String account) {
-        context.getSharedPreferences("tablet", 0).edit().putString("account", account).commit();
+        context.getSharedPreferences("tablet", 0).edit().putString("account",
+                account).commit();
     }
 
     private DemoStock reopen() {
@@ -41,7 +48,8 @@ public class InventoryQueueTest {
     }
 
     private InventoryLine line(String reference) {
-        return new InventoryLine(list, reference, list.lines.get(reference), 2, 1);
+        return new InventoryLine(list, reference, list.lines.get(reference), 2,
+                1);
     }
 
     @Test public void reloadKeepsWarehouseModeQuantitiesAndIdentifiers() {
@@ -66,7 +74,8 @@ public class InventoryQueueTest {
     @Test public void rejectionSurvivesReopeningAndIsClearedByCorrection() {
         InventorySender.recordResult(session, line("BOIS"), "Quantité refusée");
         DemoStock restored = reopen();
-        assertEquals("Quantité refusée", restored.queue.get(0).rejections.get("BOIS"));
+        assertEquals("Quantité refusée", restored.queue.get(0).rejections
+                .get("BOIS"));
         restored.edit(restored.queue.get(0));
         restored.draft.lines.put("BOIS", 2);
         restored.saveDraft();
@@ -89,7 +98,8 @@ public class InventoryQueueTest {
     }
 
     @Test public void accountsHaveIndependentQueues() {
-        String original = context.getSharedPreferences("tablet", 0).getString("account", "");
+        String original = context.getSharedPreferences("tablet",
+                0).getString("account", "");
         switchAccount(UUID.randomUUID().toString());
         assertTrue(reopen().queue.isEmpty());
         switchAccount(original);
