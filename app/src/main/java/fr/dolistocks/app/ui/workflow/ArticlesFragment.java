@@ -22,8 +22,13 @@ import fr.dolistocks.app.R;
 import fr.dolistocks.app.data.demo.DemoStock;
 import fr.dolistocks.app.ui.entry.EntryFragment;
 
-/** Permet de rechercher un article et de saisir sa quantité dans la liste courante. */
+/**
+ * Fragment de saisie des articles.
+ * Le magasinier sélectionne un article et saisit sa quantité. Si la référence figure déjà
+ * dans la liste, la vue affiche la quantité enregistrée pour permettre sa correction.
+ */
 public final class ArticlesFragment extends WorkflowFragment {
+    /** Dernière référence affichée dans la zone de saisie. */
     private String previousReference = "";
 
     /** Crée l’écran de saisie des articles. */
@@ -51,6 +56,7 @@ public final class ArticlesFragment extends WorkflowFragment {
         bindQuantityButtons(view, this::reference);
         EditText reference = view.findViewById(R.id.reference);
         EditText amount = view.findViewById(R.id.quantity);
+        // On actualise l’aperçu quand la référence ou la quantité change.
         TextWatcher update = new TextWatcher() {
             public void beforeTextChanged(CharSequence text, int start, int count, int after) {}
             public void onTextChanged(CharSequence text, int start, int before, int count) { updatePreview(); }
@@ -89,6 +95,7 @@ public final class ArticlesFragment extends WorkflowFragment {
         TextView details = root.findViewById(R.id.article_details);
         String key = reference();
         Integer saved = session.draft.lines.get(key);
+        // On reprend la quantité enregistrée seulement quand le magasinier change d’article.
         if (!key.equals(previousReference)) {
             boolean leavingSavedLine = session.draft.lines.containsKey(previousReference);
             previousReference = key;
@@ -121,6 +128,12 @@ public final class ArticlesFragment extends WorkflowFragment {
         root.findViewById(R.id.add_line).setEnabled(valid);
     }
 
+    /**
+     * Affiche un bouton pour chaque article dont la référence ou la désignation contient le texte saisi.
+     *
+     * @param query texte recherché, déjà converti en majuscules
+     * @return vrai si au moins un article est proposé
+     */
     private boolean showMatches(String query) {
         LinearLayout matches = requireView().findViewById(R.id.matches);
         for (Map.Entry<String, String> article : session.catalog.entrySet()) {
@@ -162,6 +175,12 @@ public final class ArticlesFragment extends WorkflowFragment {
         return session.draft.replace ? 0 : 1;
     }
 
+    /**
+     * Lit la quantité saisie dans la zone de texte.
+     *
+     * @param input zone de saisie de la quantité
+     * @return entier positif ou nul, ou -1 si la saisie est vide, négative ou hors limites
+     */
     private int parsedQuantity(EditText input) {
         try {
             int value = Integer.parseInt(input.getText().toString());

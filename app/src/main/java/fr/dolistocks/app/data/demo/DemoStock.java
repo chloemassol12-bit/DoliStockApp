@@ -241,6 +241,7 @@ public final class DemoStock extends ViewModel {
         if (editing != null) {
             draft.uuid = editing.uuid;
             for (Map.Entry<String,Integer> line : draft.lines.entrySet()) {
+                // On conserve l’identifiant d’envoi si la ligne et son en-tête sont inchangés.
                 if (line.getValue().equals(editing.lines.get(line.getKey())) && draft.replace == editing.replace
                         && draft.warehouse.equals(editing.warehouse) && draft.label.equals(editing.label)
                         && editing.lineIds.containsKey(line.getKey())) {

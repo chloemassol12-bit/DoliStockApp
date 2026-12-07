@@ -16,7 +16,11 @@ import java.util.Arrays;
 
 import fr.dolistocks.app.R;
 
-/** Prépare l’en-tête de la liste avant la saisie des articles. */
+/**
+ * Fragment de création et de modification d’une liste.
+ * À la création, le magasinier choisit le dépôt et le mode de mise à jour. À la modification,
+ * le fragment affiche le mode choisi lors de la création.
+ */
 public final class EntryFragment extends WorkflowFragment {
     /** Argument du fragment indiquant la modification d’une liste existante. */
     public static final String EDIT_MODE = "edit_mode";
@@ -33,6 +37,7 @@ public final class EntryFragment extends WorkflowFragment {
         java.util.List<String> choices = session.real() ? new java.util.ArrayList<>(session.warehouses.keySet())
                 : Arrays.asList(getResources().getStringArray(R.array.entry_warehouses));
         boolean edit = getArguments() != null && getArguments().getBoolean(EDIT_MODE);
+        // On garde le dépôt de la liste parmi les choix, même s’il a disparu du catalogue.
         if (edit && session.draft != null && !choices.contains(session.draft.warehouse)) {
             choices = new java.util.ArrayList<>(choices);
             choices.add(session.draft.warehouse);

@@ -9,7 +9,10 @@ import androidx.fragment.app.DialogFragment;
 import fr.dolistocks.app.MainActivity;
 import fr.dolistocks.app.R;
 
-/** Demande confirmation avant l’envoi ou la suppression des listes sélectionnées. */
+/**
+ * Boîte de dialogue de confirmation pour les listes sélectionnées.
+ * Lorsque le magasinier confirme, le fragment communique son choix à l’écran appelant.
+ */
 public final class ConfirmationFragment extends DialogFragment {
     static final String REQUEST = "confirm_selection";
     static final String DELETE = "delete";

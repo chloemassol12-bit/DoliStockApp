@@ -5,11 +5,17 @@ import java.util.UUID;
 
 /** Capture la ligne à envoyer avant de quitter le thread de l’interface. */
 final class InventoryLine {
+    /** Liste contenant l’article à envoyer. */
     final StockList list;
+    /** Référence de l’article dans le catalogue. */
     final String reference;
+    /** Identifiant de la ligne utilisé pour retrouver son mouvement après une interruption. */
     final String uuid;
+    /** Quantité saisie par le magasinier. */
     final int quantity;
+    /** Identifiant Dolibarr du dépôt de la liste. */
     final int warehouse;
+    /** Identifiant Dolibarr du produit. */
     final int product;
 
     /**

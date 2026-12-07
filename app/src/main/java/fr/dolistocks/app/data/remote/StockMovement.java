@@ -39,6 +39,7 @@ final class StockMovement {
         if (existing.length() > 0) return;
 
         BigDecimal delta = BigDecimal.valueOf(line.quantity);
+        // En remplacement, on envoie la différence entre le comptage et le stock actuel du dépôt.
         if (line.list.replace) delta = delta.subtract(stockAt(api, line));
         if (delta.signum() == 0) return;
 

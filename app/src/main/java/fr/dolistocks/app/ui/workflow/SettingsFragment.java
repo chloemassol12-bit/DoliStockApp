@@ -15,7 +15,10 @@ import fr.dolistocks.app.R;
 import fr.dolistocks.app.ui.login.LoginFragment;
 import fr.dolistocks.app.ui.sync.SyncFragment;
 
-/** Présente les préférences de dépôt, de connexion et de compte. */
+/**
+ * Fragment des paramètres du compte.
+ * Le magasinier y choisit son dépôt par défaut et peut demander à changer d’utilisateur.
+ */
 public final class SettingsFragment extends WorkflowFragment {
     /** Crée l’écran des paramètres du compte. */
     public SettingsFragment() { super(R.layout.fragment_settings); }

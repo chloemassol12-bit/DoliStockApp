@@ -13,7 +13,11 @@ import fr.dolistocks.app.MainActivity;
 import fr.dolistocks.app.ui.home.HomeFragment;
 import android.widget.Toast;
 
-/** Présente le formulaire de première connexion à Dolibarr. */
+/**
+ * Fragment de connexion à Dolibarr.
+ * Lors de la première connexion, le magasinier renseigne l’URL, son identifiant et son mot
+ * de passe. La connexion réussie ouvre la page de synchronisation.
+ */
 public final class LoginFragment extends Fragment {
 
     /** Crée l’écran de première connexion. */

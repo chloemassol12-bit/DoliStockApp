@@ -10,7 +10,10 @@ import androidx.fragment.app.Fragment;
 import fr.dolistocks.app.R;
 import fr.dolistocks.app.MainActivity;
 
-/** Présente les données nécessaires à la première utilisation hors ligne. */
+/**
+ * Fragment de synchronisation.
+ * Le bouton de synchronisation permet de télécharger le catalogue nécessaire à la saisie hors ligne.
+ */
 public final class SyncFragment extends Fragment {
 
     /** Crée l’écran de synchronisation des données hors ligne. */
@@ -38,6 +41,7 @@ public final class SyncFragment extends Fragment {
                 } catch (Exception failed) { error = failed; }
                 final Exception failure = error;
                 new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                    // On vérifie que la vue qui a lancé le téléchargement est toujours affichée.
                     if (getView() != view) return;
                     button.setEnabled(Boolean.TRUE.equals(((MainActivity) requireActivity()).connected.getValue()));
                     if (failure == null) finishSync();

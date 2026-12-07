@@ -10,7 +10,10 @@ import androidx.fragment.app.Fragment;
 import fr.dolistocks.app.R;
 import fr.dolistocks.app.ui.home.HomeFragment;
 
-/** Présente les données disponibles après synchronisation et ouvre l’accueil. */
+/**
+ * Fragment affiché après la synchronisation.
+ * Il présente le nombre de dépôts et d’articles disponibles et permet de rejoindre l’accueil.
+ */
 public final class ReadyFragment extends Fragment {
 
     /** Crée l’écran de confirmation de la synchronisation. */

@@ -14,7 +14,11 @@ import androidx.annotation.Nullable;
 import fr.dolistocks.app.R;
 import fr.dolistocks.app.data.demo.DemoStock.StockList;
 
-/** Présente les listes en attente et les actions de modification, de suppression et d’envoi. */
+/**
+ * Fragment des listes à envoyer.
+ * Le magasinier sélectionne les listes à transmettre ou à supprimer. Il peut aussi ouvrir
+ * une liste en attente pour en modifier le contenu.
+ */
 public final class PendingFragment extends WorkflowFragment {
     /** Crée l’écran des listes à envoyer. */
     public PendingFragment() { super(R.layout.fragment_pending); }
