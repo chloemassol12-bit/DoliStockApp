@@ -16,7 +16,14 @@ final class CompanyApi {
 
     static CompanyApi fetch(String base, String user, String secret) throws Exception {
         MobileApi api = MobileApi.authenticate(base, user, secret);
-        String login = new JSONObject(api.request("users/info", null)).getString("login");
+        String login;
+        try {
+            login = new JSONObject(api.request("users/info", null)).getString("login");
+        } catch (java.io.IOException denied) {
+            if (!"Dolibarr HTTP 403".equals(denied.getMessage())) throw denied;
+            // Dolibarr a déjà authentifié cet identifiant, même sans droit de lecture du profil.
+            login = user;
+        }
         String name;
         try {
             name = new JSONObject(api.request("setup/company", null)).getString("name");
