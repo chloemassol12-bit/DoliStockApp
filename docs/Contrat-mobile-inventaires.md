@@ -1,6 +1,6 @@
 # Intégration de l’application avec Module Builder
 
-Sur SAEGD2, saisir l’URL complète `http://doli-info.iut-rodez.fr/dolibarr2026-SAEGD2/htdocs/api/index.php`. Pour utiliser une clé existante, laisser le nom d’utilisateur vide et saisir la clé dans le champ secret. Avec un identifiant et un mot de passe, la route de connexion Dolibarr doit être activée. Le mode de démonstration reste accessible avec un formulaire vide.
+Sur SAEGD2, saisir l’URL complète `http://doli-info.iut-rodez.fr/dolibarr2026-SAEGD2/htdocs/api/index.php`. Saisir le nom d’utilisateur et le mot de passe Dolibarr. L’application appelle `POST /login` et conserve la clé reçue pour les appels suivants. La route de connexion doit être activée sur l’instance.
 
 ## Contrat proposé pour la remontée
 

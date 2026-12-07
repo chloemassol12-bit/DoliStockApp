@@ -54,13 +54,16 @@ public final class MobileApi {
         }
     }
 
-    public static MobileApi authenticate(String base, String username, String secret) throws Exception {
-        String token = secret;
-        if (!username.isEmpty()) {
-            JSONObject credentials = new JSONObject().put("login", username).put("password", secret);
-            String response = new MobileApi(base, null).request("login", credentials);
-            token = new JSONObject(response).getJSONObject("success").getString("token");
+    public static MobileApi authenticate(String base, String username, String password) throws Exception {
+        if (username.trim().isEmpty() || password.isEmpty()) throw new IOException("Identifiants requis");
+        JSONObject credentials = new JSONObject().put("login", username).put("password", password);
+        String response = new MobileApi(base, null).request("login", credentials);
+        JSONObject success = new JSONObject(response).getJSONObject("success");
+        Object key = success.opt("token");
+        if (!(key instanceof String) || ((String) key).trim().isEmpty()) {
+            throw new IOException("Clé de session absente");
         }
+        String token = (String) key;
         return new MobileApi(base, token);
     }
 
