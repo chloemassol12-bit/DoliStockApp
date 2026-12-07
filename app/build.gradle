@@ -1,4 +1,5 @@
 plugins {
+    id 'jacoco'
     id 'com.android.application' version '9.5.2'
 }
 
@@ -6,13 +7,33 @@ android {
     namespace 'fr.dolistocks.app'
     compileSdk 35
 
+    buildFeatures { buildConfig = true }
+
     defaultConfig {
+        buildConfigField 'String', 'HTTP_API_BASE',
+                '"http://doli-info.iut-rodez.fr/dolibarr2026-SAEGD2/htdocs/api/index.php"'
         applicationId 'fr.dolistocks.app'
         minSdk 21
         targetSdk 35
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         versionCode 1
         versionName '0.1'
     }
+
+    // Les tests sur appareil disposent de leur propre application et de leur propre file.
+    buildTypes {
+        qa {
+            initWith debug
+            enableUnitTestCoverage true
+            enableAndroidTestCoverage true
+            buildConfigField 'String', 'HTTP_API_BASE',
+                    '"http://127.0.0.1:19873/api/index.php"'
+            applicationIdSuffix '.qa'
+            matchingFallbacks = ['debug']
+        }
+    }
+    testBuildType 'qa'
+    testOptions.animationsDisabled = true
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -23,4 +44,80 @@ android {
 dependencies {
     implementation 'androidx.fragment:fragment:1.8.5'
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'com.vaadin.external.google:android-json:0.0.20131108.vaadin1'
+    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}
+
+def javaSources = fileTree('src') { include '**/*.java' }
+def checkJavaLineLength = tasks.register('checkJavaLineLength') {
+    group = 'verification'
+    description = 'Vérifie la limite de 80 colonnes des sources Java.'
+    inputs.files(javaSources)
+    doLast {
+        def violations = []
+        javaSources.each { source ->
+            source.eachLine('UTF-8') { line, number ->
+                int width = 0
+                line.codePoints().forEach { ch ->
+                    width += ch == 9 ? 4 - width % 4 : 1
+                }
+                if (width > 80) {
+                    violations << "${source}:${number} (${width} colonnes)"
+                }
+            }
+        }
+        if (!violations.empty) {
+            throw new GradleException(violations.sort().join('\n'))
+        }
+    }
+}
+
+tasks.named('check') { dependsOn checkJavaLineLength }
+
+def qaClasses = providers.provider {
+    tasks.named('compileQaJavaWithJavac', JavaCompile).get().destinationDirectory.get().asFile
+}
+def coverageClasses = files(qaClasses).asFileTree.matching {
+    exclude '**/BuildConfig.class'
+}
+def qaUnitData = fileTree(layout.buildDirectory.dir('outputs/unit_test_code_coverage/qaUnitTest')) {
+    include '**/*.exec'
+}
+def qaDeviceData = fileTree(layout.buildDirectory.dir('outputs/code_coverage/qaAndroidTest')) {
+    include '**/*.ec'
+}
+
+def qaCoverage = tasks.register('qaCoverageReport', JacocoReport) {
+    group = 'verification'
+    dependsOn 'testQaUnitTest', 'connectedQaAndroidTest'
+    classDirectories.from coverageClasses
+    sourceDirectories.from file('src/main/java')
+    executionData.from qaUnitData, qaDeviceData
+    doFirst {
+        if (qaUnitData.empty || qaDeviceData.empty) {
+            throw new GradleException('Données de couverture QA incomplètes.')
+        }
+    }
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+tasks.register('verifyQaCoverage', JacocoCoverageVerification) {
+    group = 'verification'
+    dependsOn qaCoverage
+    classDirectories.from coverageClasses
+    executionData.from qaUnitData, qaDeviceData
+    violationRules {
+        rule {
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = 0.80
+            }
+        }
+    }
 }

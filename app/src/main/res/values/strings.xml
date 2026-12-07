@@ -5,9 +5,16 @@
     <string name="username">Utilisateur</string>
     <string name="password">Mot de passe</string>
     <string name="server_hint">https://votre-serveur.fr/api/index.php</string>
-    <string name="username_hint">Votre identifiant</string>
+    <string name="username_hint">Saisissez votre identifiant Dolibarr</string>
+    <string name="password_required">Saisissez votre mot de passe Dolibarr</string>
     <string name="password_hint">••••••••••••••••</string>
     <string name="connect">Se connecter</string>
     <string name="first_connection">Première connexion en ligne et synchronisation requises.</string>
     <string name="login_preview">Maquette · Connexion au serveur à venir.</string>
+    <string name="catalog_counts">%1$d dépôts · %2$d articles</string>
+    <string name="catalog_sync_error">Synchronisation impossible. Vérifiez la connexion et les droits Dolibarr.</string>
+    <string name="pending_send_error">%1$s · listes non confirmées conservées</string>
+    <string name="send_catalog_unavailable">Session ou catalogue indisponible. Synchronisez les données.</string>
+    <string name="send_unknown_reference">Référence absente du catalogue. Corrigez la ligne.</string>
+    <string name="send_invalid_movement">Mouvement refusé par Dolibarr. Vérifiez la ligne.</string>
 </resources>

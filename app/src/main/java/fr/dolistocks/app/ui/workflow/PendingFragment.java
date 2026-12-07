@@ -1,20 +1,33 @@
 package fr.dolistocks.app.ui.workflow;
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import fr.dolistocks.app.ui.entry.EntryFragment;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
 import fr.dolistocks.app.R;
 import fr.dolistocks.app.data.demo.DemoStock.StockList;
+import fr.dolistocks.app.data.demo.StockHistory;
+import fr.dolistocks.app.data.remote.InventorySender;
+import fr.dolistocks.app.ui.entry.EntryFragment;
 
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Fragment des listes à envoyer.
+ * Le magasinier sélectionne les listes à transmettre ou à supprimer. Il peut
+ * aussi ouvrir
+ * une liste en attente pour en modifier le contenu.
+ */
 public final class PendingFragment extends WorkflowFragment {
+    /** Crée l’écran des listes à envoyer. */
     public PendingFragment() { super(R.layout.fragment_pending); }
 
     @Override
@@ -28,37 +41,61 @@ public final class PendingFragment extends WorkflowFragment {
             session.edit(session.selected.iterator().next());
             Bundle args = new Bundle();
             args.putBoolean(EntryFragment.EDIT_MODE, true);
-            getParentFragmentManager().beginTransaction().setReorderingAllowed(true)
-                    .replace(R.id.page, EntryFragment.class, args).addToBackStack(null).commit();
+            getParentFragmentManager().beginTransaction().setReorderingAllowed(
+                    true)
+                    .replace(R.id.page, EntryFragment.class,
+                            args).addToBackStack(null).commit();
         });
-        getChildFragmentManager().setFragmentResultListener(ConfirmationFragment.REQUEST,
+        getChildFragmentManager().setFragmentResultListener(ConfirmationFragment
+                .REQUEST,
                 getViewLifecycleOwner(), (key, result) -> {
                     if (session.selected.isEmpty()) return;
                     if (result.getBoolean(ConfirmationFragment.DELETE)) {
                         session.queue.removeAll(session.selected);
+                        session.persist();
                         session.selected.clear();
                         render();
+                    } else if (online() && session.real()) {
+                        InventorySender.send(requireContext()
+                                .getApplicationContext(), session, error -> {
+                            if (!isAdded() || getView() == null) return;
+                            render();
+                            if (error != null) Toast.makeText(requireContext(),
+                                    getString(R.string.pending_send_error,
+                                    error), Toast.LENGTH_LONG).show();
+                            if (!session.results.isEmpty() && isResumed())
+                                    open(ResultFragment.class);
+                        });
+                        updateActions();
                     } else if (online()) {
                         simulateSend();
                         open(ResultFragment.class);
                     }
                 });
-        view.findViewById(R.id.delete_lists).setOnClickListener(button -> confirm(true));
-        view.findViewById(R.id.send_lists).setOnClickListener(button -> confirm(false));
+        view.findViewById(R.id.delete_lists).setOnClickListener(button ->
+                confirm(true));
+        view.findViewById(R.id.send_lists).setOnClickListener(button ->
+                confirm(false));
         render();
         observeNetwork();
     }
 
     private void confirm(boolean delete) {
-        if (session.selected.isEmpty() || getChildFragmentManager().findFragmentByTag("confirm") != null) return;
-        StringBuilder message = new StringBuilder(getString(delete ? R.string.delete_question : R.string.confirm_question));
+        if (session.selected.isEmpty() || getChildFragmentManager()
+                .findFragmentByTag("confirm") != null) return;
+        StringBuilder message = new StringBuilder(getString(delete
+                ? R.string.delete_question : R.string.confirm_question));
         for (StockList list : session.selected) {
             message.append("\n\n").append(list.heading());
         }
-        ConfirmationFragment.create(delete, message.toString()).show(getChildFragmentManager(), "confirm");
+        ConfirmationFragment.create(delete, message.toString())
+                .show(getChildFragmentManager(), "confirm");
     }
 
-    /** TODO : remplacer les résultats illustratifs par la réponse du module Dolibarr. */
+    /**
+     * Applique les comptages au stock de démonstration et conserve les rejets
+     * dans la file.
+     */
     private void simulateSend() {
         session.results.clear();
         long sentAt = System.currentTimeMillis();
@@ -66,25 +103,36 @@ public final class PendingFragment extends WorkflowFragment {
         for (StockList list : session.selected) {
             Map<String, String> report = new LinkedHashMap<>();
             Map<String, Integer> levels = session.stockAt(list.warehouse);
-            Iterator<Map.Entry<String, Integer>> lines = list.lines.entrySet().iterator();
+            Iterator<Map.Entry<String, Integer>> lines = list.lines.entrySet()
+                    .iterator();
             while (lines.hasNext()) {
                 Map.Entry<String, Integer> line = lines.next();
                 String reference = line.getKey();
-                String summary = getString(R.string.line_format, articleIdentity(reference), line.getValue()) + "\n";
+                String summary = getString(R.string.line_format,
+                        articleIdentity(reference), line.getValue()) + "\n";
                 Integer before = levels.get(reference);
                 if (before == null) {
-                    report.put(reference, summary + getString(R.string.sent_error));
+                    list.rejections.put(reference,
+                            getString(R.string.sent_error));
+                    report.put(reference, summary
+                            + getString(R.string.sent_error));
                     continue;
                 }
-                long after = list.replace ? line.getValue() : (long) before + line.getValue();
+                long after = list.replace ? line.getValue() : (long) before
+                        + line.getValue();
                 if (after > Integer.MAX_VALUE) {
-                    report.put(reference, summary + getString(R.string.invalid_qty));
+                    list.rejections.put(reference,
+                            getString(R.string.stock_limit));
+                    report.put(reference, summary
+                            + getString(R.string.stock_limit));
                     continue;
                 }
                 levels.put(reference, (int) after);
-                report.put(reference, summary + getString(R.string.sent_ok) + "\n"
+                report.put(reference, summary + getString(R.string.sent_ok)
+                        + "\n"
                         + getString(R.string.stock_change, before, after));
-                history.put(new org.json.JSONArray().put(sentAt).put(list.label).put(list.warehouse)
+                history.put(new org.json.JSONArray().put(sentAt).put(list.label)
+                        .put(list.warehouse)
                         .put(line.getValue().intValue()).put(reference));
                 lines.remove();
             }
@@ -95,7 +143,8 @@ public final class PendingFragment extends WorkflowFragment {
             session.results.put(list, report);
             if (list.lines.isEmpty()) session.queue.remove(list);
         }
-        fr.dolistocks.app.data.demo.StockHistory.append(requireContext(), history);
+        StockHistory.append(requireContext(), history);
+        session.persist();
         session.selected.clear();
     }
 
@@ -108,7 +157,8 @@ public final class PendingFragment extends WorkflowFragment {
             rows.addView(empty);
         }
         for (StockList list : session.queue) {
-            CheckBox check = (CheckBox) getLayoutInflater().inflate(R.layout.row_select_list, rows, false);
+            CheckBox check = (CheckBox) getLayoutInflater().inflate(R.layout
+                    .row_select_list, rows, false);
             check.setText(listSummary(list));
             check.setChecked(session.selected.contains(list));
             check.setOnCheckedChangeListener((button, selected) -> {
@@ -123,32 +173,46 @@ public final class PendingFragment extends WorkflowFragment {
 
     private String listSummary(StockList list) {
         StringBuilder summary = new StringBuilder(list.heading()).append('\n')
-                .append(getResources().getQuantityString(R.plurals.article_count,
+                .append(getResources().getQuantityString(R.plurals
+                        .article_count,
                         list.lines.size(), list.lines.size()));
         for (Map.Entry<String, Integer> line : list.lines.entrySet()) {
             String reference = line.getKey();
             String article = articleIdentity(reference);
-            summary.append('\n').append(getString(R.string.line_format, article, line.getValue()));
+            summary.append('\n').append(getString(R.string.line_format, article,
+                    line.getValue()));
         }
+        if (!list.rejections.isEmpty()) summary.append("\n").append(getString(
+                R.string.correct_rejections));
         return summary.toString();
     }
 
     private void updateActions() {
         View view = requireView();
         int count = session.selected.size();
-        view.findViewById(R.id.select_all).setEnabled(count < session.queue.size());
-        view.findViewById(R.id.edit_list).setEnabled(count == 1);
-        view.findViewById(R.id.delete_lists).setEnabled(count > 0);
+        view.findViewById(R.id.select_all).setEnabled(count < session.queue
+                .size());
+        view.findViewById(R.id.edit_list).setEnabled(count == 1
+                && !session.sending);
+        view.findViewById(R.id.delete_lists).setEnabled(count > 0
+                && !session.sending);
         TextView send = view.findViewById(R.id.send_lists);
-        send.setEnabled(online() && count > 0);
-        send.setText(online() ? getString(R.string.send_count, count) : getString(R.string.offline_send));
+        boolean needsCorrection = false;
+        for (StockList list : session.selected) needsCorrection |= !list
+                .rejections.isEmpty();
+        send.setEnabled(online() && count > 0 && !session.sending
+                && !needsCorrection);
+        send.setText(online() ? getString(R.string.send_count, count)
+                : getString(R.string.offline_send));
     }
 
     @Override
     protected void networkChanged(boolean connected) {
-        ((TextView) requireView().findViewById(R.id.queue_title)).setText(connected
+        ((TextView) requireView().findViewById(R.id.queue_title))
+                .setText(connected
                 ? R.string.queue_title : R.string.offline_queue);
-        ((TextView) requireView().findViewById(R.id.queue_help)).setText(connected
+        ((TextView) requireView().findViewById(R.id.queue_help))
+                .setText(connected
                 ? R.string.queue_help : R.string.offline_send);
         updateActions();
     }

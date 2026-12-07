@@ -1,0 +1,501 @@
+Reference;Libelle;Type;En_vente;En_achat;Code_barres;Entrepot_par_defaut
+Planche_bois_TEST_001;Planche en chêne - section 18 × 100 mm - longueur 2 m;0;1;1;2002610000010;id:3
+Planche_bois_TEST_002;Planche en chêne - section 18 × 100 mm - longueur 2,5 m;0;1;1;2002610000027;id:1
+Planche_bois_TEST_003;Planche en chêne - section 18 × 100 mm - longueur 3 m;0;1;1;2002610000034;id:2
+Planche_bois_TEST_004;Planche en chêne - section 18 × 100 mm - longueur 3,5 m;0;1;1;2002610000041;id:4
+Planche_bois_TEST_005;Planche en chêne - section 18 × 100 mm - longueur 4 m;0;1;1;2002610000058;id:3
+Planche_bois_TEST_006;Planche en chêne - section 22 × 150 mm - longueur 2 m;0;1;1;2002610000065;id:1
+Planche_bois_TEST_007;Planche en chêne - section 22 × 150 mm - longueur 2,5 m;0;1;1;2002610000072;id:2
+Planche_bois_TEST_008;Planche en chêne - section 22 × 150 mm - longueur 3 m;0;1;1;2002610000089;id:4
+Planche_bois_TEST_009;Planche en chêne - section 22 × 150 mm - longueur 3,5 m;0;1;1;2002610000096;id:3
+Planche_bois_TEST_010;Planche en chêne - section 22 × 150 mm - longueur 4 m;0;1;1;2002610000102;id:1
+Planche_bois_TEST_011;Planche en chêne - section 27 × 180 mm - longueur 2 m;0;1;1;2002610000119;id:2
+Planche_bois_TEST_012;Planche en chêne - section 27 × 180 mm - longueur 2,5 m;0;1;1;2002610000126;id:4
+Planche_bois_TEST_013;Planche en chêne - section 27 × 180 mm - longueur 3 m;0;1;1;2002610000133;id:3
+Planche_bois_TEST_014;Planche en chêne - section 27 × 180 mm - longueur 3,5 m;0;1;1;2002610000140;id:1
+Planche_bois_TEST_015;Planche en chêne - section 27 × 180 mm - longueur 4 m;0;1;1;2002610000157;id:2
+Planche_bois_TEST_016;Planche en chêne - section 32 × 200 mm - longueur 2 m;0;1;1;2002610000164;id:4
+Planche_bois_TEST_017;Planche en chêne - section 32 × 200 mm - longueur 2,5 m;0;1;1;2002610000171;id:3
+Planche_bois_TEST_018;Planche en chêne - section 32 × 200 mm - longueur 3 m;0;1;1;2002610000188;id:1
+Planche_bois_TEST_019;Planche en chêne - section 32 × 200 mm - longueur 3,5 m;0;1;1;2002610000195;id:2
+Planche_bois_TEST_020;Planche en chêne - section 32 × 200 mm - longueur 4 m;0;1;1;2002610000201;id:4
+Planche_bois_TEST_021;Planche en chêne - section 41 × 220 mm - longueur 2 m;0;1;1;2002610000218;id:3
+Planche_bois_TEST_022;Planche en chêne - section 41 × 220 mm - longueur 2,5 m;0;1;1;2002610000225;id:1
+Planche_bois_TEST_023;Planche en chêne - section 41 × 220 mm - longueur 3 m;0;1;1;2002610000232;id:2
+Planche_bois_TEST_024;Planche en chêne - section 41 × 220 mm - longueur 3,5 m;0;1;1;2002610000249;id:4
+Planche_bois_TEST_025;Planche en chêne - section 41 × 220 mm - longueur 4 m;0;1;1;2002610000256;id:3
+Planche_bois_TEST_026;Planche en hêtre - section 18 × 100 mm - longueur 2 m;0;1;1;2002610000263;id:1
+Planche_bois_TEST_027;Planche en hêtre - section 18 × 100 mm - longueur 2,5 m;0;1;1;2002610000270;id:2
+Planche_bois_TEST_028;Planche en hêtre - section 18 × 100 mm - longueur 3 m;0;1;1;2002610000287;id:4
+Planche_bois_TEST_029;Planche en hêtre - section 18 × 100 mm - longueur 3,5 m;0;1;1;2002610000294;id:3
+Planche_bois_TEST_030;Planche en hêtre - section 18 × 100 mm - longueur 4 m;0;1;1;2002610000300;id:1
+Planche_bois_TEST_031;Planche en hêtre - section 22 × 150 mm - longueur 2 m;0;1;1;2002610000317;id:2
+Planche_bois_TEST_032;Planche en hêtre - section 22 × 150 mm - longueur 2,5 m;0;1;1;2002610000324;id:4
+Planche_bois_TEST_033;Planche en hêtre - section 22 × 150 mm - longueur 3 m;0;1;1;2002610000331;id:3
+Planche_bois_TEST_034;Planche en hêtre - section 22 × 150 mm - longueur 3,5 m;0;1;1;2002610000348;id:1
+Planche_bois_TEST_035;Planche en hêtre - section 22 × 150 mm - longueur 4 m;0;1;1;2002610000355;id:2
+Planche_bois_TEST_036;Planche en hêtre - section 27 × 180 mm - longueur 2 m;0;1;1;2002610000362;id:4
+Planche_bois_TEST_037;Planche en hêtre - section 27 × 180 mm - longueur 2,5 m;0;1;1;2002610000379;id:3
+Planche_bois_TEST_038;Planche en hêtre - section 27 × 180 mm - longueur 3 m;0;1;1;2002610000386;id:1
+Planche_bois_TEST_039;Planche en hêtre - section 27 × 180 mm - longueur 3,5 m;0;1;1;2002610000393;id:2
+Planche_bois_TEST_040;Planche en hêtre - section 27 × 180 mm - longueur 4 m;0;1;1;2002610000409;id:4
+Planche_bois_TEST_041;Planche en hêtre - section 32 × 200 mm - longueur 2 m;0;1;1;2002610000416;id:3
+Planche_bois_TEST_042;Planche en hêtre - section 32 × 200 mm - longueur 2,5 m;0;1;1;2002610000423;id:1
+Planche_bois_TEST_043;Planche en hêtre - section 32 × 200 mm - longueur 3 m;0;1;1;2002610000430;id:2
+Planche_bois_TEST_044;Planche en hêtre - section 32 × 200 mm - longueur 3,5 m;0;1;1;2002610000447;id:4
+Planche_bois_TEST_045;Planche en hêtre - section 32 × 200 mm - longueur 4 m;0;1;1;2002610000454;id:3
+Planche_bois_TEST_046;Planche en hêtre - section 41 × 220 mm - longueur 2 m;0;1;1;2002610000461;id:1
+Planche_bois_TEST_047;Planche en hêtre - section 41 × 220 mm - longueur 2,5 m;0;1;1;2002610000478;id:2
+Planche_bois_TEST_048;Planche en hêtre - section 41 × 220 mm - longueur 3 m;0;1;1;2002610000485;id:4
+Planche_bois_TEST_049;Planche en hêtre - section 41 × 220 mm - longueur 3,5 m;0;1;1;2002610000492;id:3
+Planche_bois_TEST_050;Planche en hêtre - section 41 × 220 mm - longueur 4 m;0;1;1;2002610000508;id:1
+Planche_bois_TEST_051;Planche en pin sylvestre - section 18 × 100 mm - longueur 2 m;0;1;1;2002610000515;id:2
+Planche_bois_TEST_052;Planche en pin sylvestre - section 18 × 100 mm - longueur 2,5 m;0;1;1;2002610000522;id:4
+Planche_bois_TEST_053;Planche en pin sylvestre - section 18 × 100 mm - longueur 3 m;0;1;1;2002610000539;id:3
+Planche_bois_TEST_054;Planche en pin sylvestre - section 18 × 100 mm - longueur 3,5 m;0;1;1;2002610000546;id:1
+Planche_bois_TEST_055;Planche en pin sylvestre - section 18 × 100 mm - longueur 4 m;0;1;1;2002610000553;id:2
+Planche_bois_TEST_056;Planche en pin sylvestre - section 22 × 150 mm - longueur 2 m;0;1;1;2002610000560;id:4
+Planche_bois_TEST_057;Planche en pin sylvestre - section 22 × 150 mm - longueur 2,5 m;0;1;1;2002610000577;id:3
+Planche_bois_TEST_058;Planche en pin sylvestre - section 22 × 150 mm - longueur 3 m;0;1;1;2002610000584;id:1
+Planche_bois_TEST_059;Planche en pin sylvestre - section 22 × 150 mm - longueur 3,5 m;0;1;1;2002610000591;id:2
+Planche_bois_TEST_060;Planche en pin sylvestre - section 22 × 150 mm - longueur 4 m;0;1;1;2002610000607;id:4
+Planche_bois_TEST_061;Planche en pin sylvestre - section 27 × 180 mm - longueur 2 m;0;1;1;2002610000614;id:3
+Planche_bois_TEST_062;Planche en pin sylvestre - section 27 × 180 mm - longueur 2,5 m;0;1;1;2002610000621;id:1
+Planche_bois_TEST_063;Planche en pin sylvestre - section 27 × 180 mm - longueur 3 m;0;1;1;2002610000638;id:2
+Planche_bois_TEST_064;Planche en pin sylvestre - section 27 × 180 mm - longueur 3,5 m;0;1;1;2002610000645;id:4
+Planche_bois_TEST_065;Planche en pin sylvestre - section 27 × 180 mm - longueur 4 m;0;1;1;2002610000652;id:3
+Planche_bois_TEST_066;Planche en pin sylvestre - section 32 × 200 mm - longueur 2 m;0;1;1;2002610000669;id:1
+Planche_bois_TEST_067;Planche en pin sylvestre - section 32 × 200 mm - longueur 2,5 m;0;1;1;2002610000676;id:2
+Planche_bois_TEST_068;Planche en pin sylvestre - section 32 × 200 mm - longueur 3 m;0;1;1;2002610000683;id:4
+Planche_bois_TEST_069;Planche en pin sylvestre - section 32 × 200 mm - longueur 3,5 m;0;1;1;2002610000690;id:3
+Planche_bois_TEST_070;Planche en pin sylvestre - section 32 × 200 mm - longueur 4 m;0;1;1;2002610000706;id:1
+Planche_bois_TEST_071;Planche en pin sylvestre - section 41 × 220 mm - longueur 2 m;0;1;1;2002610000713;id:2
+Planche_bois_TEST_072;Planche en pin sylvestre - section 41 × 220 mm - longueur 2,5 m;0;1;1;2002610000720;id:4
+Planche_bois_TEST_073;Planche en pin sylvestre - section 41 × 220 mm - longueur 3 m;0;1;1;2002610000737;id:3
+Planche_bois_TEST_074;Planche en pin sylvestre - section 41 × 220 mm - longueur 3,5 m;0;1;1;2002610000744;id:1
+Planche_bois_TEST_075;Planche en pin sylvestre - section 41 × 220 mm - longueur 4 m;0;1;1;2002610000751;id:2
+Planche_bois_TEST_076;Planche en douglas - section 18 × 100 mm - longueur 2 m;0;1;1;2002610000768;id:4
+Planche_bois_TEST_077;Planche en douglas - section 18 × 100 mm - longueur 2,5 m;0;1;1;2002610000775;id:3
+Planche_bois_TEST_078;Planche en douglas - section 18 × 100 mm - longueur 3 m;0;1;1;2002610000782;id:1
+Planche_bois_TEST_079;Planche en douglas - section 18 × 100 mm - longueur 3,5 m;0;1;1;2002610000799;id:2
+Planche_bois_TEST_080;Planche en douglas - section 18 × 100 mm - longueur 4 m;0;1;1;2002610000805;id:4
+Planche_bois_TEST_081;Planche en douglas - section 22 × 150 mm - longueur 2 m;0;1;1;2002610000812;id:3
+Planche_bois_TEST_082;Planche en douglas - section 22 × 150 mm - longueur 2,5 m;0;1;1;2002610000829;id:1
+Planche_bois_TEST_083;Planche en douglas - section 22 × 150 mm - longueur 3 m;0;1;1;2002610000836;id:2
+Planche_bois_TEST_084;Planche en douglas - section 22 × 150 mm - longueur 3,5 m;0;1;1;2002610000843;id:4
+Planche_bois_TEST_085;Planche en douglas - section 22 × 150 mm - longueur 4 m;0;1;1;2002610000850;id:3
+Planche_bois_TEST_086;Planche en douglas - section 27 × 180 mm - longueur 2 m;0;1;1;2002610000867;id:1
+Planche_bois_TEST_087;Planche en douglas - section 27 × 180 mm - longueur 2,5 m;0;1;1;2002610000874;id:2
+Planche_bois_TEST_088;Planche en douglas - section 27 × 180 mm - longueur 3 m;0;1;1;2002610000881;id:4
+Planche_bois_TEST_089;Planche en douglas - section 27 × 180 mm - longueur 3,5 m;0;1;1;2002610000898;id:3
+Planche_bois_TEST_090;Planche en douglas - section 27 × 180 mm - longueur 4 m;0;1;1;2002610000904;id:1
+Planche_bois_TEST_091;Planche en douglas - section 32 × 200 mm - longueur 2 m;0;1;1;2002610000911;id:2
+Planche_bois_TEST_092;Planche en douglas - section 32 × 200 mm - longueur 2,5 m;0;1;1;2002610000928;id:4
+Planche_bois_TEST_093;Planche en douglas - section 32 × 200 mm - longueur 3 m;0;1;1;2002610000935;id:3
+Planche_bois_TEST_094;Planche en douglas - section 32 × 200 mm - longueur 3,5 m;0;1;1;2002610000942;id:1
+Planche_bois_TEST_095;Planche en douglas - section 32 × 200 mm - longueur 4 m;0;1;1;2002610000959;id:2
+Planche_bois_TEST_096;Planche en douglas - section 41 × 220 mm - longueur 2 m;0;1;1;2002610000966;id:4
+Planche_bois_TEST_097;Planche en douglas - section 41 × 220 mm - longueur 2,5 m;0;1;1;2002610000973;id:3
+Planche_bois_TEST_098;Planche en douglas - section 41 × 220 mm - longueur 3 m;0;1;1;2002610000980;id:1
+Planche_bois_TEST_099;Planche en douglas - section 41 × 220 mm - longueur 3,5 m;0;1;1;2002610000997;id:2
+Planche_bois_TEST_100;Planche en douglas - section 41 × 220 mm - longueur 4 m;0;1;1;2002610001000;id:4
+Tronc_bois_TEST_001;Tronc en chêne - diamètre indicatif 25 cm - longueur 2 m;0;1;1;2002610001017;id:3
+Tronc_bois_TEST_002;Tronc en chêne - diamètre indicatif 25 cm - longueur 2,5 m;0;1;1;2002610001024;id:1
+Tronc_bois_TEST_003;Tronc en chêne - diamètre indicatif 25 cm - longueur 3 m;0;1;1;2002610001031;id:2
+Tronc_bois_TEST_004;Tronc en chêne - diamètre indicatif 25 cm - longueur 4 m;0;1;1;2002610001048;id:4
+Tronc_bois_TEST_005;Tronc en chêne - diamètre indicatif 25 cm - longueur 5 m;0;1;1;2002610001055;id:3
+Tronc_bois_TEST_006;Tronc en chêne - diamètre indicatif 30 cm - longueur 2 m;0;1;1;2002610001062;id:1
+Tronc_bois_TEST_007;Tronc en chêne - diamètre indicatif 30 cm - longueur 2,5 m;0;1;1;2002610001079;id:2
+Tronc_bois_TEST_008;Tronc en chêne - diamètre indicatif 30 cm - longueur 3 m;0;1;1;2002610001086;id:4
+Tronc_bois_TEST_009;Tronc en chêne - diamètre indicatif 30 cm - longueur 4 m;0;1;1;2002610001093;id:3
+Tronc_bois_TEST_010;Tronc en chêne - diamètre indicatif 30 cm - longueur 5 m;0;1;1;2002610001109;id:1
+Tronc_bois_TEST_011;Tronc en chêne - diamètre indicatif 35 cm - longueur 2 m;0;1;1;2002610001116;id:2
+Tronc_bois_TEST_012;Tronc en chêne - diamètre indicatif 35 cm - longueur 2,5 m;0;1;1;2002610001123;id:4
+Tronc_bois_TEST_013;Tronc en chêne - diamètre indicatif 35 cm - longueur 3 m;0;1;1;2002610001130;id:3
+Tronc_bois_TEST_014;Tronc en chêne - diamètre indicatif 35 cm - longueur 4 m;0;1;1;2002610001147;id:1
+Tronc_bois_TEST_015;Tronc en chêne - diamètre indicatif 35 cm - longueur 5 m;0;1;1;2002610001154;id:2
+Tronc_bois_TEST_016;Tronc en chêne - diamètre indicatif 40 cm - longueur 2 m;0;1;1;2002610001161;id:4
+Tronc_bois_TEST_017;Tronc en chêne - diamètre indicatif 40 cm - longueur 2,5 m;0;1;1;2002610001178;id:3
+Tronc_bois_TEST_018;Tronc en chêne - diamètre indicatif 40 cm - longueur 3 m;0;1;1;2002610001185;id:1
+Tronc_bois_TEST_019;Tronc en chêne - diamètre indicatif 40 cm - longueur 4 m;0;1;1;2002610001192;id:2
+Tronc_bois_TEST_020;Tronc en chêne - diamètre indicatif 40 cm - longueur 5 m;0;1;1;2002610001208;id:4
+Tronc_bois_TEST_021;Tronc en chêne - diamètre indicatif 45 cm - longueur 2 m;0;1;1;2002610001215;id:3
+Tronc_bois_TEST_022;Tronc en chêne - diamètre indicatif 45 cm - longueur 2,5 m;0;1;1;2002610001222;id:1
+Tronc_bois_TEST_023;Tronc en chêne - diamètre indicatif 45 cm - longueur 3 m;0;1;1;2002610001239;id:2
+Tronc_bois_TEST_024;Tronc en chêne - diamètre indicatif 45 cm - longueur 4 m;0;1;1;2002610001246;id:4
+Tronc_bois_TEST_025;Tronc en chêne - diamètre indicatif 45 cm - longueur 5 m;0;1;1;2002610001253;id:3
+Tronc_bois_TEST_026;Tronc en hêtre - diamètre indicatif 25 cm - longueur 2 m;0;1;1;2002610001260;id:1
+Tronc_bois_TEST_027;Tronc en hêtre - diamètre indicatif 25 cm - longueur 2,5 m;0;1;1;2002610001277;id:2
+Tronc_bois_TEST_028;Tronc en hêtre - diamètre indicatif 25 cm - longueur 3 m;0;1;1;2002610001284;id:4
+Tronc_bois_TEST_029;Tronc en hêtre - diamètre indicatif 25 cm - longueur 4 m;0;1;1;2002610001291;id:3
+Tronc_bois_TEST_030;Tronc en hêtre - diamètre indicatif 25 cm - longueur 5 m;0;1;1;2002610001307;id:1
+Tronc_bois_TEST_031;Tronc en hêtre - diamètre indicatif 30 cm - longueur 2 m;0;1;1;2002610001314;id:2
+Tronc_bois_TEST_032;Tronc en hêtre - diamètre indicatif 30 cm - longueur 2,5 m;0;1;1;2002610001321;id:4
+Tronc_bois_TEST_033;Tronc en hêtre - diamètre indicatif 30 cm - longueur 3 m;0;1;1;2002610001338;id:3
+Tronc_bois_TEST_034;Tronc en hêtre - diamètre indicatif 30 cm - longueur 4 m;0;1;1;2002610001345;id:1
+Tronc_bois_TEST_035;Tronc en hêtre - diamètre indicatif 30 cm - longueur 5 m;0;1;1;2002610001352;id:2
+Tronc_bois_TEST_036;Tronc en hêtre - diamètre indicatif 35 cm - longueur 2 m;0;1;1;2002610001369;id:4
+Tronc_bois_TEST_037;Tronc en hêtre - diamètre indicatif 35 cm - longueur 2,5 m;0;1;1;2002610001376;id:3
+Tronc_bois_TEST_038;Tronc en hêtre - diamètre indicatif 35 cm - longueur 3 m;0;1;1;2002610001383;id:1
+Tronc_bois_TEST_039;Tronc en hêtre - diamètre indicatif 35 cm - longueur 4 m;0;1;1;2002610001390;id:2
+Tronc_bois_TEST_040;Tronc en hêtre - diamètre indicatif 35 cm - longueur 5 m;0;1;1;2002610001406;id:4
+Tronc_bois_TEST_041;Tronc en hêtre - diamètre indicatif 40 cm - longueur 2 m;0;1;1;2002610001413;id:3
+Tronc_bois_TEST_042;Tronc en hêtre - diamètre indicatif 40 cm - longueur 2,5 m;0;1;1;2002610001420;id:1
+Tronc_bois_TEST_043;Tronc en hêtre - diamètre indicatif 40 cm - longueur 3 m;0;1;1;2002610001437;id:2
+Tronc_bois_TEST_044;Tronc en hêtre - diamètre indicatif 40 cm - longueur 4 m;0;1;1;2002610001444;id:4
+Tronc_bois_TEST_045;Tronc en hêtre - diamètre indicatif 40 cm - longueur 5 m;0;1;1;2002610001451;id:3
+Tronc_bois_TEST_046;Tronc en hêtre - diamètre indicatif 45 cm - longueur 2 m;0;1;1;2002610001468;id:1
+Tronc_bois_TEST_047;Tronc en hêtre - diamètre indicatif 45 cm - longueur 2,5 m;0;1;1;2002610001475;id:2
+Tronc_bois_TEST_048;Tronc en hêtre - diamètre indicatif 45 cm - longueur 3 m;0;1;1;2002610001482;id:4
+Tronc_bois_TEST_049;Tronc en hêtre - diamètre indicatif 45 cm - longueur 4 m;0;1;1;2002610001499;id:3
+Tronc_bois_TEST_050;Tronc en hêtre - diamètre indicatif 45 cm - longueur 5 m;0;1;1;2002610001505;id:1
+Tronc_bois_TEST_051;Tronc en épicéa - diamètre indicatif 25 cm - longueur 2 m;0;1;1;2002610001512;id:2
+Tronc_bois_TEST_052;Tronc en épicéa - diamètre indicatif 25 cm - longueur 2,5 m;0;1;1;2002610001529;id:4
+Tronc_bois_TEST_053;Tronc en épicéa - diamètre indicatif 25 cm - longueur 3 m;0;1;1;2002610001536;id:3
+Tronc_bois_TEST_054;Tronc en épicéa - diamètre indicatif 25 cm - longueur 4 m;0;1;1;2002610001543;id:1
+Tronc_bois_TEST_055;Tronc en épicéa - diamètre indicatif 25 cm - longueur 5 m;0;1;1;2002610001550;id:2
+Tronc_bois_TEST_056;Tronc en épicéa - diamètre indicatif 30 cm - longueur 2 m;0;1;1;2002610001567;id:4
+Tronc_bois_TEST_057;Tronc en épicéa - diamètre indicatif 30 cm - longueur 2,5 m;0;1;1;2002610001574;id:3
+Tronc_bois_TEST_058;Tronc en épicéa - diamètre indicatif 30 cm - longueur 3 m;0;1;1;2002610001581;id:1
+Tronc_bois_TEST_059;Tronc en épicéa - diamètre indicatif 30 cm - longueur 4 m;0;1;1;2002610001598;id:2
+Tronc_bois_TEST_060;Tronc en épicéa - diamètre indicatif 30 cm - longueur 5 m;0;1;1;2002610001604;id:4
+Tronc_bois_TEST_061;Tronc en épicéa - diamètre indicatif 35 cm - longueur 2 m;0;1;1;2002610001611;id:3
+Tronc_bois_TEST_062;Tronc en épicéa - diamètre indicatif 35 cm - longueur 2,5 m;0;1;1;2002610001628;id:1
+Tronc_bois_TEST_063;Tronc en épicéa - diamètre indicatif 35 cm - longueur 3 m;0;1;1;2002610001635;id:2
+Tronc_bois_TEST_064;Tronc en épicéa - diamètre indicatif 35 cm - longueur 4 m;0;1;1;2002610001642;id:4
+Tronc_bois_TEST_065;Tronc en épicéa - diamètre indicatif 35 cm - longueur 5 m;0;1;1;2002610001659;id:3
+Tronc_bois_TEST_066;Tronc en épicéa - diamètre indicatif 40 cm - longueur 2 m;0;1;1;2002610001666;id:1
+Tronc_bois_TEST_067;Tronc en épicéa - diamètre indicatif 40 cm - longueur 2,5 m;0;1;1;2002610001673;id:2
+Tronc_bois_TEST_068;Tronc en épicéa - diamètre indicatif 40 cm - longueur 3 m;0;1;1;2002610001680;id:4
+Tronc_bois_TEST_069;Tronc en épicéa - diamètre indicatif 40 cm - longueur 4 m;0;1;1;2002610001697;id:3
+Tronc_bois_TEST_070;Tronc en épicéa - diamètre indicatif 40 cm - longueur 5 m;0;1;1;2002610001703;id:1
+Tronc_bois_TEST_071;Tronc en épicéa - diamètre indicatif 45 cm - longueur 2 m;0;1;1;2002610001710;id:2
+Tronc_bois_TEST_072;Tronc en épicéa - diamètre indicatif 45 cm - longueur 2,5 m;0;1;1;2002610001727;id:4
+Tronc_bois_TEST_073;Tronc en épicéa - diamètre indicatif 45 cm - longueur 3 m;0;1;1;2002610001734;id:3
+Tronc_bois_TEST_074;Tronc en épicéa - diamètre indicatif 45 cm - longueur 4 m;0;1;1;2002610001741;id:1
+Tronc_bois_TEST_075;Tronc en épicéa - diamètre indicatif 45 cm - longueur 5 m;0;1;1;2002610001758;id:2
+Tronc_bois_TEST_076;Tronc en douglas - diamètre indicatif 25 cm - longueur 2 m;0;1;1;2002610001765;id:4
+Tronc_bois_TEST_077;Tronc en douglas - diamètre indicatif 25 cm - longueur 2,5 m;0;1;1;2002610001772;id:3
+Tronc_bois_TEST_078;Tronc en douglas - diamètre indicatif 25 cm - longueur 3 m;0;1;1;2002610001789;id:1
+Tronc_bois_TEST_079;Tronc en douglas - diamètre indicatif 25 cm - longueur 4 m;0;1;1;2002610001796;id:2
+Tronc_bois_TEST_080;Tronc en douglas - diamètre indicatif 25 cm - longueur 5 m;0;1;1;2002610001802;id:4
+Tronc_bois_TEST_081;Tronc en douglas - diamètre indicatif 30 cm - longueur 2 m;0;1;1;2002610001819;id:3
+Tronc_bois_TEST_082;Tronc en douglas - diamètre indicatif 30 cm - longueur 2,5 m;0;1;1;2002610001826;id:1
+Tronc_bois_TEST_083;Tronc en douglas - diamètre indicatif 30 cm - longueur 3 m;0;1;1;2002610001833;id:2
+Tronc_bois_TEST_084;Tronc en douglas - diamètre indicatif 30 cm - longueur 4 m;0;1;1;2002610001840;id:4
+Tronc_bois_TEST_085;Tronc en douglas - diamètre indicatif 30 cm - longueur 5 m;0;1;1;2002610001857;id:3
+Tronc_bois_TEST_086;Tronc en douglas - diamètre indicatif 35 cm - longueur 2 m;0;1;1;2002610001864;id:1
+Tronc_bois_TEST_087;Tronc en douglas - diamètre indicatif 35 cm - longueur 2,5 m;0;1;1;2002610001871;id:2
+Tronc_bois_TEST_088;Tronc en douglas - diamètre indicatif 35 cm - longueur 3 m;0;1;1;2002610001888;id:4
+Tronc_bois_TEST_089;Tronc en douglas - diamètre indicatif 35 cm - longueur 4 m;0;1;1;2002610001895;id:3
+Tronc_bois_TEST_090;Tronc en douglas - diamètre indicatif 35 cm - longueur 5 m;0;1;1;2002610001901;id:1
+Tronc_bois_TEST_091;Tronc en douglas - diamètre indicatif 40 cm - longueur 2 m;0;1;1;2002610001918;id:2
+Tronc_bois_TEST_092;Tronc en douglas - diamètre indicatif 40 cm - longueur 2,5 m;0;1;1;2002610001925;id:4
+Tronc_bois_TEST_093;Tronc en douglas - diamètre indicatif 40 cm - longueur 3 m;0;1;1;2002610001932;id:3
+Tronc_bois_TEST_094;Tronc en douglas - diamètre indicatif 40 cm - longueur 4 m;0;1;1;2002610001949;id:1
+Tronc_bois_TEST_095;Tronc en douglas - diamètre indicatif 40 cm - longueur 5 m;0;1;1;2002610001956;id:2
+Tronc_bois_TEST_096;Tronc en douglas - diamètre indicatif 45 cm - longueur 2 m;0;1;1;2002610001963;id:4
+Tronc_bois_TEST_097;Tronc en douglas - diamètre indicatif 45 cm - longueur 2,5 m;0;1;1;2002610001970;id:3
+Tronc_bois_TEST_098;Tronc en douglas - diamètre indicatif 45 cm - longueur 3 m;0;1;1;2002610001987;id:1
+Tronc_bois_TEST_099;Tronc en douglas - diamètre indicatif 45 cm - longueur 4 m;0;1;1;2002610001994;id:2
+Tronc_bois_TEST_100;Tronc en douglas - diamètre indicatif 45 cm - longueur 5 m;0;1;1;2002610002007;id:4
+Chevron_bois_TEST_001;Chevron en sapin - section 50 × 75 mm - longueur 2,5 m;0;1;1;2002610002014;id:3
+Chevron_bois_TEST_002;Chevron en sapin - section 50 × 75 mm - longueur 3 m;0;1;1;2002610002021;id:1
+Chevron_bois_TEST_003;Chevron en sapin - section 50 × 75 mm - longueur 3,5 m;0;1;1;2002610002038;id:2
+Chevron_bois_TEST_004;Chevron en sapin - section 50 × 75 mm - longueur 4 m;0;1;1;2002610002045;id:4
+Chevron_bois_TEST_005;Chevron en sapin - section 50 × 75 mm - longueur 4,5 m;0;1;1;2002610002052;id:3
+Chevron_bois_TEST_006;Chevron en sapin - section 60 × 80 mm - longueur 2,5 m;0;1;1;2002610002069;id:1
+Chevron_bois_TEST_007;Chevron en sapin - section 60 × 80 mm - longueur 3 m;0;1;1;2002610002076;id:2
+Chevron_bois_TEST_008;Chevron en sapin - section 60 × 80 mm - longueur 3,5 m;0;1;1;2002610002083;id:4
+Chevron_bois_TEST_009;Chevron en sapin - section 60 × 80 mm - longueur 4 m;0;1;1;2002610002090;id:3
+Chevron_bois_TEST_010;Chevron en sapin - section 60 × 80 mm - longueur 4,5 m;0;1;1;2002610002106;id:1
+Chevron_bois_TEST_011;Chevron en sapin - section 63 × 75 mm - longueur 2,5 m;0;1;1;2002610002113;id:2
+Chevron_bois_TEST_012;Chevron en sapin - section 63 × 75 mm - longueur 3 m;0;1;1;2002610002120;id:4
+Chevron_bois_TEST_013;Chevron en sapin - section 63 × 75 mm - longueur 3,5 m;0;1;1;2002610002137;id:3
+Chevron_bois_TEST_014;Chevron en sapin - section 63 × 75 mm - longueur 4 m;0;1;1;2002610002144;id:1
+Chevron_bois_TEST_015;Chevron en sapin - section 63 × 75 mm - longueur 4,5 m;0;1;1;2002610002151;id:2
+Chevron_bois_TEST_016;Chevron en sapin - section 63 × 100 mm - longueur 2,5 m;0;1;1;2002610002168;id:4
+Chevron_bois_TEST_017;Chevron en sapin - section 63 × 100 mm - longueur 3 m;0;1;1;2002610002175;id:3
+Chevron_bois_TEST_018;Chevron en sapin - section 63 × 100 mm - longueur 3,5 m;0;1;1;2002610002182;id:1
+Chevron_bois_TEST_019;Chevron en sapin - section 63 × 100 mm - longueur 4 m;0;1;1;2002610002199;id:2
+Chevron_bois_TEST_020;Chevron en sapin - section 63 × 100 mm - longueur 4,5 m;0;1;1;2002610002205;id:4
+Chevron_bois_TEST_021;Chevron en sapin - section 75 × 100 mm - longueur 2,5 m;0;1;1;2002610002212;id:3
+Chevron_bois_TEST_022;Chevron en sapin - section 75 × 100 mm - longueur 3 m;0;1;1;2002610002229;id:1
+Chevron_bois_TEST_023;Chevron en sapin - section 75 × 100 mm - longueur 3,5 m;0;1;1;2002610002236;id:2
+Chevron_bois_TEST_024;Chevron en sapin - section 75 × 100 mm - longueur 4 m;0;1;1;2002610002243;id:4
+Chevron_bois_TEST_025;Chevron en sapin - section 75 × 100 mm - longueur 4,5 m;0;1;1;2002610002250;id:3
+Chevron_bois_TEST_026;Chevron en épicéa - section 50 × 75 mm - longueur 2,5 m;0;1;1;2002610002267;id:1
+Chevron_bois_TEST_027;Chevron en épicéa - section 50 × 75 mm - longueur 3 m;0;1;1;2002610002274;id:2
+Chevron_bois_TEST_028;Chevron en épicéa - section 50 × 75 mm - longueur 3,5 m;0;1;1;2002610002281;id:4
+Chevron_bois_TEST_029;Chevron en épicéa - section 50 × 75 mm - longueur 4 m;0;1;1;2002610002298;id:3
+Chevron_bois_TEST_030;Chevron en épicéa - section 50 × 75 mm - longueur 4,5 m;0;1;1;2002610002304;id:1
+Chevron_bois_TEST_031;Chevron en épicéa - section 60 × 80 mm - longueur 2,5 m;0;1;1;2002610002311;id:2
+Chevron_bois_TEST_032;Chevron en épicéa - section 60 × 80 mm - longueur 3 m;0;1;1;2002610002328;id:4
+Chevron_bois_TEST_033;Chevron en épicéa - section 60 × 80 mm - longueur 3,5 m;0;1;1;2002610002335;id:3
+Chevron_bois_TEST_034;Chevron en épicéa - section 60 × 80 mm - longueur 4 m;0;1;1;2002610002342;id:1
+Chevron_bois_TEST_035;Chevron en épicéa - section 60 × 80 mm - longueur 4,5 m;0;1;1;2002610002359;id:2
+Chevron_bois_TEST_036;Chevron en épicéa - section 63 × 75 mm - longueur 2,5 m;0;1;1;2002610002366;id:4
+Chevron_bois_TEST_037;Chevron en épicéa - section 63 × 75 mm - longueur 3 m;0;1;1;2002610002373;id:3
+Chevron_bois_TEST_038;Chevron en épicéa - section 63 × 75 mm - longueur 3,5 m;0;1;1;2002610002380;id:1
+Chevron_bois_TEST_039;Chevron en épicéa - section 63 × 75 mm - longueur 4 m;0;1;1;2002610002397;id:2
+Chevron_bois_TEST_040;Chevron en épicéa - section 63 × 75 mm - longueur 4,5 m;0;1;1;2002610002403;id:4
+Chevron_bois_TEST_041;Chevron en épicéa - section 63 × 100 mm - longueur 2,5 m;0;1;1;2002610002410;id:3
+Chevron_bois_TEST_042;Chevron en épicéa - section 63 × 100 mm - longueur 3 m;0;1;1;2002610002427;id:1
+Chevron_bois_TEST_043;Chevron en épicéa - section 63 × 100 mm - longueur 3,5 m;0;1;1;2002610002434;id:2
+Chevron_bois_TEST_044;Chevron en épicéa - section 63 × 100 mm - longueur 4 m;0;1;1;2002610002441;id:4
+Chevron_bois_TEST_045;Chevron en épicéa - section 63 × 100 mm - longueur 4,5 m;0;1;1;2002610002458;id:3
+Chevron_bois_TEST_046;Chevron en épicéa - section 75 × 100 mm - longueur 2,5 m;0;1;1;2002610002465;id:1
+Chevron_bois_TEST_047;Chevron en épicéa - section 75 × 100 mm - longueur 3 m;0;1;1;2002610002472;id:2
+Chevron_bois_TEST_048;Chevron en épicéa - section 75 × 100 mm - longueur 3,5 m;0;1;1;2002610002489;id:4
+Chevron_bois_TEST_049;Chevron en épicéa - section 75 × 100 mm - longueur 4 m;0;1;1;2002610002496;id:3
+Chevron_bois_TEST_050;Chevron en épicéa - section 75 × 100 mm - longueur 4,5 m;0;1;1;2002610002502;id:1
+Chevron_bois_TEST_051;Chevron en pin sylvestre - section 50 × 75 mm - longueur 2,5 m;0;1;1;2002610002519;id:2
+Chevron_bois_TEST_052;Chevron en pin sylvestre - section 50 × 75 mm - longueur 3 m;0;1;1;2002610002526;id:4
+Chevron_bois_TEST_053;Chevron en pin sylvestre - section 50 × 75 mm - longueur 3,5 m;0;1;1;2002610002533;id:3
+Chevron_bois_TEST_054;Chevron en pin sylvestre - section 50 × 75 mm - longueur 4 m;0;1;1;2002610002540;id:1
+Chevron_bois_TEST_055;Chevron en pin sylvestre - section 50 × 75 mm - longueur 4,5 m;0;1;1;2002610002557;id:2
+Chevron_bois_TEST_056;Chevron en pin sylvestre - section 60 × 80 mm - longueur 2,5 m;0;1;1;2002610002564;id:4
+Chevron_bois_TEST_057;Chevron en pin sylvestre - section 60 × 80 mm - longueur 3 m;0;1;1;2002610002571;id:3
+Chevron_bois_TEST_058;Chevron en pin sylvestre - section 60 × 80 mm - longueur 3,5 m;0;1;1;2002610002588;id:1
+Chevron_bois_TEST_059;Chevron en pin sylvestre - section 60 × 80 mm - longueur 4 m;0;1;1;2002610002595;id:2
+Chevron_bois_TEST_060;Chevron en pin sylvestre - section 60 × 80 mm - longueur 4,5 m;0;1;1;2002610002601;id:4
+Chevron_bois_TEST_061;Chevron en pin sylvestre - section 63 × 75 mm - longueur 2,5 m;0;1;1;2002610002618;id:3
+Chevron_bois_TEST_062;Chevron en pin sylvestre - section 63 × 75 mm - longueur 3 m;0;1;1;2002610002625;id:1
+Chevron_bois_TEST_063;Chevron en pin sylvestre - section 63 × 75 mm - longueur 3,5 m;0;1;1;2002610002632;id:2
+Chevron_bois_TEST_064;Chevron en pin sylvestre - section 63 × 75 mm - longueur 4 m;0;1;1;2002610002649;id:4
+Chevron_bois_TEST_065;Chevron en pin sylvestre - section 63 × 75 mm - longueur 4,5 m;0;1;1;2002610002656;id:3
+Chevron_bois_TEST_066;Chevron en pin sylvestre - section 63 × 100 mm - longueur 2,5 m;0;1;1;2002610002663;id:1
+Chevron_bois_TEST_067;Chevron en pin sylvestre - section 63 × 100 mm - longueur 3 m;0;1;1;2002610002670;id:2
+Chevron_bois_TEST_068;Chevron en pin sylvestre - section 63 × 100 mm - longueur 3,5 m;0;1;1;2002610002687;id:4
+Chevron_bois_TEST_069;Chevron en pin sylvestre - section 63 × 100 mm - longueur 4 m;0;1;1;2002610002694;id:3
+Chevron_bois_TEST_070;Chevron en pin sylvestre - section 63 × 100 mm - longueur 4,5 m;0;1;1;2002610002700;id:1
+Chevron_bois_TEST_071;Chevron en pin sylvestre - section 75 × 100 mm - longueur 2,5 m;0;1;1;2002610002717;id:2
+Chevron_bois_TEST_072;Chevron en pin sylvestre - section 75 × 100 mm - longueur 3 m;0;1;1;2002610002724;id:4
+Chevron_bois_TEST_073;Chevron en pin sylvestre - section 75 × 100 mm - longueur 3,5 m;0;1;1;2002610002731;id:3
+Chevron_bois_TEST_074;Chevron en pin sylvestre - section 75 × 100 mm - longueur 4 m;0;1;1;2002610002748;id:1
+Chevron_bois_TEST_075;Chevron en pin sylvestre - section 75 × 100 mm - longueur 4,5 m;0;1;1;2002610002755;id:2
+Chevron_bois_TEST_076;Chevron en douglas - section 50 × 75 mm - longueur 2,5 m;0;1;1;2002610002762;id:4
+Chevron_bois_TEST_077;Chevron en douglas - section 50 × 75 mm - longueur 3 m;0;1;1;2002610002779;id:3
+Chevron_bois_TEST_078;Chevron en douglas - section 50 × 75 mm - longueur 3,5 m;0;1;1;2002610002786;id:1
+Chevron_bois_TEST_079;Chevron en douglas - section 50 × 75 mm - longueur 4 m;0;1;1;2002610002793;id:2
+Chevron_bois_TEST_080;Chevron en douglas - section 50 × 75 mm - longueur 4,5 m;0;1;1;2002610002809;id:4
+Chevron_bois_TEST_081;Chevron en douglas - section 60 × 80 mm - longueur 2,5 m;0;1;1;2002610002816;id:3
+Chevron_bois_TEST_082;Chevron en douglas - section 60 × 80 mm - longueur 3 m;0;1;1;2002610002823;id:1
+Chevron_bois_TEST_083;Chevron en douglas - section 60 × 80 mm - longueur 3,5 m;0;1;1;2002610002830;id:2
+Chevron_bois_TEST_084;Chevron en douglas - section 60 × 80 mm - longueur 4 m;0;1;1;2002610002847;id:4
+Chevron_bois_TEST_085;Chevron en douglas - section 60 × 80 mm - longueur 4,5 m;0;1;1;2002610002854;id:3
+Chevron_bois_TEST_086;Chevron en douglas - section 63 × 75 mm - longueur 2,5 m;0;1;1;2002610002861;id:1
+Chevron_bois_TEST_087;Chevron en douglas - section 63 × 75 mm - longueur 3 m;0;1;1;2002610002878;id:2
+Chevron_bois_TEST_088;Chevron en douglas - section 63 × 75 mm - longueur 3,5 m;0;1;1;2002610002885;id:4
+Chevron_bois_TEST_089;Chevron en douglas - section 63 × 75 mm - longueur 4 m;0;1;1;2002610002892;id:3
+Chevron_bois_TEST_090;Chevron en douglas - section 63 × 75 mm - longueur 4,5 m;0;1;1;2002610002908;id:1
+Chevron_bois_TEST_091;Chevron en douglas - section 63 × 100 mm - longueur 2,5 m;0;1;1;2002610002915;id:2
+Chevron_bois_TEST_092;Chevron en douglas - section 63 × 100 mm - longueur 3 m;0;1;1;2002610002922;id:4
+Chevron_bois_TEST_093;Chevron en douglas - section 63 × 100 mm - longueur 3,5 m;0;1;1;2002610002939;id:3
+Chevron_bois_TEST_094;Chevron en douglas - section 63 × 100 mm - longueur 4 m;0;1;1;2002610002946;id:1
+Chevron_bois_TEST_095;Chevron en douglas - section 63 × 100 mm - longueur 4,5 m;0;1;1;2002610002953;id:2
+Chevron_bois_TEST_096;Chevron en douglas - section 75 × 100 mm - longueur 2,5 m;0;1;1;2002610002960;id:4
+Chevron_bois_TEST_097;Chevron en douglas - section 75 × 100 mm - longueur 3 m;0;1;1;2002610002977;id:3
+Chevron_bois_TEST_098;Chevron en douglas - section 75 × 100 mm - longueur 3,5 m;0;1;1;2002610002984;id:1
+Chevron_bois_TEST_099;Chevron en douglas - section 75 × 100 mm - longueur 4 m;0;1;1;2002610002991;id:2
+Chevron_bois_TEST_100;Chevron en douglas - section 75 × 100 mm - longueur 4,5 m;0;1;1;2002610003004;id:4
+Tasseau_bois_TEST_001;Tasseau en sapin - section 15 × 15 mm - longueur 1 m;0;1;1;2002610003011;id:3
+Tasseau_bois_TEST_002;Tasseau en sapin - section 15 × 15 mm - longueur 1,5 m;0;1;1;2002610003028;id:1
+Tasseau_bois_TEST_003;Tasseau en sapin - section 15 × 15 mm - longueur 2 m;0;1;1;2002610003035;id:2
+Tasseau_bois_TEST_004;Tasseau en sapin - section 15 × 15 mm - longueur 2,4 m;0;1;1;2002610003042;id:4
+Tasseau_bois_TEST_005;Tasseau en sapin - section 15 × 15 mm - longueur 3 m;0;1;1;2002610003059;id:3
+Tasseau_bois_TEST_006;Tasseau en sapin - section 18 × 27 mm - longueur 1 m;0;1;1;2002610003066;id:1
+Tasseau_bois_TEST_007;Tasseau en sapin - section 18 × 27 mm - longueur 1,5 m;0;1;1;2002610003073;id:2
+Tasseau_bois_TEST_008;Tasseau en sapin - section 18 × 27 mm - longueur 2 m;0;1;1;2002610003080;id:4
+Tasseau_bois_TEST_009;Tasseau en sapin - section 18 × 27 mm - longueur 2,4 m;0;1;1;2002610003097;id:3
+Tasseau_bois_TEST_010;Tasseau en sapin - section 18 × 27 mm - longueur 3 m;0;1;1;2002610003103;id:1
+Tasseau_bois_TEST_011;Tasseau en sapin - section 20 × 30 mm - longueur 1 m;0;1;1;2002610003110;id:2
+Tasseau_bois_TEST_012;Tasseau en sapin - section 20 × 30 mm - longueur 1,5 m;0;1;1;2002610003127;id:4
+Tasseau_bois_TEST_013;Tasseau en sapin - section 20 × 30 mm - longueur 2 m;0;1;1;2002610003134;id:3
+Tasseau_bois_TEST_014;Tasseau en sapin - section 20 × 30 mm - longueur 2,4 m;0;1;1;2002610003141;id:1
+Tasseau_bois_TEST_015;Tasseau en sapin - section 20 × 30 mm - longueur 3 m;0;1;1;2002610003158;id:2
+Tasseau_bois_TEST_016;Tasseau en sapin - section 27 × 27 mm - longueur 1 m;0;1;1;2002610003165;id:4
+Tasseau_bois_TEST_017;Tasseau en sapin - section 27 × 27 mm - longueur 1,5 m;0;1;1;2002610003172;id:3
+Tasseau_bois_TEST_018;Tasseau en sapin - section 27 × 27 mm - longueur 2 m;0;1;1;2002610003189;id:1
+Tasseau_bois_TEST_019;Tasseau en sapin - section 27 × 27 mm - longueur 2,4 m;0;1;1;2002610003196;id:2
+Tasseau_bois_TEST_020;Tasseau en sapin - section 27 × 27 mm - longueur 3 m;0;1;1;2002610003202;id:4
+Tasseau_bois_TEST_021;Tasseau en sapin - section 30 × 40 mm - longueur 1 m;0;1;1;2002610003219;id:3
+Tasseau_bois_TEST_022;Tasseau en sapin - section 30 × 40 mm - longueur 1,5 m;0;1;1;2002610003226;id:1
+Tasseau_bois_TEST_023;Tasseau en sapin - section 30 × 40 mm - longueur 2 m;0;1;1;2002610003233;id:2
+Tasseau_bois_TEST_024;Tasseau en sapin - section 30 × 40 mm - longueur 2,4 m;0;1;1;2002610003240;id:4
+Tasseau_bois_TEST_025;Tasseau en sapin - section 30 × 40 mm - longueur 3 m;0;1;1;2002610003257;id:3
+Tasseau_bois_TEST_026;Tasseau en hêtre - section 15 × 15 mm - longueur 1 m;0;1;1;2002610003264;id:1
+Tasseau_bois_TEST_027;Tasseau en hêtre - section 15 × 15 mm - longueur 1,5 m;0;1;1;2002610003271;id:2
+Tasseau_bois_TEST_028;Tasseau en hêtre - section 15 × 15 mm - longueur 2 m;0;1;1;2002610003288;id:4
+Tasseau_bois_TEST_029;Tasseau en hêtre - section 15 × 15 mm - longueur 2,4 m;0;1;1;2002610003295;id:3
+Tasseau_bois_TEST_030;Tasseau en hêtre - section 15 × 15 mm - longueur 3 m;0;1;1;2002610003301;id:1
+Tasseau_bois_TEST_031;Tasseau en hêtre - section 18 × 27 mm - longueur 1 m;0;1;1;2002610003318;id:2
+Tasseau_bois_TEST_032;Tasseau en hêtre - section 18 × 27 mm - longueur 1,5 m;0;1;1;2002610003325;id:4
+Tasseau_bois_TEST_033;Tasseau en hêtre - section 18 × 27 mm - longueur 2 m;0;1;1;2002610003332;id:3
+Tasseau_bois_TEST_034;Tasseau en hêtre - section 18 × 27 mm - longueur 2,4 m;0;1;1;2002610003349;id:1
+Tasseau_bois_TEST_035;Tasseau en hêtre - section 18 × 27 mm - longueur 3 m;0;1;1;2002610003356;id:2
+Tasseau_bois_TEST_036;Tasseau en hêtre - section 20 × 30 mm - longueur 1 m;0;1;1;2002610003363;id:4
+Tasseau_bois_TEST_037;Tasseau en hêtre - section 20 × 30 mm - longueur 1,5 m;0;1;1;2002610003370;id:3
+Tasseau_bois_TEST_038;Tasseau en hêtre - section 20 × 30 mm - longueur 2 m;0;1;1;2002610003387;id:1
+Tasseau_bois_TEST_039;Tasseau en hêtre - section 20 × 30 mm - longueur 2,4 m;0;1;1;2002610003394;id:2
+Tasseau_bois_TEST_040;Tasseau en hêtre - section 20 × 30 mm - longueur 3 m;0;1;1;2002610003400;id:4
+Tasseau_bois_TEST_041;Tasseau en hêtre - section 27 × 27 mm - longueur 1 m;0;1;1;2002610003417;id:3
+Tasseau_bois_TEST_042;Tasseau en hêtre - section 27 × 27 mm - longueur 1,5 m;0;1;1;2002610003424;id:1
+Tasseau_bois_TEST_043;Tasseau en hêtre - section 27 × 27 mm - longueur 2 m;0;1;1;2002610003431;id:2
+Tasseau_bois_TEST_044;Tasseau en hêtre - section 27 × 27 mm - longueur 2,4 m;0;1;1;2002610003448;id:4
+Tasseau_bois_TEST_045;Tasseau en hêtre - section 27 × 27 mm - longueur 3 m;0;1;1;2002610003455;id:3
+Tasseau_bois_TEST_046;Tasseau en hêtre - section 30 × 40 mm - longueur 1 m;0;1;1;2002610003462;id:1
+Tasseau_bois_TEST_047;Tasseau en hêtre - section 30 × 40 mm - longueur 1,5 m;0;1;1;2002610003479;id:2
+Tasseau_bois_TEST_048;Tasseau en hêtre - section 30 × 40 mm - longueur 2 m;0;1;1;2002610003486;id:4
+Tasseau_bois_TEST_049;Tasseau en hêtre - section 30 × 40 mm - longueur 2,4 m;0;1;1;2002610003493;id:3
+Tasseau_bois_TEST_050;Tasseau en hêtre - section 30 × 40 mm - longueur 3 m;0;1;1;2002610003509;id:1
+Tasseau_bois_TEST_051;Tasseau en chêne - section 15 × 15 mm - longueur 1 m;0;1;1;2002610003516;id:2
+Tasseau_bois_TEST_052;Tasseau en chêne - section 15 × 15 mm - longueur 1,5 m;0;1;1;2002610003523;id:4
+Tasseau_bois_TEST_053;Tasseau en chêne - section 15 × 15 mm - longueur 2 m;0;1;1;2002610003530;id:3
+Tasseau_bois_TEST_054;Tasseau en chêne - section 15 × 15 mm - longueur 2,4 m;0;1;1;2002610003547;id:1
+Tasseau_bois_TEST_055;Tasseau en chêne - section 15 × 15 mm - longueur 3 m;0;1;1;2002610003554;id:2
+Tasseau_bois_TEST_056;Tasseau en chêne - section 18 × 27 mm - longueur 1 m;0;1;1;2002610003561;id:4
+Tasseau_bois_TEST_057;Tasseau en chêne - section 18 × 27 mm - longueur 1,5 m;0;1;1;2002610003578;id:3
+Tasseau_bois_TEST_058;Tasseau en chêne - section 18 × 27 mm - longueur 2 m;0;1;1;2002610003585;id:1
+Tasseau_bois_TEST_059;Tasseau en chêne - section 18 × 27 mm - longueur 2,4 m;0;1;1;2002610003592;id:2
+Tasseau_bois_TEST_060;Tasseau en chêne - section 18 × 27 mm - longueur 3 m;0;1;1;2002610003608;id:4
+Tasseau_bois_TEST_061;Tasseau en chêne - section 20 × 30 mm - longueur 1 m;0;1;1;2002610003615;id:3
+Tasseau_bois_TEST_062;Tasseau en chêne - section 20 × 30 mm - longueur 1,5 m;0;1;1;2002610003622;id:1
+Tasseau_bois_TEST_063;Tasseau en chêne - section 20 × 30 mm - longueur 2 m;0;1;1;2002610003639;id:2
+Tasseau_bois_TEST_064;Tasseau en chêne - section 20 × 30 mm - longueur 2,4 m;0;1;1;2002610003646;id:4
+Tasseau_bois_TEST_065;Tasseau en chêne - section 20 × 30 mm - longueur 3 m;0;1;1;2002610003653;id:3
+Tasseau_bois_TEST_066;Tasseau en chêne - section 27 × 27 mm - longueur 1 m;0;1;1;2002610003660;id:1
+Tasseau_bois_TEST_067;Tasseau en chêne - section 27 × 27 mm - longueur 1,5 m;0;1;1;2002610003677;id:2
+Tasseau_bois_TEST_068;Tasseau en chêne - section 27 × 27 mm - longueur 2 m;0;1;1;2002610003684;id:4
+Tasseau_bois_TEST_069;Tasseau en chêne - section 27 × 27 mm - longueur 2,4 m;0;1;1;2002610003691;id:3
+Tasseau_bois_TEST_070;Tasseau en chêne - section 27 × 27 mm - longueur 3 m;0;1;1;2002610003707;id:1
+Tasseau_bois_TEST_071;Tasseau en chêne - section 30 × 40 mm - longueur 1 m;0;1;1;2002610003714;id:2
+Tasseau_bois_TEST_072;Tasseau en chêne - section 30 × 40 mm - longueur 1,5 m;0;1;1;2002610003721;id:4
+Tasseau_bois_TEST_073;Tasseau en chêne - section 30 × 40 mm - longueur 2 m;0;1;1;2002610003738;id:3
+Tasseau_bois_TEST_074;Tasseau en chêne - section 30 × 40 mm - longueur 2,4 m;0;1;1;2002610003745;id:1
+Tasseau_bois_TEST_075;Tasseau en chêne - section 30 × 40 mm - longueur 3 m;0;1;1;2002610003752;id:2
+Tasseau_bois_TEST_076;Tasseau en pin maritime - section 15 × 15 mm - longueur 1 m;0;1;1;2002610003769;id:4
+Tasseau_bois_TEST_077;Tasseau en pin maritime - section 15 × 15 mm - longueur 1,5 m;0;1;1;2002610003776;id:3
+Tasseau_bois_TEST_078;Tasseau en pin maritime - section 15 × 15 mm - longueur 2 m;0;1;1;2002610003783;id:1
+Tasseau_bois_TEST_079;Tasseau en pin maritime - section 15 × 15 mm - longueur 2,4 m;0;1;1;2002610003790;id:2
+Tasseau_bois_TEST_080;Tasseau en pin maritime - section 15 × 15 mm - longueur 3 m;0;1;1;2002610003806;id:4
+Tasseau_bois_TEST_081;Tasseau en pin maritime - section 18 × 27 mm - longueur 1 m;0;1;1;2002610003813;id:3
+Tasseau_bois_TEST_082;Tasseau en pin maritime - section 18 × 27 mm - longueur 1,5 m;0;1;1;2002610003820;id:1
+Tasseau_bois_TEST_083;Tasseau en pin maritime - section 18 × 27 mm - longueur 2 m;0;1;1;2002610003837;id:2
+Tasseau_bois_TEST_084;Tasseau en pin maritime - section 18 × 27 mm - longueur 2,4 m;0;1;1;2002610003844;id:4
+Tasseau_bois_TEST_085;Tasseau en pin maritime - section 18 × 27 mm - longueur 3 m;0;1;1;2002610003851;id:3
+Tasseau_bois_TEST_086;Tasseau en pin maritime - section 20 × 30 mm - longueur 1 m;0;1;1;2002610003868;id:1
+Tasseau_bois_TEST_087;Tasseau en pin maritime - section 20 × 30 mm - longueur 1,5 m;0;1;1;2002610003875;id:2
+Tasseau_bois_TEST_088;Tasseau en pin maritime - section 20 × 30 mm - longueur 2 m;0;1;1;2002610003882;id:4
+Tasseau_bois_TEST_089;Tasseau en pin maritime - section 20 × 30 mm - longueur 2,4 m;0;1;1;2002610003899;id:3
+Tasseau_bois_TEST_090;Tasseau en pin maritime - section 20 × 30 mm - longueur 3 m;0;1;1;2002610003905;id:1
+Tasseau_bois_TEST_091;Tasseau en pin maritime - section 27 × 27 mm - longueur 1 m;0;1;1;2002610003912;id:2
+Tasseau_bois_TEST_092;Tasseau en pin maritime - section 27 × 27 mm - longueur 1,5 m;0;1;1;2002610003929;id:4
+Tasseau_bois_TEST_093;Tasseau en pin maritime - section 27 × 27 mm - longueur 2 m;0;1;1;2002610003936;id:3
+Tasseau_bois_TEST_094;Tasseau en pin maritime - section 27 × 27 mm - longueur 2,4 m;0;1;1;2002610003943;id:1
+Tasseau_bois_TEST_095;Tasseau en pin maritime - section 27 × 27 mm - longueur 3 m;0;1;1;2002610003950;id:2
+Tasseau_bois_TEST_096;Tasseau en pin maritime - section 30 × 40 mm - longueur 1 m;0;1;1;2002610003967;id:4
+Tasseau_bois_TEST_097;Tasseau en pin maritime - section 30 × 40 mm - longueur 1,5 m;0;1;1;2002610003974;id:3
+Tasseau_bois_TEST_098;Tasseau en pin maritime - section 30 × 40 mm - longueur 2 m;0;1;1;2002610003981;id:1
+Tasseau_bois_TEST_099;Tasseau en pin maritime - section 30 × 40 mm - longueur 2,4 m;0;1;1;2002610003998;id:2
+Tasseau_bois_TEST_100;Tasseau en pin maritime - section 30 × 40 mm - longueur 3 m;0;1;1;2002610004001;id:4
+Madrier_bois_TEST_001;Madrier en sapin - section 75 × 200 mm - longueur 3 m;0;1;1;2002610004018;id:3
+Madrier_bois_TEST_002;Madrier en sapin - section 75 × 200 mm - longueur 3,5 m;0;1;1;2002610004025;id:1
+Madrier_bois_TEST_003;Madrier en sapin - section 75 × 200 mm - longueur 4 m;0;1;1;2002610004032;id:2
+Madrier_bois_TEST_004;Madrier en sapin - section 75 × 200 mm - longueur 4,5 m;0;1;1;2002610004049;id:4
+Madrier_bois_TEST_005;Madrier en sapin - section 75 × 200 mm - longueur 5 m;0;1;1;2002610004056;id:3
+Madrier_bois_TEST_006;Madrier en sapin - section 75 × 225 mm - longueur 3 m;0;1;1;2002610004063;id:1
+Madrier_bois_TEST_007;Madrier en sapin - section 75 × 225 mm - longueur 3,5 m;0;1;1;2002610004070;id:2
+Madrier_bois_TEST_008;Madrier en sapin - section 75 × 225 mm - longueur 4 m;0;1;1;2002610004087;id:4
+Madrier_bois_TEST_009;Madrier en sapin - section 75 × 225 mm - longueur 4,5 m;0;1;1;2002610004094;id:3
+Madrier_bois_TEST_010;Madrier en sapin - section 75 × 225 mm - longueur 5 m;0;1;1;2002610004100;id:1
+Madrier_bois_TEST_011;Madrier en sapin - section 80 × 200 mm - longueur 3 m;0;1;1;2002610004117;id:2
+Madrier_bois_TEST_012;Madrier en sapin - section 80 × 200 mm - longueur 3,5 m;0;1;1;2002610004124;id:4
+Madrier_bois_TEST_013;Madrier en sapin - section 80 × 200 mm - longueur 4 m;0;1;1;2002610004131;id:3
+Madrier_bois_TEST_014;Madrier en sapin - section 80 × 200 mm - longueur 4,5 m;0;1;1;2002610004148;id:1
+Madrier_bois_TEST_015;Madrier en sapin - section 80 × 200 mm - longueur 5 m;0;1;1;2002610004155;id:2
+Madrier_bois_TEST_016;Madrier en sapin - section 100 × 200 mm - longueur 3 m;0;1;1;2002610004162;id:4
+Madrier_bois_TEST_017;Madrier en sapin - section 100 × 200 mm - longueur 3,5 m;0;1;1;2002610004179;id:3
+Madrier_bois_TEST_018;Madrier en sapin - section 100 × 200 mm - longueur 4 m;0;1;1;2002610004186;id:1
+Madrier_bois_TEST_019;Madrier en sapin - section 100 × 200 mm - longueur 4,5 m;0;1;1;2002610004193;id:2
+Madrier_bois_TEST_020;Madrier en sapin - section 100 × 200 mm - longueur 5 m;0;1;1;2002610004209;id:4
+Madrier_bois_TEST_021;Madrier en sapin - section 100 × 250 mm - longueur 3 m;0;1;1;2002610004216;id:3
+Madrier_bois_TEST_022;Madrier en sapin - section 100 × 250 mm - longueur 3,5 m;0;1;1;2002610004223;id:1
+Madrier_bois_TEST_023;Madrier en sapin - section 100 × 250 mm - longueur 4 m;0;1;1;2002610004230;id:2
+Madrier_bois_TEST_024;Madrier en sapin - section 100 × 250 mm - longueur 4,5 m;0;1;1;2002610004247;id:4
+Madrier_bois_TEST_025;Madrier en sapin - section 100 × 250 mm - longueur 5 m;0;1;1;2002610004254;id:3
+Madrier_bois_TEST_026;Madrier en épicéa - section 75 × 200 mm - longueur 3 m;0;1;1;2002610004261;id:1
+Madrier_bois_TEST_027;Madrier en épicéa - section 75 × 200 mm - longueur 3,5 m;0;1;1;2002610004278;id:2
+Madrier_bois_TEST_028;Madrier en épicéa - section 75 × 200 mm - longueur 4 m;0;1;1;2002610004285;id:4
+Madrier_bois_TEST_029;Madrier en épicéa - section 75 × 200 mm - longueur 4,5 m;0;1;1;2002610004292;id:3
+Madrier_bois_TEST_030;Madrier en épicéa - section 75 × 200 mm - longueur 5 m;0;1;1;2002610004308;id:1
+Madrier_bois_TEST_031;Madrier en épicéa - section 75 × 225 mm - longueur 3 m;0;1;1;2002610004315;id:2
+Madrier_bois_TEST_032;Madrier en épicéa - section 75 × 225 mm - longueur 3,5 m;0;1;1;2002610004322;id:4
+Madrier_bois_TEST_033;Madrier en épicéa - section 75 × 225 mm - longueur 4 m;0;1;1;2002610004339;id:3
+Madrier_bois_TEST_034;Madrier en épicéa - section 75 × 225 mm - longueur 4,5 m;0;1;1;2002610004346;id:1
+Madrier_bois_TEST_035;Madrier en épicéa - section 75 × 225 mm - longueur 5 m;0;1;1;2002610004353;id:2
+Madrier_bois_TEST_036;Madrier en épicéa - section 80 × 200 mm - longueur 3 m;0;1;1;2002610004360;id:4
+Madrier_bois_TEST_037;Madrier en épicéa - section 80 × 200 mm - longueur 3,5 m;0;1;1;2002610004377;id:3
+Madrier_bois_TEST_038;Madrier en épicéa - section 80 × 200 mm - longueur 4 m;0;1;1;2002610004384;id:1
+Madrier_bois_TEST_039;Madrier en épicéa - section 80 × 200 mm - longueur 4,5 m;0;1;1;2002610004391;id:2
+Madrier_bois_TEST_040;Madrier en épicéa - section 80 × 200 mm - longueur 5 m;0;1;1;2002610004407;id:4
+Madrier_bois_TEST_041;Madrier en épicéa - section 100 × 200 mm - longueur 3 m;0;1;1;2002610004414;id:3
+Madrier_bois_TEST_042;Madrier en épicéa - section 100 × 200 mm - longueur 3,5 m;0;1;1;2002610004421;id:1
+Madrier_bois_TEST_043;Madrier en épicéa - section 100 × 200 mm - longueur 4 m;0;1;1;2002610004438;id:2
+Madrier_bois_TEST_044;Madrier en épicéa - section 100 × 200 mm - longueur 4,5 m;0;1;1;2002610004445;id:4
+Madrier_bois_TEST_045;Madrier en épicéa - section 100 × 200 mm - longueur 5 m;0;1;1;2002610004452;id:3
+Madrier_bois_TEST_046;Madrier en épicéa - section 100 × 250 mm - longueur 3 m;0;1;1;2002610004469;id:1
+Madrier_bois_TEST_047;Madrier en épicéa - section 100 × 250 mm - longueur 3,5 m;0;1;1;2002610004476;id:2
+Madrier_bois_TEST_048;Madrier en épicéa - section 100 × 250 mm - longueur 4 m;0;1;1;2002610004483;id:4
+Madrier_bois_TEST_049;Madrier en épicéa - section 100 × 250 mm - longueur 4,5 m;0;1;1;2002610004490;id:3
+Madrier_bois_TEST_050;Madrier en épicéa - section 100 × 250 mm - longueur 5 m;0;1;1;2002610004506;id:1
+Madrier_bois_TEST_051;Madrier en pin sylvestre - section 75 × 200 mm - longueur 3 m;0;1;1;2002610004513;id:2
+Madrier_bois_TEST_052;Madrier en pin sylvestre - section 75 × 200 mm - longueur 3,5 m;0;1;1;2002610004520;id:4
+Madrier_bois_TEST_053;Madrier en pin sylvestre - section 75 × 200 mm - longueur 4 m;0;1;1;2002610004537;id:3
+Madrier_bois_TEST_054;Madrier en pin sylvestre - section 75 × 200 mm - longueur 4,5 m;0;1;1;2002610004544;id:1
+Madrier_bois_TEST_055;Madrier en pin sylvestre - section 75 × 200 mm - longueur 5 m;0;1;1;2002610004551;id:2
+Madrier_bois_TEST_056;Madrier en pin sylvestre - section 75 × 225 mm - longueur 3 m;0;1;1;2002610004568;id:4
+Madrier_bois_TEST_057;Madrier en pin sylvestre - section 75 × 225 mm - longueur 3,5 m;0;1;1;2002610004575;id:3
+Madrier_bois_TEST_058;Madrier en pin sylvestre - section 75 × 225 mm - longueur 4 m;0;1;1;2002610004582;id:1
+Madrier_bois_TEST_059;Madrier en pin sylvestre - section 75 × 225 mm - longueur 4,5 m;0;1;1;2002610004599;id:2
+Madrier_bois_TEST_060;Madrier en pin sylvestre - section 75 × 225 mm - longueur 5 m;0;1;1;2002610004605;id:4
+Madrier_bois_TEST_061;Madrier en pin sylvestre - section 80 × 200 mm - longueur 3 m;0;1;1;2002610004612;id:3
+Madrier_bois_TEST_062;Madrier en pin sylvestre - section 80 × 200 mm - longueur 3,5 m;0;1;1;2002610004629;id:1
+Madrier_bois_TEST_063;Madrier en pin sylvestre - section 80 × 200 mm - longueur 4 m;0;1;1;2002610004636;id:2
+Madrier_bois_TEST_064;Madrier en pin sylvestre - section 80 × 200 mm - longueur 4,5 m;0;1;1;2002610004643;id:4
+Madrier_bois_TEST_065;Madrier en pin sylvestre - section 80 × 200 mm - longueur 5 m;0;1;1;2002610004650;id:3
+Madrier_bois_TEST_066;Madrier en pin sylvestre - section 100 × 200 mm - longueur 3 m;0;1;1;2002610004667;id:1
+Madrier_bois_TEST_067;Madrier en pin sylvestre - section 100 × 200 mm - longueur 3,5 m;0;1;1;2002610004674;id:2
+Madrier_bois_TEST_068;Madrier en pin sylvestre - section 100 × 200 mm - longueur 4 m;0;1;1;2002610004681;id:4
+Madrier_bois_TEST_069;Madrier en pin sylvestre - section 100 × 200 mm - longueur 4,5 m;0;1;1;2002610004698;id:3
+Madrier_bois_TEST_070;Madrier en pin sylvestre - section 100 × 200 mm - longueur 5 m;0;1;1;2002610004704;id:1
+Madrier_bois_TEST_071;Madrier en pin sylvestre - section 100 × 250 mm - longueur 3 m;0;1;1;2002610004711;id:2
+Madrier_bois_TEST_072;Madrier en pin sylvestre - section 100 × 250 mm - longueur 3,5 m;0;1;1;2002610004728;id:4
+Madrier_bois_TEST_073;Madrier en pin sylvestre - section 100 × 250 mm - longueur 4 m;0;1;1;2002610004735;id:3
+Madrier_bois_TEST_074;Madrier en pin sylvestre - section 100 × 250 mm - longueur 4,5 m;0;1;1;2002610004742;id:1
+Madrier_bois_TEST_075;Madrier en pin sylvestre - section 100 × 250 mm - longueur 5 m;0;1;1;2002610004759;id:2
+Madrier_bois_TEST_076;Madrier en douglas - section 75 × 200 mm - longueur 3 m;0;1;1;2002610004766;id:4
+Madrier_bois_TEST_077;Madrier en douglas - section 75 × 200 mm - longueur 3,5 m;0;1;1;2002610004773;id:3
+Madrier_bois_TEST_078;Madrier en douglas - section 75 × 200 mm - longueur 4 m;0;1;1;2002610004780;id:1
+Madrier_bois_TEST_079;Madrier en douglas - section 75 × 200 mm - longueur 4,5 m;0;1;1;2002610004797;id:2
+Madrier_bois_TEST_080;Madrier en douglas - section 75 × 200 mm - longueur 5 m;0;1;1;2002610004803;id:4
+Madrier_bois_TEST_081;Madrier en douglas - section 75 × 225 mm - longueur 3 m;0;1;1;2002610004810;id:3
+Madrier_bois_TEST_082;Madrier en douglas - section 75 × 225 mm - longueur 3,5 m;0;1;1;2002610004827;id:1
+Madrier_bois_TEST_083;Madrier en douglas - section 75 × 225 mm - longueur 4 m;0;1;1;2002610004834;id:2
+Madrier_bois_TEST_084;Madrier en douglas - section 75 × 225 mm - longueur 4,5 m;0;1;1;2002610004841;id:4
+Madrier_bois_TEST_085;Madrier en douglas - section 75 × 225 mm - longueur 5 m;0;1;1;2002610004858;id:3
+Madrier_bois_TEST_086;Madrier en douglas - section 80 × 200 mm - longueur 3 m;0;1;1;2002610004865;id:1
+Madrier_bois_TEST_087;Madrier en douglas - section 80 × 200 mm - longueur 3,5 m;0;1;1;2002610004872;id:2
+Madrier_bois_TEST_088;Madrier en douglas - section 80 × 200 mm - longueur 4 m;0;1;1;2002610004889;id:4
+Madrier_bois_TEST_089;Madrier en douglas - section 80 × 200 mm - longueur 4,5 m;0;1;1;2002610004896;id:3
+Madrier_bois_TEST_090;Madrier en douglas - section 80 × 200 mm - longueur 5 m;0;1;1;2002610004902;id:1
+Madrier_bois_TEST_091;Madrier en douglas - section 100 × 200 mm - longueur 3 m;0;1;1;2002610004919;id:2
+Madrier_bois_TEST_092;Madrier en douglas - section 100 × 200 mm - longueur 3,5 m;0;1;1;2002610004926;id:4
+Madrier_bois_TEST_093;Madrier en douglas - section 100 × 200 mm - longueur 4 m;0;1;1;2002610004933;id:3
+Madrier_bois_TEST_094;Madrier en douglas - section 100 × 200 mm - longueur 4,5 m;0;1;1;2002610004940;id:1
+Madrier_bois_TEST_095;Madrier en douglas - section 100 × 200 mm - longueur 5 m;0;1;1;2002610004957;id:2
+Madrier_bois_TEST_096;Madrier en douglas - section 100 × 250 mm - longueur 3 m;0;1;1;2002610004964;id:4
+Madrier_bois_TEST_097;Madrier en douglas - section 100 × 250 mm - longueur 3,5 m;0;1;1;2002610004971;id:3
+Madrier_bois_TEST_098;Madrier en douglas - section 100 × 250 mm - longueur 4 m;0;1;1;2002610004988;id:1
+Madrier_bois_TEST_099;Madrier en douglas - section 100 × 250 mm - longueur 4,5 m;0;1;1;2002610004995;id:2
+Madrier_bois_TEST_100;Madrier en douglas - section 100 × 250 mm - longueur 5 m;0;1;1;2002610005008;id:4

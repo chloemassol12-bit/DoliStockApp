@@ -33,6 +33,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:id="@+id/ready_counts"
                 android:text="@string/ready_warehouses"
                 android:textSize="14sp"
                 android:textColor="@color/ink"
@@ -72,6 +73,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:id="@+id/ready_timestamp"
             android:text="@string/ready_last_sync"
             android:textSize="14sp"
             android:textColor="@color/ink"
