@@ -1,36 +1,12 @@
-# Intégration de l’application avec Module Builder
+# Envoi des inventaires mobiles
 
 Sur SAEGD2, saisir l’URL complète `http://doli-info.iut-rodez.fr/dolibarr2026-SAEGD2/htdocs/api/index.php`. Saisir le nom d’utilisateur et le mot de passe Dolibarr. L’application appelle `POST /login` et conserve la clé reçue pour les appels suivants. La route de connexion doit être activée sur l’instance.
 
-## Contrat proposé pour la remontée
+L’envoi utilise l’API native de Dolibarr. Chaque ligne produit un mouvement via `POST /stockmovements` pour l’identifiant du produit et celui du dépôt de la liste. Le compte doit pouvoir consulter les stocks et créer des mouvements.
 
-Le client appelle `POST /dolistock/inventaires` relativement à cette URL avec l’en-tête `DOLAPIKEY`. Ce contrat doit être confirmé lors de la création du module dans Module Builder.
+- **Ajout** — La quantité saisie augmente le stock du dépôt.
+- **Remplacement** — L’application lit le stock physique du produit dans ce dépôt au moment de l’envoi avec `GET /products/{id}/stock?selected_warehouse_id={depot}`. Elle transmet la différence entre le comptage et ce stock. Un écart nul valide la ligne sans créer de mouvement. Une opération concurrente entre lecture et écriture peut modifier le résultat final.
+- **Reprise** — Chaque ligne conserve son UUID comme `movementcode`. Avant une écriture, le mobile recherche ce code parmi les mouvements. Une réponse perdue peut ainsi être rapprochée d’un mouvement déjà enregistré. Cette vérification côté client ne constitue pas un verrou entre deux envois simultanés.
+- **Résultat** — Les lignes confirmées quittent la file. Un envoi non confirmé reste en attente. Un rejet de saisie demande une correction.
 
-```json
-{
-  "uuid": "8ae6ce8e-cbe5-4e31-b6f7-14fb978b9a91",
-  "libelle": "Comptage vendredi",
-  "entrepotId": 2,
-  "mode": "REMPLACEMENT",
-  "lignes": [
-    {"uuid": "d5957b24-23de-498f-bfb4-828c93d9aa81", "code": "ART001", "qte": 4}
-  ]
-}
-```
-
-Le mode vaut `AJOUT` ou `REMPLACEMENT`. Un appel contient au plus 100 lignes. Le serveur doit enregistrer atomiquement le résultat et le mouvement associé et rendre le même résultat lorsqu’une ligne est rejouée avec le même UUID.
-
-Une réponse HTTP 2xx contient exactement un résultat par ligne. `ok` signifie que le traitement est confirmé. `error` est un rejet définitif historisé côté ERP et accompagné d’un champ `reason`.
-
-```json
-[{"uuid":"d5957b24-23de-498f-bfb4-828c93d9aa81","status":"ok"}]
-```
-
-Une réponse incomplète, une coupure ou une erreur HTTP laisse le lot en attente. Le client reprend à la demande de l’utilisateur. Seules les lignes `ok` quittent la file locale. Une ligne rejetée reste visible avec son motif et doit être corrigée avant un nouvel envoi. Une correction reçoit un nouvel UUID. La quantité affichée pendant la saisie provient de la dernière synchronisation. Pour le camion, le comptage en mode Remplacement est la quantité cible, zéro compris. Le serveur calcule l’écart au moment de l’envoi sans demander de confirmation liée aux réceptions. En mode Ajout, la quantité minimale reste un.
-
-## Vérification sur tablette
-
-1. Se connecter avec le compte de recette, synchroniser puis comparer les références et les dépôts avec Dolibarr.
-2. En mode hors ligne, enregistrer deux listes. Fermer puis rouvrir l’application, retrouver les listes et corriger une quantité.
-3. Une fois la route disponible, envoyer une liste sur un dépôt de test. Comparer les résultats affichés au journal ERP et au stock du produit.
-4. Interrompre la réponse après traitement serveur et rejouer le lot pour vérifier l’unicité du mouvement.
+Le futur module créé avec Module Builder sera consacré à l’historisation des listes. La mise à jour des entrepôts fonctionne indépendamment de ce module.

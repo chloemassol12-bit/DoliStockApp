@@ -6,86 +6,108 @@ import android.os.Looper;
 import fr.dolistocks.app.data.demo.DemoStock;
 import fr.dolistocks.app.data.demo.DemoStock.StockList;
 import fr.dolistocks.app.data.local.MobileStore;
-import org.json.*;
-import java.util.*;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.JSONTokener;
+
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 public final class InventorySender {
     private InventorySender() {}
 
     public interface Completion { void finished(String error); }
 
+    private static final class Line {
+        final StockList list;
+        final String reference;
+        final String uuid;
+        final int quantity;
+        final int warehouse;
+        final int product;
+
+        Line(StockList list, String reference, int warehouse, int product) {
+            this.list = list;
+            this.reference = reference;
+            this.quantity = list.lines.get(reference);
+            this.uuid = UUID.fromString(list.lineIds.get(reference)).toString();
+            this.warehouse = warehouse;
+            this.product = product;
+        }
+    }
+
     public static void send(Context context, DemoStock session, Completion completion) {
         if (session.sending) return;
         String account = MobileStore.account(context);
-        Map<StockList,List<JSONObject>> batches = new LinkedHashMap<>();
+        List<Line> lines = new ArrayList<>();
+        MobileApi api;
         try {
+            api = MobileApi.restore(context);
+            JSONObject products = MobileStore.snapshot(context).getJSONObject("products");
             for (StockList list : session.selected) {
-                if (!list.rejections.isEmpty()) throw new JSONException("Corrigez les lignes rejetées avant l’envoi.");
+                if (!list.rejections.isEmpty()) {
+                    completion.finished("Corrigez les lignes rejetées avant l’envoi.");
+                    return;
+                }
                 Integer warehouse = session.warehouses.get(list.warehouse);
-                if (warehouse == null || list.lines.isEmpty()) throw new JSONException("Liste vide ou dépôt indisponible");
-                List<JSONObject> payloads = new ArrayList<>();
-                batches.put(list, payloads);
-                JSONArray lines = null;
-                for (Map.Entry<String,Integer> line : list.lines.entrySet()) {
-                    if (lines == null || lines.length() == 100) {
-                        lines = new JSONArray();
-                        payloads.add(new JSONObject().put("uuid", list.uuid).put("libelle", list.label)
-                                .put("entrepotId", warehouse).put("mode", list.replace ? "REMPLACEMENT" : "AJOUT")
-                                .put("lignes", lines));
-                    }
-                    lines.put(new JSONObject().put("uuid", list.lineIds.get(line.getKey()))
-                            .put("code", line.getKey()).put("qte", line.getValue()));
+                if (warehouse == null || list.lines.isEmpty()) {
+                    completion.finished("Liste vide ou dépôt indisponible.");
+                    return;
+                }
+                for (String reference : list.lines.keySet()) {
+                    JSONObject product = products.optJSONObject(reference);
+                    int id = product == null ? 0 : product.optInt("id");
+                    lines.add(new Line(list, reference, warehouse, id));
                 }
             }
-        } catch (JSONException invalid) { completion.finished(invalid.getMessage()); return; }
+        } catch (Exception invalid) {
+            completion.finished("Session ou catalogue indisponible. Synchronisez les données.");
+            return;
+        }
+
         session.sending = true;
         session.results.clear();
         Handler main = new Handler(Looper.getMainLooper());
         new Thread(() -> {
             String failure = null;
-            try {
-                MobileApi api = MobileApi.restore(context);
-                for (Map.Entry<StockList,List<JSONObject>> entry : batches.entrySet()) {
-                    for (JSONObject batch : entry.getValue()) {
-                        JSONArray response = new JSONArray(api.request("dolistock/inventaires", batch));
-                        JSONArray sent = batch.getJSONArray("lignes");
-                        Map<String,JSONObject> byId = new HashMap<>();
-                        for (int i = 0; i < response.length(); i++) {
-                            JSONObject item = response.getJSONObject(i);
-                            String status = item.getString("status");
-                            if (!status.equals("ok") && !status.equals("error")) throw new JSONException("Résultat inconnu");
-                            if (byId.put(item.getString("uuid"), item) != null) throw new JSONException("UUID répété");
-                        }
-                        if (byId.size() != sent.length()) throw new JSONException("Réponse incomplète");
-                        Map<String,String> rejected = new LinkedHashMap<>();
-                        Map<String,String> report = new LinkedHashMap<>();
-                        for (int i = 0; i < sent.length(); i++) {
-                            JSONObject line = sent.getJSONObject(i);
-                            JSONObject item = byId.get(line.getString("uuid"));
-                            if (item == null) throw new JSONException("UUID absent");
-                            if ("error".equals(item.getString("status"))) rejected.put(line.getString("code"), item.getString("reason"));
-                            report.put(line.getString("code"), line.getString("code") + " · " + line.getInt("qte")
-                                    + "\n" + (item.getString("status").equals("ok") ? "Stock traité" : item.getString("reason")));
-                        }
-                        main.post(() -> {
-                            if (!account.equals(MobileStore.account(context))) return;
-                            StockList list = entry.getKey();
-                            Map<String,String> previous = session.results.get(list);
-                            if (previous == null) session.results.put(list, report);
-                            else previous.putAll(report);
-                            for (String code : report.keySet()) {
-                                if (rejected.containsKey(code)) list.rejections.put(code, rejected.get(code));
-                                else list.lines.remove(code);
-                            }
-                            if (list.lines.isEmpty()) session.queue.remove(list);
-                            if (session.editing == list) { session.editing = null; session.draft = null; }
-                            session.persist();
-                        });
+            for (Line line : lines) {
+                if (!account.equals(MobileStore.account(context))) break;
+                String rejection = null;
+                try {
+                    if (line.product <= 0) rejection = "Référence absente du catalogue. Corrigez la ligne.";
+                    else apply(api, line);
+                } catch (Exception error) {
+                    String message = error.getMessage();
+                    if ("Dolibarr HTTP 400".equals(message) || "Dolibarr HTTP 422".equals(message)) {
+                        rejection = "Mouvement refusé par Dolibarr. Vérifiez la ligne.";
+                    } else {
+                        failure = line.reference + " · " + (message != null && message.startsWith("Dolibarr HTTP")
+                                ? message : "Envoi non confirmé");
+                        break;
                     }
                 }
-            } catch (Exception failed) {
-                failure = failed instanceof java.io.IOException && failed.getMessage() != null
-                        && failed.getMessage().startsWith("Dolibarr HTTP") ? failed.getMessage() : "Envoi non confirmé";
+                String reason = rejection;
+                main.post(() -> {
+                    if (!account.equals(MobileStore.account(context))) return;
+                    StockList list = line.list;
+                    Map<String, String> report = session.results.get(list);
+                    if (report == null) {
+                        report = new LinkedHashMap<>();
+                        session.results.put(list, report);
+                    }
+                    report.put(line.reference, line.reference + " · " + line.quantity + "\n"
+                            + (reason == null ? "Stock traité" : reason));
+                    if (reason == null) list.lines.remove(line.reference);
+                    else list.rejections.put(line.reference, reason);
+                    if (list.lines.isEmpty()) session.queue.remove(list);
+                    if (session.editing == list) { session.editing = null; session.draft = null; }
+                    session.persist();
+                });
             }
             String error = failure;
             main.post(() -> {
@@ -94,5 +116,34 @@ public final class InventorySender {
                 if (account.equals(MobileStore.account(context))) completion.finished(error);
             });
         }).start();
+    }
+
+    private static void apply(MobileApi api, Line line) throws Exception {
+        // Si la réponse précédente a été perdue, retrouver le mouvement avant toute écriture.
+        String filter = android.net.Uri.encode("(t.inventorycode:=:'" + line.uuid + "')");
+        JSONArray existing = new JSONArray(api.request("stockmovements?limit=1&sqlfilters=" + filter, null));
+        if (existing.length() > 0) return;
+
+        BigDecimal delta = BigDecimal.valueOf(line.quantity);
+        if (line.list.replace) delta = delta.subtract(stockAt(api, line));
+        if (delta.signum() == 0) return;
+
+        JSONObject movement = new JSONObject()
+                .put("product_id", line.product).put("warehouse_id", line.warehouse)
+                .put("qty", delta).put("movementcode", line.uuid).put("movementlabel", line.list.label);
+        Object result = new JSONTokener(api.request("stockmovements", movement)).nextValue();
+        if (Long.parseLong(String.valueOf(result)) <= 0) throw new IOException("Mouvement non confirmé");
+    }
+
+    private static BigDecimal stockAt(MobileApi api, Line line) throws Exception {
+        JSONObject stock = new JSONObject(api.request("products/" + line.product
+                + "/stock?selected_warehouse_id=" + line.warehouse, null));
+        Object levels = stock.get("stock_warehouses");
+        // Dolibarr sérialise une collection vide sous la forme [].
+        if (levels instanceof JSONArray && ((JSONArray) levels).length() == 0) return BigDecimal.ZERO;
+        JSONObject warehouses = stock.getJSONObject("stock_warehouses");
+        String key = Integer.toString(line.warehouse);
+        if (!warehouses.has(key)) return BigDecimal.ZERO;
+        return new BigDecimal(warehouses.getJSONObject(key).getString("real"));
     }
 }
