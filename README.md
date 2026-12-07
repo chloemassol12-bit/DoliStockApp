@@ -1,5 +1,7 @@
 # DoliStocks Android
 
+Le document de référence du projet est l’[étude de faisabilité DoliStock 2026–2027](docs/Etude_Faisabilite_DoliStock_2026-2027.docx).
+
 ## Travailler page par page
 
 - À chaque écran ou étape cohérente vérifiée, créer un commit conventionnel puis pousser la branche de travail sur `origin`. Exemple de message : `feat(saisie): ajouter le choix de l’entrepôt`.
